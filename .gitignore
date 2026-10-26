@@ -6,3 +6,5 @@ shorts/*/.hyperframes/
 shorts/*/renders/
 shorts/renders/raw/
 __pycache__/
+shorts/renders/.*hf-transaction*/
+shorts/renders/work-*/
