@@ -1049,6 +1049,14 @@ def short1():
         'tl.fromTo("#host-in", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.6);',
         f'tl.to("#host-in", {{ opacity: 0, duration: 0.2, ease: "power2.in" }}, {switch - 0.25:.3f});',
     ])
+    # StreamYard's layout change (30.30-30.43 s) flashes a loading box in the source: cover it
+    # with a magenta wipe across the top camera
+    wipe = '<div id="sw-in" class="swipe"><img src="assets/logo.png" alt="" /></div>'
+    b.raw("bt-swipe", 30.2, 30.66, f"left: {PANEL_X}px; top: {TOP_Y}px; width: {PANEL_W}px; "
+          f"height: {PANEL_H}px; overflow: hidden; border-radius: 30px", wipe, [
+        'tl.fromTo("#sw-in", { xPercent: -101 }, { xPercent: 0, duration: 0.1, ease: "power3.in" }, 30.2);',
+        'tl.to("#sw-in", { xPercent: 101, duration: 0.16, ease: "power3.out" }, 30.47);',
+    ])
     tw = w("Bianca", 31.3)
     b.confetti_pair(tw, seed=3)
     b.sticker(w("sometimes", 38.2) - 0.1, 43.6, LEFT_CARD_X, CARD_Y, CARD_W, "🎉",
@@ -1158,6 +1166,19 @@ def short1():
       font-size: 28px;
       line-height: 1.18;
       color: {BLUSH};
+    }}
+    .swipe {{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(100deg, {MAGENTA} 0%, #ff2f8e 100%);
+    }}
+    .swipe img {{
+      width: 420px;
+      height: auto;
+      filter: brightness(0) invert(1);
     }}
     .nametag {{
       display: inline-flex;
@@ -1425,5 +1446,8 @@ def build(cfg):
 
 
 if __name__ == "__main__":
-    for make in (short1, short2, short3, short4):
-        build(make())
+    import sys
+    only = {int(a) for a in sys.argv[1:]}  # e.g. `build.py 1 3`; default: all four
+    for k, make in enumerate((short1, short2, short3, short4), 1):
+        if not only or k in only:
+            build(make())
