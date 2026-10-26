@@ -4,9 +4,9 @@ Four vertical (1080×1920, 30 fps) Shorts cut from *The Art of Celebration: Embr
 
 | # | Short | Source cut | Length | Final file |
 |---|-------|-----------|--------|------------|
-| 1 | *She closed $1.6 billion & forgot to celebrate.* | `OCT26_CLIP1.mp4` | 87.2 s | `renders/HOPE-short1-celebrate-how-far-youve-come.mp4` |
-| 2 | *Failure isn't final. Don't get stuck there.* | `OCT26_clip2.mp4` | 44.5 s | `renders/HOPE-short2-dont-get-stuck-in-failure.mp4` |
-| 3 | *Every woman needs a Joy Menu.* | `OCT26_clip3.mp4` | 83.8 s | `renders/HOPE-short3-your-joy-menu.mp4` |
+| 1 | *She closed $1.6 billion & forgot to celebrate.* | `OCT26_CLIP1.mp4` | 87.3 s | `renders/HOPE-short1-celebrate-how-far-youve-come.mp4` |
+| 2 | *Failure isn't final. Don't get stuck there.* | `OCT26_clip2.mp4` | 44.6 s | `renders/HOPE-short2-dont-get-stuck-in-failure.mp4` |
+| 3 | *Every woman needs a Joy Menu.* | `OCT26_clip3.mp4` | 83.9 s | `renders/HOPE-short3-your-joy-menu.mp4` |
 | 4 | *Building it all alone? You need your circle.* | `OCT26_clip4.mp4` | 40.9 s | `renders/HOPE-short4-your-circle.mp4` |
 
 All are under 1:30, including a 3.3 s branded end card.

@@ -1049,12 +1049,12 @@ def short1():
         'tl.fromTo("#host-in", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.6);',
         f'tl.to("#host-in", {{ opacity: 0, duration: 0.2, ease: "power2.in" }}, {switch - 0.25:.3f});',
     ])
-    # StreamYard's layout change (30.30-30.43 s) flashes a loading box in the source: cover it
+    # StreamYard's layout change (30.25-30.43 s) flashes a loading box in the source: cover it
     # with a magenta wipe across the top camera
     wipe = '<div id="sw-in" class="swipe"><img src="assets/logo.png" alt="" /></div>'
-    b.raw("bt-swipe", 30.2, 30.66, f"left: {PANEL_X}px; top: {TOP_Y}px; width: {PANEL_W}px; "
+    b.raw("bt-swipe", 30.08, 30.66, f"left: {PANEL_X}px; top: {TOP_Y}px; width: {PANEL_W}px; "
           f"height: {PANEL_H}px; overflow: hidden; border-radius: 30px", wipe, [
-        'tl.fromTo("#sw-in", { xPercent: -101 }, { xPercent: 0, duration: 0.1, ease: "power3.in" }, 30.2);',
+        'tl.fromTo("#sw-in", { xPercent: -101 }, { xPercent: 0, duration: 0.1, ease: "power3.in" }, 30.08);',
         'tl.to("#sw-in", { xPercent: 101, duration: 0.16, ease: "power3.out" }, 30.47);',
     ])
     tw = w("Bianca", 31.3)
