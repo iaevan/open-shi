@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ec-wipe1,
+    #ec-wipe2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #ec-wipe1 {
+      background: #D80068;
+    }
+    #ec-wipe2 {
+      background:
+        radial-gradient(760px 600px at 50% 30%, rgba(216, 0, 104, 0.38), transparent 70%),
+        radial-gradient(700px 500px at 50% 95%, rgba(246, 203, 123, 0.14), transparent 70%),
+        #120A0F;
+    }
+    #ec-content {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #ec-logo {
+      position: absolute;
+      left: 110px;
+      top: 330px;
+      width: 860px;
+      height: auto;
+    }
+    #ec-title {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 650px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 82px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .ec-w {
+      display: inline-block;
+    }
+    #ec-sub {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 760px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      color: #FFD9EA;
+    }
+    #ec-cta {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 880px;
+      height: 96px;
+      border-radius: 999px;
+      background: #D80068;
+      box-shadow: 0 18px 40px rgba(216, 0, 104, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      color: #ffffff;
+    }
+    #ec-tag {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1050px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      letter-spacing: 0.14em;
+      color: #F6CB7B;
+    }
+    .ec-t {
+      display: inline-block;
+      margin: 0 10px;
+    }
+    #ec-real {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1130px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-wipe1" class="clip" data-start="0" data-duration="3.450" data-layout-ignore></div>
+    <div id="ec-wipe2" class="clip" data-start="0" data-duration="3.450" data-layout-ignore></div>
+    <div id="ec-content" class="clip" data-start="0" data-duration="3.450">
+      <img id="ec-logo" src="assets/logo.png" alt="HOPE Chat Live" />
+      <div id="ec-title"><span class="ec-w">The</span> <span class="ec-w">Art</span> <span class="ec-w">of</span> <span class="ec-w">Celebration</span></div>
+      <div id="ec-sub">Embracing Milestones, Joy &amp; What's Next</div>
+      <div id="ec-cta"><span>&#9654;</span><span>Watch the full conversation</span></div>
+      <div id="ec-tag"><span class="ec-t">BOLD.</span><span class="ec-t">BRILLIANT.</span><span class="ec-t">BEAUTIFUL.</span></div>
+      <div id="ec-real">Real Conversations. Bolder Women.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-wipe1", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power3.inOut" }, 0);
+    tl.fromTo("#ec-wipe2", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power3.inOut" }, 0.12);
+    tl.fromTo("#ec-logo", { opacity: 0, scale: 0.82, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.35);
+    tl.fromTo(".ec-w", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.55);
+    tl.fromTo("#ec-sub", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.75);
+    tl.fromTo("#ec-cta", { opacity: 0, scale: 0.7 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.85);
+    tl.fromTo(".ec-t", { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.3, stagger: 0.1, ease: "expo.out" }, 0.95);
+    tl.fromTo("#ec-real", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.15);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

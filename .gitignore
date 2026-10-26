@@ -1,1 +1,8 @@
 .DS_Store
+# HyperFrames shorts: regenerated media and tool caches (see shorts/tools/prepare_media.sh)
+shorts/*/assets/clip.mp4
+shorts/*/assets/clip-silent.mp4
+shorts/*/.hyperframes/
+shorts/*/renders/
+shorts/renders/raw/
+__pycache__/

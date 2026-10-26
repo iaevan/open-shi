@@ -1,0 +1,196 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 22px;
+      background: #ffffff;
+      color: #120A0F;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 0 4px #D80068;
+    }
+    .st-emoji {
+      font-size: 56px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      color: #D80068;
+    }
+    .card {
+      padding: 22px 24px 20px;
+      border-radius: 26px;
+      background: #fffaf6;
+      color: #120A0F;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4), 0 0 0 4px #D80068;
+      position: relative;
+    }
+    .card-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 48px;
+      line-height: 1.05;
+      color: #D80068;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      border-bottom: 3px dotted rgba(216, 0, 104, 0.35);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+    .row .ic {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      font-size: 40px;
+    }
+    .row.steps .ic {
+      border-radius: 50%;
+      background: #D80068;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+    }
+    .row.cross .ic {
+      border-radius: 50%;
+      background: #120A0F;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .row.cross .tx {
+      --strike: 0%;
+    }
+    .row.cross .tx-s {
+      background: linear-gradient(#D80068, #D80068) no-repeat 0 58% / var(--strike) 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .row.chip {
+      display: inline-flex;
+      margin: 5px 6px 5px 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-size: 31px;
+    }
+    .row.chip .ic {
+      display: none;
+    }
+    .foot {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 3px dotted rgba(216, 0, 104, 0.35);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 40px;
+      color: #D80068;
+    }
+    .stamp {
+      position: absolute;
+      right: -26px;
+      bottom: -40px;
+      padding: 10px 18px;
+      border: 5px solid #D80068;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      color: #D80068;
+      white-space: nowrap;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-cd1" class="clip beat" data-start="13.060" data-duration="5.140" data-track-index="1" style="left: 28px; top: 392px; width: 472px">
+      <div id="bt-cd1-in" class="card"><div class="card-title">The “never again” trap</div><div id="bt-cd1-r0" class="row cross"><span class="ic">✕</span><span class="tx"><span class="tx-s">Never doing that again</span></span></div><div id="bt-cd1-r1" class="row cross"><span class="ic">✕</span><span class="tx"><span class="tx-s">Never trying that again</span></span></div><div id="bt-cd1-r2" class="row cross"><span class="ic">✕</span><span class="tx"><span class="tx-s">Never going down that path</span></span></div></div>
+    </div>
+    <div id="bt-cd2" class="clip beat" data-start="18.980" data-duration="18.620" data-track-index="2" style="left: 28px; top: 392px; width: 472px">
+      <div id="bt-cd2-in" class="card"><div class="card-title">Failure → forward</div><div id="bt-cd2-r0" class="row steps"><span class="ic">1</span><span class="tx">Mourn the loss</span></div><div id="bt-cd2-r1" class="row steps"><span class="ic">2</span><span class="tx">Glean the lesson</span></div><div id="bt-cd2-r2" class="row steps"><span class="ic">3</span><span class="tx">Learn &amp; move on</span></div><div id="bt-cd2-r3" class="row steps"><span class="ic">4</span><span class="tx">Celebrate your growth</span></div></div>
+    </div>
+    <div id="bt-cf3" class="clip beat" data-start="34.220" data-duration="1.900" data-track-index="3" style="left: 250px; top: 692px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf3-in" class="cf-origin"><span id="bt-cf3-p0" class="cf" style="width: 10px; height: 10px; background: #D80068; border-radius: 50%"></span><span id="bt-cf3-p1" class="cf" style="width: 8px; height: 18px; background: #FF4FA3; border-radius: 3px"></span><span id="bt-cf3-p2" class="cf" style="width: 14px; height: 8px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p3" class="cf" style="width: 12px; height: 20px; background: #ffffff; border-radius: 3px"></span><span id="bt-cf3-p4" class="cf" style="width: 14px; height: 8px; background: #FFD9EA; border-radius: 3px"></span><span id="bt-cf3-p5" class="cf" style="width: 12px; height: 20px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p6" class="cf" style="width: 8px; height: 18px; background: #D80068; border-radius: 3px"></span><span id="bt-cf3-p7" class="cf" style="width: 10px; height: 10px; background: #FF4FA3; border-radius: 50%"></span><span id="bt-cf3-p8" class="cf" style="width: 12px; height: 20px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p9" class="cf" style="width: 8px; height: 18px; background: #ffffff; border-radius: 3px"></span><span id="bt-cf3-p10" class="cf" style="width: 14px; height: 8px; background: #FFD9EA; border-radius: 3px"></span><span id="bt-cf3-p11" class="cf" style="width: 8px; height: 18px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p12" class="cf" style="width: 12px; height: 20px; background: #D80068; border-radius: 3px"></span><span id="bt-cf3-p13" class="cf" style="width: 14px; height: 8px; background: #FF4FA3; border-radius: 3px"></span><span id="bt-cf3-p14" class="cf" style="width: 10px; height: 10px; background: #F6CB7B; border-radius: 50%"></span><span id="bt-cf3-p15" class="cf" style="width: 10px; height: 10px; background: #ffffff; border-radius: 50%"></span><span id="bt-cf3-p16" class="cf" style="width: 10px; height: 10px; background: #FFD9EA; border-radius: 50%"></span><span id="bt-cf3-p17" class="cf" style="width: 8px; height: 18px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p18" class="cf" style="width: 10px; height: 10px; background: #D80068; border-radius: 50%"></span><span id="bt-cf3-p19" class="cf" style="width: 8px; height: 18px; background: #FF4FA3; border-radius: 3px"></span><span id="bt-cf3-p20" class="cf" style="width: 10px; height: 10px; background: #F6CB7B; border-radius: 50%"></span><span id="bt-cf3-p21" class="cf" style="width: 8px; height: 18px; background: #ffffff; border-radius: 3px"></span><span id="bt-cf3-p22" class="cf" style="width: 12px; height: 20px; background: #FFD9EA; border-radius: 3px"></span><span id="bt-cf3-p23" class="cf" style="width: 10px; height: 10px; background: #F6CB7B; border-radius: 50%"></span><span id="bt-cf3-p24" class="cf" style="width: 10px; height: 10px; background: #D80068; border-radius: 50%"></span><span id="bt-cf3-p25" class="cf" style="width: 10px; height: 10px; background: #FF4FA3; border-radius: 50%"></span><span id="bt-cf3-p26" class="cf" style="width: 8px; height: 18px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p27" class="cf" style="width: 12px; height: 20px; background: #ffffff; border-radius: 3px"></span><span id="bt-cf3-p28" class="cf" style="width: 8px; height: 18px; background: #FFD9EA; border-radius: 3px"></span><span id="bt-cf3-p29" class="cf" style="width: 14px; height: 8px; background: #F6CB7B; border-radius: 3px"></span><span id="bt-cf3-p30" class="cf" style="width: 14px; height: 8px; background: #D80068; border-radius: 3px"></span><span id="bt-cf3-p31" class="cf" style="width: 12px; height: 20px; background: #FF4FA3; border-radius: 3px"></span><span id="bt-cf3-p32" class="cf" style="width: 10px; height: 10px; background: #F6CB7B; border-radius: 50%"></span><span id="bt-cf3-p33" class="cf" style="width: 8px; height: 18px; background: #ffffff; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-st4" class="clip beat" data-start="3.680" data-duration="4.220" data-track-index="4" style="left: 28px; top: 392px; width: 472px">
+      <div id="bt-st4-in" class="sticker"><span class="st-emoji">💔</span><span class="st-text" style="font-size: 37px">“I’ve had a lot of <em>failure</em>.”</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-cd1-in", { scale: 0.5, rotation: -12 }, { scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.8)" }, 13.060);
+    tl.fromTo("#bt-cd1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 13.060);
+    tl.to("#bt-cd1-in", { opacity: 0, scale: 0.88, duration: 0.22, ease: "power2.in" }, 17.960);
+    tl.fromTo("#bt-cd1-r0", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 13.360);
+    tl.fromTo("#bt-cd1-r0 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 13.360);
+    tl.fromTo("#bt-cd1-r0 .tx", { "--strike": "0%" }, { "--strike": "100%", duration: 0.35, ease: "power2.inOut" }, 13.860);
+    tl.fromTo("#bt-cd1-r1", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 14.240);
+    tl.fromTo("#bt-cd1-r1 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 14.240);
+    tl.fromTo("#bt-cd1-r1 .tx", { "--strike": "0%" }, { "--strike": "100%", duration: 0.35, ease: "power2.inOut" }, 14.740);
+    tl.fromTo("#bt-cd1-r2", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 15.040);
+    tl.fromTo("#bt-cd1-r2 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 15.040);
+    tl.fromTo("#bt-cd1-r2 .tx", { "--strike": "0%" }, { "--strike": "100%", duration: 0.35, ease: "power2.inOut" }, 15.540);
+    tl.fromTo("#bt-cd2-in", { scale: 0.5, rotation: -12 }, { scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.8)" }, 18.980);
+    tl.fromTo("#bt-cd2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 18.980);
+    tl.to("#bt-cd2-in", { opacity: 0, scale: 0.88, duration: 0.22, ease: "power2.in" }, 37.360);
+    tl.fromTo("#bt-cd2-r0", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 19.180);
+    tl.fromTo("#bt-cd2-r0 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 19.180);
+    tl.fromTo("#bt-cd2-r1", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 26.140);
+    tl.fromTo("#bt-cd2-r1 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 26.140);
+    tl.fromTo("#bt-cd2-r2", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 28.300);
+    tl.fromTo("#bt-cd2-r2 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 28.300);
+    tl.fromTo("#bt-cd2-r3", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 33.820);
+    tl.fromTo("#bt-cd2-r3 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 33.820);
+    [[-54.1, -300.3, 486.9, 370.7, 0.119],[203.2, -323.0, 571.9, -285.1, 0.0],[285.6, -302.8, 435.1, 271.4, 0.111],[-41.7, -438.9, 672.9, -100.7, 0.053],[26.5, -366.5, 626.6, 472.9, 0.003],[-247.6, -422.7, 552.2, 56.2, 0.041],[-230.3, -359.6, 558.6, 345.8, 0.009],[-192.3, -432.5, 719.7, 275.2, 0.092],[-249.2, -314.3, 694.3, -322.8, 0.111],[-137.3, -429.1, 570.5, -196.6, 0.058],[-312.3, -222.4, 652.9, 532.2, 0.06],[-283.7, -343.9, 578.4, 77.2, 0.038],[-210.8, -240.8, 512.3, 461.2, 0.042],[-167.8, -240.5, 730.8, -352.1, 0.051],[121.0, -362.2, 721.5, 494.9, 0.049],[304.5, -341.7, 715.6, -9.8, 0.045],[287.9, -259.0, 593.5, -65.6, 0.049],[-292.1, -269.1, 704.3, 171.1, 0.004],[-217.4, -216.7, 508.5, 431.1, 0.118],[-297.4, -233.5, 627.1, 444.4, 0.057],[263.6, -287.8, 438.5, -141.7, 0.093],[53.6, -403.8, 497.0, 37.1, 0.033],[-77.6, -230.2, 652.0, -254.4, 0.039],[232.1, -340.2, 477.7, -101.9, 0.115],[-241.9, -222.8, 415.7, -512.7, 0.054],[-282.6, -228.6, 486.9, -211.7, 0.113],[-4.0, -252.7, 443.1, -341.3, 0.045],[68.6, -321.2, 663.3, -478.8, 0.112],[-23.8, -215.2, 670.3, -350.7, 0.085],[306.2, -345.2, 663.4, -275.7, 0.019],[209.6, -392.7, 566.2, 78.8, 0.065],[5.4, -376.3, 747.5, -205.0, 0.084],[-287.9, -395.5, 751.2, -156.4, 0.038],[-259.0, -218.3, 407.9, 339.5, 0.091]].forEach(function (p, k) {
+      var el = "#bt-cf3-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.80, ease: "power2.out" }, 34.220 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 34.220 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 1.35, ease: "power2.in" }, 34.220 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, 35.670);
+    });
+    tl.fromTo("#bt-st4-in", { scale: 0.5, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.55, ease: "back.out(1.8)" }, 3.680);
+    tl.fromTo("#bt-st4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 3.680);
+    tl.to("#bt-st4-in", { opacity: 0, scale: 0.88, duration: 0.22, ease: "power2.in" }, 7.660);
+    window.__timelines["beats"] = tl;
+  </script>
+</template>
