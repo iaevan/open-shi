@@ -8,11 +8,11 @@ Six vertical Shorts (1080×1920, 30 fps, every one under 1:30) cut from **HOPE C
 
 | # | Hook headline | Moment (episode time) | Length | File |
 |---|---|---|---|---|
-| 1 | *Fight. Flight. Freeze… or fawn?* | 29:03 – 30:13 | 74.1 s | `renders/S4E1-short1-fight-flight-freeze-fawn.mp4` |
-| 2 | *Tests say you're fine. But you don't feel fine?* | 18:01 – 19:08 | 70.2 s | `renders/S4E1-short2-tests-say-youre-fine.mp4` |
-| 3 | *You've proven enough. Now take care of you.* | 44:13 – 45:10 | 60.3 s | `renders/S4E1-short3-nothing-more-to-prove.mp4` |
-| 4 | *Moms cancel their own doctor's appointments.* | 19:13 – 20:27 | 77.8 s | `renders/S4E1-short4-moms-cancel-their-own-appointments.mp4` |
-| 5 | *What are you picking yourself up from?* | 11:10 – 12:22 | 76.0 s | `renders/S4E1-short5-what-are-you-picking-yourself-up-from.mp4` |
+| 1 | *Fight. Flight. Freeze… or fawn?* | 29:03 – 30:13 | 74.2 s | `renders/S4E1-short1-fight-flight-freeze-fawn.mp4` |
+| 2 | *Tests say you're fine. But you don't feel fine?* | 18:01 – 19:08 | 70.3 s | `renders/S4E1-short2-tests-say-youre-fine.mp4` |
+| 3 | *You've proven enough. Now take care of you.* | 44:13 – 45:10 | 60.4 s | `renders/S4E1-short3-nothing-more-to-prove.mp4` |
+| 4 | *Moms cancel their own doctor's appointments.* | 19:13 – 20:27 | 77.9 s | `renders/S4E1-short4-moms-cancel-their-own-appointments.mp4` |
+| 5 | *What are you picking yourself up from?* | 11:10 – 12:22 | 76.1 s | `renders/S4E1-short5-what-are-you-picking-yourself-up-from.mp4` |
 | 6 | *Healing without reliving it.* | 39:43 – 40:29 (jump cut) | 37.2 s | `renders/S4E1-short6-pick-the-ripe-fruit.mp4` |
 
 Lengths include a 3.4 s branded end card. All six moments are Dr. Linjo speaking, which is why they land: personal, specific, and relatable for women 40+.
