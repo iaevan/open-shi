@@ -94,17 +94,17 @@ def sfx_tick(rng, dur=0.05):
     return 0.8 * x / (np.abs(x).max() + 1e-9)
 
 
-def sfx_thud(rng, dur=0.42):
+def sfx_thud(rng, dur=0.3):
     n = int(dur * SR)
     t = _t(n)
     freq = 52 + 70 * np.exp(-t * 22)
     phase = 2 * np.pi * np.cumsum(freq) / SR
-    x = np.sin(phase) * np.exp(-t * 9)
+    x = np.sin(phase) * np.exp(-t * 14)
     x += _low(rng.standard_normal(n), 900) * np.exp(-t * 90) * 0.35
     return x
 
 
-def sfx_crinkle(rng, dur=1.0):
+def sfx_crinkle(rng, dur=0.8):
     """Confetti: a soft pop followed by a decaying scatter of tiny paper-like ticks."""
     n = int(dur * SR)
     out = np.zeros(n)
@@ -120,7 +120,7 @@ def sfx_crinkle(rng, dur=1.0):
     return out
 
 
-def sfx_shimmer(rng, dur=1.3):
+def sfx_shimmer(rng, dur=1.0):
     """Airy high-frequency swell that fades, for an end-card reveal."""
     n = int(dur * SR)
     t = np.linspace(0, 1, n)
@@ -200,6 +200,16 @@ VARIANTS = [
 ]
 
 
+def _peq(x, f0, gain_db, q):
+    """RBJ peaking EQ."""
+    a_ = 10 ** (gain_db / 40)
+    w0 = 2 * np.pi * f0 / SR
+    alpha = np.sin(w0) / (2 * q)
+    b = np.array([1 + alpha * a_, -2 * np.cos(w0), 1 - alpha * a_])
+    a = np.array([1 + alpha / a_, -2 * np.cos(w0), 1 - alpha / a_])
+    return lfilter(b / a[0], a / a[0], x, axis=0)
+
+
 def _place(mix, snd, at, gain, pan=0.5):
     i = int(at * SR)
     if i >= len(mix) or i < 0:
@@ -210,33 +220,33 @@ def _place(mix, snd, at, gain, pan=0.5):
 
 
 def _kick(rng):
-    n = int(0.26 * SR)
+    n = int(0.22 * SR)
     t = _t(n)
-    freq = 46 + 90 * np.exp(-t * 26)
-    return np.sin(2 * np.pi * np.cumsum(freq) / SR) * np.exp(-t * 13)
+    freq = 46 + 80 * np.exp(-t * 28)
+    return np.sin(2 * np.pi * np.cumsum(freq) / SR) * np.exp(-t * 15)
 
 
 def _rim(rng):
-    n = int(0.12 * SR)
+    n = int(0.08 * SR)
     t = _t(n)
-    return (_band(rng.standard_normal(n), 1400, 4200) * np.exp(-t * 38) * 0.8
-            + np.sin(2 * np.pi * 188 * t) * np.exp(-t * 32) * 0.5)
+    return _band(rng.standard_normal(n), 900, 2600) * np.exp(-t * 45) * 0.7 + np.sin(2 * np.pi * 170 * t) * np.exp(-t * 40) * 0.5
 
 
-def _hat(rng, open_=False):
-    n = int((0.09 if open_ else 0.035) * SR)
+def _hat(rng):
+    n = int(0.03 * SR)
     t = _t(n)
-    return _high(rng.standard_normal(n), 7200) * np.exp(-t * (38 if open_ else 110))
+    return _high(rng.standard_normal(n), 6500) * np.exp(-t * 120)
 
 
-def _epiano(f, dur):
+def _stab(freqs, dur=0.3):
+    """Short muted chord stab: gives the groove an off-beat pulse without any ringing tail."""
     n = int(dur * SR)
     t = _t(n)
-    x = np.sin(2 * np.pi * f * t)
-    x += 0.45 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 7)
-    x += 0.18 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 11)
-    x *= np.exp(-t * 4.2) * (1 + 0.06 * np.sin(2 * np.pi * 5.2 * t))
-    return _fade(x, int(0.004 * SR), int(0.05 * SR))
+    x = np.zeros(n)
+    for f in freqs:
+        x += np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 25)
+    x *= np.exp(-t * 13) / len(freqs)
+    return _fade(x, int(0.004 * SR), int(0.06 * SR))
 
 
 def _pad(freqs, dur):
@@ -244,29 +254,55 @@ def _pad(freqs, dur):
     t = _t(n)
     x = np.zeros(n)
     for f in freqs:
-        for det in (-0.004, 0.0, 0.004):
+        for det in (-0.003, 0.0, 0.003):
             x += np.sin(2 * np.pi * f * (1 + det) * t)
-        x += 0.25 * np.sin(2 * np.pi * 2 * f * t)
-    x = _low(x, 1700)
-    return _fade(x / (len(freqs) * 3.4), int(0.5 * SR), int(0.7 * SR))
+    x = _low(x, 900)
+    return _fade(x / (len(freqs) * 3.0), int(0.6 * SR), int(0.8 * SR))
 
 
 def _bass(f, dur):
     n = int(dur * SR)
     t = _t(n)
-    x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6)
-    return _fade(x * np.exp(-t * 2.6), int(0.006 * SR), int(0.04 * SR))
+    x = np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 7)
+    return _fade(x * np.exp(-t * 3.2), int(0.006 * SR), int(0.04 * SR))
 
 
-def render_music(duration, variant=0, seed=5):
-    """A calm major-key groove: pad, electric-piano arpeggio, bass and a very soft beat."""
+def voice_activity(media, total, hop=0.01):
+    """0..1 'someone is speaking' curve from a clip's own audio (100 Hz), padded with silence to `total` seconds."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", media, "-vn", "-ac", "1", "-ar", "8000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    h = int(8000 * hop)
+    n = len(x) // h
+    env = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1))
+    db = 20 * np.log10(env + 1e-6)
+    ref = np.percentile(db, 90)
+    act = np.clip((db - (ref - 32)) / 10.0, 0, 1)
+    # fast attack (duck quickly), slow release (let the music back up gently)
+    out = np.zeros(n)
+    a_att, a_rel = 1 - np.exp(-hop / 0.04), 1 - np.exp(-hop / 0.45)
+    cur = 0.0
+    for i in range(n):
+        target = act[i]
+        cur += (a_att if target > cur else a_rel) * (target - cur)
+        out[i] = cur
+    full = np.zeros(int(total / hop) + 2)
+    full[:min(n, len(full))] = out[:len(full)]
+    return full
+
+
+def render_music(duration, variant=0, seed=5, activity=None, duck_db=8.0):
+    """A calm major-key bed: soft pad, bass, a gentle off-beat stab and a very quiet beat.
+
+    Dry on purpose (no reverb, no sustained arpeggio) and carved around the voice's presence range, then ducked
+    by `duck_db` whenever `activity` (see voice_activity) says someone is speaking.
+    """
     v = VARIANTS[variant % len(VARIANTS)]
     rng = np.random.default_rng(seed + variant)
     beat = 60.0 / v["bpm"]
     bar = 4 * beat
-    n = int((duration + 2.5) * SR)
+    n = int((duration + 1.0) * SR)
     mix = np.zeros((n, 2))
-    pad_bus = np.zeros((n, 2))
     nbars = int(np.ceil((duration + 1.0) / bar))
     kick, rim = _kick(rng), _rim(rng)
     for b in range(nbars):
@@ -274,39 +310,37 @@ def render_music(duration, variant=0, seed=5):
         root = v["root"] + off
         chord = [root + q for q in quality]
         t0 = b * bar
-        # pad: the chord one octave up, held for the whole bar
-        _place(pad_bus, _pad(_mtof([c + 12 for c in chord]), bar + 0.4), t0, 0.12, 0.5)
-        # bass: root on 1, a pickup on the "and" of 2
-        _place(mix, _bass(_mtof(root - 12), beat * 1.6), t0, 0.30, 0.5)
+        _place(mix, _pad(_mtof([c + 12 for c in chord[:3]]), bar + 0.3), t0, 0.16, 0.5)
+        _place(mix, _bass(_mtof(root - 12), beat * 1.6), t0, 0.32, 0.5)
         if b % 2 == 1:
             _place(mix, _bass(_mtof(root - 12 + 7), beat * 0.9), t0 + beat * 2.5, 0.2, 0.5)
-        # electric piano: broken chord on eighth notes with a little swing
-        arp = [chord[0] + 12, chord[2] + 12, chord[1] + 24, chord[2] + 12,
-               chord[3] + 12, chord[1] + 24, chord[2] + 12, chord[0] + 24]
-        for k, note in enumerate(arp):
-            at = t0 + k * beat / 2 + (v["swing"] * beat / 2 if k % 2 else 0)
-            vel = 0.13 if k % 4 == 0 else 0.085 + 0.02 * rng.random()
-            _place(mix, _epiano(_mtof(note), 1.1), at, vel, 0.3 + 0.4 * (k % 2))
-        # drums enter on the second bar and stay very soft
+        stab = _stab(_mtof([chord[0] + 12, chord[2] + 12, chord[3] + 12]))
+        for beat_i in (1, 3):
+            at = t0 + beat_i * beat + v["swing"] * beat / 2
+            _place(mix, stab, at, 0.09, 0.35 if beat_i == 1 else 0.65)
         if b >= 1:
             for beat_i in (0, 2):
-                _place(mix, kick, t0 + beat_i * beat, 0.36, 0.5)
+                _place(mix, kick, t0 + beat_i * beat, 0.34, 0.5)
             for beat_i in (1, 3):
-                _place(mix, rim, t0 + beat_i * beat, 0.10, 0.58)
+                _place(mix, rim, t0 + beat_i * beat, 0.05, 0.55)
             for k in range(8):
                 at = t0 + k * beat / 2 + (v["swing"] * beat / 2 if k % 2 else 0)
-                _place(mix, _hat(rng, open_=(k == 7)), at, 0.05 if k % 2 == 0 else 0.075, 0.62)
-    # light room reverb on the pad and a touch on the rest
-    ir_n = int(1.1 * SR)
-    ir = rng.standard_normal((ir_n, 2)) * np.exp(-_t(ir_n) * 3.3)[:, None]
-    ir = np.stack([_high(ir[:, 0], 250), _high(ir[:, 1], 250)], 1) * 0.02
-    wet = np.stack([fftconvolve(pad_bus[:, c] + mix[:, c] * 0.5, ir[:, c])[:n] for c in range(2)], 1)
-    out = pad_bus + mix + wet * 0.55
-    out = out[:int(duration * SR)]
+                _place(mix, _hat(rng), at, 0.03 if k % 2 == 0 else 0.045, 0.6)
+    out = mix[:int(duration * SR)]
+    # sit behind the voice: roll off the top, carve the presence range
+    out = np.stack([_low(out[:, c], 5200) for c in range(2)], 1)
+    out = _peq(out, 2300, -6.0, 0.7)
+    out = _peq(out, 500, -2.0, 0.9)
     fade_in, fade_out = int(1.0 * SR), int(2.4 * SR)
     out[:fade_in] *= np.linspace(0, 1, fade_in)[:, None] ** 1.5
     out[-fade_out:] *= np.linspace(1, 0, fade_out)[:, None] ** 1.3
-    return out / (np.abs(out).max() + 1e-9) * 0.7
+    out = out / (np.abs(out).max() + 1e-9) * 0.7
+    if activity is not None:
+        t = np.arange(len(out)) / SR
+        act = np.interp(t, np.arange(len(activity)) * 0.01, activity)
+        gain = 1.0 - (1.0 - 10 ** (-duck_db / 20)) * act
+        out = out * gain[:, None]
+    return out
 
 
 # --------------------------------------------------------------------------- output
@@ -323,8 +357,8 @@ def _to_m4a(stereo, path):
                        check=True)
 
 
-def write_music(path, duration, variant=0):
-    _to_m4a(render_music(duration, variant), path)
+def write_music(path, duration, variant=0, activity=None):
+    _to_m4a(render_music(duration, variant, activity=activity), path)
 
 
 def write_sfx(path, duration, events, seed=11):

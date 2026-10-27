@@ -23,7 +23,7 @@ from s4e1_lib import (BLUE, CARD_X, CAP_TOP, CREAM, END_CARD, GOLD, MAGENTA, MIN
                       write_backdrop, write_beats, write_captions, write_endcard, write_hook, write_index,
                       write_speaker)
 from sentences import load_all  # noqa: E402
-from synth_audio import write_music, write_sfx  # noqa: E402
+from synth_audio import voice_activity, write_music, write_sfx  # noqa: E402
 
 # the stream's speech-to-text mishears the guest's name; fix it in captions
 FIXES = {"Ninjo": "Linjo", "Linjo": "Linjo"}
@@ -245,7 +245,9 @@ def make(n):
     shutil.copy(os.path.join(ROOT, "project_template", "gsap.min.js"), os.path.join(out, "assets", "gsap.min.js"))
     shutil.copy(os.path.join(ROOT, "project_template", "logo.png"), os.path.join(out, "assets", "logo.png"))
     total = d + END_CARD
-    write_music(os.path.join(out, "assets", "music.m4a"), total, cfg["music_variant"])
+    # the music ducks whenever the (cleaned) voice is speaking, so words stay clear
+    activity = voice_activity(os.path.join(out, "assets", "host.mp4"), total)
+    write_music(os.path.join(out, "assets", "music.m4a"), total, cfg["music_variant"], activity=activity)
     write_sfx(os.path.join(out, "assets", "sfx.m4a"), total, sfx.events)
     json.dump({"words": words, "groups": cfg["groups"], "sfx": sfx.events},
               open(os.path.join(out, "build_report.json"), "w"))

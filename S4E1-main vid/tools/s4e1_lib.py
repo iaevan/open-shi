@@ -620,7 +620,7 @@ class Beats:
             return f"left: 40px; width: 1000px; bottom: {self.BOTTOM}px"
         return f"left: {self.SLOT_X[slot]}px; width: {self.SLOT_W}px; bottom: {self.BOTTOM}px"
 
-    def _enter_exit(self, sel, s, e, rot=-1.5, whoosh=0.26):
+    def _enter_exit(self, sel, s, e, rot=-1.5, whoosh=0.2):
         self.js.append(
             f'tl.fromTo("{sel}", {{ y: 70, scale: 0.9, rotation: {rot - 6} }}, '
             f'{{ y: 0, scale: 1, rotation: {rot}, duration: 0.55, ease: "back.out(1.5)" }}, {s:.3f});')
@@ -1153,7 +1153,7 @@ def write_index(cfg, out):
   </body>
 </html>
 """, CREAM=CREAM, CY=CARD_Y, CW=CARD_W, CH=CARD_H, HX=CARD_X["host"], GX=CARD_X["guest"],
-        TOTAL=f"{total:.3f}", DUR=f"{dur:.3f}", MUSIC_VOL=cfg.get("music_vol", 0.2),
+        TOTAL=f"{total:.3f}", DUR=f"{dur:.3f}", MUSIC_VOL=cfg.get("music_vol", 0.4),
         BACKDROP=host("backdrop", 0, total, 0, extra=" data-no-timeline"),
         SPEAKER=host("speaker", 0, dur, 4),
         HOOK=host("hook", 0, dur, 5),

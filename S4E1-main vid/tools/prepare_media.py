@@ -20,6 +20,17 @@ sys.path.insert(0, HERE)
 CROP = {"host": (230, 224, 230, 304), "guest": (840, 224, 230, 304)}
 UP = 2  # pre-upscale factor
 
+# Voice cleanup for Dr. Linjo's and Cheryl's mics. Measured first: both rooms are dry (sound falls 20 dB within
+# ~50 ms of a word ending) and there is no delayed copy of the voice, so this is tone and level work, not
+# dereverberation: cut the low-mid mud, bring out the consonants, even out the levels, catch peaks.
+# (A noise gate was tried and dropped: it clipped quiet words.)
+VOICE_CHAIN = ("highpass=f=90,"
+               "equalizer=f=260:t=q:w=1.0:g=-2.5,"
+               "equalizer=f=3000:t=q:w=0.9:g=2.5,"
+               "equalizer=f=7500:t=q:w=1.0:g=1.0,"
+               "acompressor=threshold=0.06:ratio=2.4:attack=8:release=140:makeup=2.0,"
+               "alimiter=limit=0.89")
+
 
 def sh(*cmd):
     subprocess.run(cmd, check=True)
@@ -46,7 +57,8 @@ def cut(ep, ranges, who, out):
     enc += ["-c:a", "aac", "-b:a", "192k"] if who == "host" else ["-an"]
     head = ["ffmpeg", "-v", "error", "-y", "-ss", f"{g0:.3f}", "-t", f"{g1 - g0:.3f}", "-i", ep]
     if len(ranges) == 1:
-        sh(*head, "-vf", post, *enc, "-movflags", "+faststart", out)
+        af = ["-af", VOICE_CHAIN] if who == "host" else []
+        sh(*head, "-vf", post, *af, *enc, "-movflags", "+faststart", out)
         return
     parts, pins = [], ""
     for i, (a, b) in enumerate(ranges):
@@ -60,7 +72,9 @@ def cut(ep, ranges, who, out):
     n = len(ranges)
     tail = f"{pins}concat=n={n}:v=1:a={1 if who == 'host' else 0}[vc]" + ("[ac]" if who == "host" else "")
     graph = ";".join(parts) + ";" + tail + f";[vc]{post}[vo]"
-    maps = ["-map", "[vo]"] + (["-map", "[ac]"] if who == "host" else [])
+    if who == "host":
+        graph += f";[ac]{VOICE_CHAIN}[ao]"
+    maps = ["-map", "[vo]"] + (["-map", "[ao]"] if who == "host" else [])
     sh(*head, "-filter_complex", graph, *maps, *enc, "-movflags", "+faststart", out)
 
 
