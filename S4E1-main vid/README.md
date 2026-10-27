@@ -24,7 +24,10 @@ Lengths include a 3.4 s branded end card. All six moments are Dr. Linjo speaking
 - **Two portrait speaker cards** side by side: Dr. Linjo (ringed in the Short's accent colour) and Cheryl reacting. Punch-ins land on the emphasis words.
 - **Word-synced captions** under the cards: a highlighter swipe follows each spoken word, and the key lines pop as bigger italic "hero" captions.
 - **Motion graphics timed to the words:** the lion-and-four-responses card (fight/flight/freeze/fawn), "What patients hear", "Keep knocking", the "We've spent too long…" chips, the school pick-up test, "Ask yourself" and "Signs we ignore", "We notice in our kids", the ripe-fruit card, stickers, and confetti on the emotional peaks.
-- **Sound design (made by Claude, in code):** a soft synthesised beat/pad groove under each Short (a different key and tempo per Short), and subtle effects on the graphics: whooshes for cards, pops when list items land, a thud on hero captions, paper-confetti crinkle, a swell and shimmer into the end card. The music sits about 13 dB under the voice and the effects peak about 10 dB under it. These were verified by measurement only; nobody has listened to them yet, so give them a listen before posting and tell me if anything feels too loud, too quiet or too busy.
+- **Sound (made by Claude, in code):** a soft synthesised bed under each Short (a different key and tempo per Short) and subtle effects on the graphics: whooshes for cards, pops when list items land, a thud on hero captions, a paper-confetti crinkle, a swell and shimmer into the end card.
+  - **Why it was rebuilt:** the first version sounded echo-y and unclear. Measuring the recordings showed both mics are dry (sound falls 20 dB within ~50 ms of a word ending) and there is no delayed copy of the voice, so the wash came from the music we had added (ringing piano arpeggios plus a long reverb, right in the voice's range).
+  - **Now:** the bed is dry (no reverb, no sustained notes: soft pad, bass, a muted off-beat stab and a very quiet beat), rolled off at the top and carved around 2.3 kHz, and it **ducks 8 dB whenever someone is speaking**. While speech is happening the music is about 5-8 dB lower in the speech range and 20-24 dB lower in the consonant range (1-3.5 kHz) than before. Effects have shorter tails.
+  - **Voice:** a light clean-up on the host/guest audio (high-pass at 90 Hz, low-mid mud cut, presence lift, gentle compression and a limiter), then every Short is loudness-normalised to -14 LUFS. A speech recogniser makes fewer mistakes on the new audio than on the old (e.g. 14.0% -> 12.8%, 10.8% -> 9.7%, 8.2% -> 6.2% on three Shorts). Verified by measurement only; nobody has listened yet, so give it a listen and tell me if anything still feels off (I can make the bed quieter, drop it entirely, or soften the effects).
 - **Branding:** the HOPE magazine editorial palette from the brand guide you sent (cream `#F6F3E9`, plum `#5B134E`, rose `#DE6384`, magenta `#B9378D`, orange, blue, aqua, slate, gold), Playfair Display for headlines (stand-in for the guide's Athena headline face), Montserrat for sub-heads and captions (stand-in for Avant Garde Gothic). Each Short has its own accent colour so a feed of them reads as a set but not as copies: magenta, rose, orange, blue, teal, slate. The first four Shorts we made for S4E2 were dark and magenta-led; this set is the lighter editorial look.
 
 ## Captions: things worth a quick look
@@ -46,8 +49,8 @@ S4E1-main vid/
   tools/
     build_s4e1.py         the six Short definitions (moments, hooks, graphics, hero lines) and the build driver
     s4e1_lib.py           scene generators (backdrop, hook, captions, graphics, end card)
-    synth_audio.py        music and sound-effect synthesis
-    prepare_media.py      cuts each Short's clip (host + guest portrait crops) from the stitched episode
+    synth_audio.py        dry, ducked music bed and sound-effect synthesis
+    prepare_media.py      cuts each Short's clip (host + guest portrait crops) from the stitched episode and cleans the voice
     transcribe.py         word-level transcription      sentences.py   transcript viewer
     finish_audio.sh       loudness-normalises a render to -14 LUFS / -1.5 dBTP
   project_template/       static files copied into each Short project
