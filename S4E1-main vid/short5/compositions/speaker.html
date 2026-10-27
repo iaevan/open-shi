@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .sp-ring {
+      position: absolute;
+      top: 496px;
+      width: 488px;
+      height: 645px;
+      border-radius: 30px;
+      border: 8px solid #2F8FA8;
+      box-shadow: 0 0 0 4px #F6F3E9, 0 18px 40px rgba(91, 19, 78, 0.32);
+    }
+    .sp-veil {
+      position: absolute;
+      top: 496px;
+      width: 488px;
+      height: 645px;
+      border-radius: 30px;
+      background: #F6F3E9;
+    }
+    .sp-tag {
+      position: absolute;
+      top: 518px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 23px;
+      display: flex;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: #F6F3E9;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="speaker" data-width="1080" data-height="1920">
+    <div id="sp-host-veil" class="sp-veil" style="left: 40px; opacity: 0.22" data-layout-ignore></div>
+    <div id="sp-guest-veil" class="sp-veil" style="left: 552px; opacity: 0" data-layout-ignore></div>
+    <div id="sp-host-ring" class="sp-ring" style="left: 40px; opacity: 0" data-layout-ignore></div>
+    <div id="sp-guest-ring" class="sp-ring" style="left: 552px; opacity: 1" data-layout-ignore></div>
+    <div id="sp-host-tag" class="sp-tag" style="left: 56px; background-color: #5B134E">CHERYL PULLINS &middot; HOST</div>
+    <div id="sp-guest-tag" class="sp-tag" style="left: 568px; background-color: #2F8FA8">DR. LINJO &middot; GUEST</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sp-guest-ring", { opacity: 0.75 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+    window.__timelines["speaker"] = tl;
+  </script>
+</template>

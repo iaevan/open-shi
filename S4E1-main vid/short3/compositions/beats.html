@@ -1,0 +1,247 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 24px;
+      background: #D4601E;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.3);
+    }
+    .st-icon {
+      font-size: 54px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 18px 22px 18px;
+      border-radius: 26px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 12px solid #D4601E;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.34);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 1.05;
+      color: #B9500F;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 1.15;
+    }
+    .row .ic {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin: 7px 0;
+      font-size: 36px;
+    }
+    .row .tx {
+      padding: 7px 0;
+    }
+    .row.steps .ic {
+      border-radius: 50%;
+      background: #D4601E;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 29px;
+    }
+    .row.chip {
+      display: none;
+      margin: 4px 6px 4px 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(230, 113, 51, 0.26);
+      font-size: 30px;
+    }
+    .row.chip .ic {
+      display: none;
+    }
+    .foot {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 3px dotted rgba(91, 19, 78, 0.28);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 38px;
+      color: #B9500F;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 120px;
+      line-height: 1;
+      color: #B9500F;
+    }
+    .stat .lbl {
+      margin-top: 4px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 16px;
+      top: -22px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 140px;
+      line-height: 1;
+      color: #D4601E;
+    }
+    .quote .qt {
+      padding-top: 40px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #B9500F;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-ls1" class="clip beat" data-start="12.000" data-duration="19.200" data-track-index="1" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-ls1-in" class="cc"><div class="cc-title">Keep knocking</div><div id="bt-ls1-r0" class="row steps"><span class="ic">1</span><span class="tx">First door didn’t open</span></div><div id="bt-ls1-r1" class="row steps"><span class="ic">2</span><span class="tx">Knock on the second</span></div><div id="bt-ls1-r2" class="row steps"><span class="ic">∞</span><span class="tx">…and the next, and the next</span></div></div>
+    </div>
+    <div id="bt-ls2" class="clip beat" data-start="31.400" data-duration="11.000" data-track-index="2" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-ls2-in" class="cc"><div class="cc-title">We’ve spent too long…</div><div id="bt-ls2-r0" class="row chip"><span class="ic"></span><span class="tx">surviving</span></div><div id="bt-ls2-r1" class="row chip"><span class="ic"></span><span class="tx">enduring</span></div><div id="bt-ls2-r2" class="row chip"><span class="ic"></span><span class="tx">overcoming</span></div><div id="bt-ls2-r3" class="row chip"><span class="ic"></span><span class="tx">being strong</span></div><div id="bt-ls2-r4" class="row chip"><span class="ic"></span><span class="tx">being resilient</span></div></div>
+    </div>
+    <div id="bt-st3" class="clip beat" data-start="44.200" data-duration="6.800" data-track-index="3" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st3-in" class="sticker"><span class="st-icon">🏆</span><span class="st-text" style="font-size: 29px">Sticker. Poster. Shirt. Trophy. Medal.</span></div>
+    </div>
+    <div id="bt-cf4" class="clip beat" data-start="51.480" data-duration="1.700" data-track-index="4" style="left: 110px; top: 1132px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf4-in" class="cf-origin"><span id="bt-cf4-p0" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p1" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf4-p2" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p3" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p4" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf4-p5" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf4-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf4-p7" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf4-p8" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p9" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf4-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf4-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p12" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf4-p13" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf4-p14" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf4-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf4-p16" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf4-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p19" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p20" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf4-p21" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf4-p22" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf4-p23" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf4-p24" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf4-p25" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf4-p26" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p27" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p28" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf4-p29" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-cf5" class="clip beat" data-start="51.500" data-duration="1.700" data-track-index="5" style="left: 970px; top: 1132px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf5-in" class="cf-origin"><span id="bt-cf5-p0" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf5-p1" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf5-p2" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf5-p3" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf5-p4" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf5-p5" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf5-p6" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf5-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf5-p8" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf5-p9" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf5-p10" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf5-p11" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf5-p12" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf5-p13" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf5-p14" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf5-p15" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf5-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf5-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf5-p18" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf5-p19" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf5-p20" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf5-p21" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf5-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf5-p23" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf5-p24" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf5-p25" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf5-p26" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf5-p27" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf5-p28" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf5-p29" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-cf6" class="clip beat" data-start="54.880" data-duration="1.200" data-track-index="6" style="left: 110px; top: 1132px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf6-in" class="cf-origin"><span id="bt-cf6-p0" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf6-p1" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf6-p2" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf6-p3" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf6-p4" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf6-p5" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf6-p6" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf6-p7" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf6-p8" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf6-p9" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf6-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf6-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf6-p12" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf6-p13" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf6-p14" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf6-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf6-p16" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf6-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf6-p18" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf6-p19" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf6-p20" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf6-p21" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf6-p22" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf6-p23" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf6-p24" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf6-p25" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf6-p26" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf6-p27" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf6-p28" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf6-p29" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-cf7" class="clip beat" data-start="54.900" data-duration="1.200" data-track-index="1" style="left: 970px; top: 1132px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf7-in" class="cf-origin"><span id="bt-cf7-p0" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf7-p1" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf7-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf7-p3" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf7-p4" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf7-p5" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf7-p6" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf7-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf7-p8" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf7-p9" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf7-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf7-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf7-p12" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf7-p13" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf7-p14" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf7-p15" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf7-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf7-p17" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf7-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf7-p19" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf7-p20" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf7-p21" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf7-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf7-p23" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf7-p24" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf7-p25" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf7-p26" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf7-p27" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf7-p28" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf7-p29" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-ls1-in", { y: 70, scale: 0.9, rotation: -7.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 12.000);
+    tl.fromTo("#bt-ls1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 12.000);
+    tl.to("#bt-ls1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 30.960);
+    tl.fromTo("#bt-ls1-r0", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 14.260);
+    tl.fromTo("#bt-ls1-r0 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 14.260);
+    tl.fromTo("#bt-ls1-r1", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 17.620);
+    tl.fromTo("#bt-ls1-r1 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 17.620);
+    tl.fromTo("#bt-ls1-r2", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 27.220);
+    tl.fromTo("#bt-ls1-r2 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 27.220);
+    tl.fromTo("#bt-ls2-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 31.400);
+    tl.fromTo("#bt-ls2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 31.400);
+    tl.to("#bt-ls2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 42.160);
+    tl.set("#bt-ls2-r0", { display: "inline-flex" }, 34.280);
+    tl.fromTo("#bt-ls2-r0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 34.280);
+    tl.set("#bt-ls2-r1", { display: "inline-flex" }, 35.960);
+    tl.fromTo("#bt-ls2-r1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 35.960);
+    tl.set("#bt-ls2-r2", { display: "inline-flex" }, 37.480);
+    tl.fromTo("#bt-ls2-r2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 37.480);
+    tl.set("#bt-ls2-r3", { display: "inline-flex" }, 39.640);
+    tl.fromTo("#bt-ls2-r3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 39.640);
+    tl.set("#bt-ls2-r4", { display: "inline-flex" }, 40.760);
+    tl.fromTo("#bt-ls2-r4", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 40.760);
+    tl.fromTo("#bt-st3-in", { y: 70, scale: 0.9, rotation: -8 }, { y: 0, scale: 1, rotation: -2, duration: 0.55, ease: "back.out(1.5)" }, 44.200);
+    tl.fromTo("#bt-st3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 44.200);
+    tl.to("#bt-st3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 50.760);
+    [[-71.5, -220.1, 569.4, -82.4, 0.064],[-104.8, -264.2, 384.5, 129.8, 0.108],[-232.8, -370.4, 514.8, 13.6, 0.088],[-95.8, -249.4, 391.3, -141.4, 0.021],[-55.9, -287.1, 623.1, -141.8, 0.069],[-135.4, -395.4, 436.8, -18.3, 0.095],[-213.6, -242.8, 483.5, 341.1, 0.023],[-233.5, -302.3, 561.8, 475.3, 0.034],[-228.2, -416.0, 553.5, 426.1, 0.055],[-198.3, -225.7, 630.8, 223.7, 0.099],[-184.3, -234.2, 618.5, -431.6, 0.046],[-55.0, -213.4, 513.2, -514.8, 0.097],[-55.3, -393.2, 683.6, 41.7, 0.119],[-180.8, -433.9, 500.6, -331.2, 0.009],[-140.3, -381.2, 526.9, -220.7, 0.011],[-111.9, -333.9, 456.4, -432.0, 0.02],[-161.1, -282.3, 665.5, 338.9, 0.107],[-236.1, -430.5, 667.2, 265.4, 0.065],[-168.1, -385.2, 558.3, 53.9, 0.099],[-244.9, -233.4, 688.8, 247.0, 0.052],[-59.7, -218.9, 559.8, 45.2, 0.028],[-90.1, -437.2, 467.1, -174.8, 0.003],[-100.2, -296.4, 633.9, -507.4, 0.079],[-59.1, -300.8, 468.7, 105.1, 0.119],[-144.8, -271.5, 667.6, -446.7, 0.105],[-174.5, -204.3, 526.2, -95.2, 0.082],[-180.1, -272.5, 687.1, -171.4, 0.047],[-72.6, -360.3, 621.9, 414.1, 0.065],[-173.2, -414.4, 696.2, -382.0, 0.045],[-52.0, -266.6, 626.3, -531.8, 0.004]].forEach(function (p, k) {
+      var el = "#bt-cf4-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.60, ease: "power2.out" }, 51.480 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 51.480 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 1.15, ease: "power2.in" }, 51.480 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, 52.730);
+    });
+    [[103.5, -384.5, 465.3, 365.6, 0.105],[157.2, -279.7, 652.7, -367.6, 0.04],[190.3, -239.3, 669.9, 295.5, 0.105],[64.0, -275.7, 523.5, 437.8, 0.011],[75.2, -417.6, 473.4, -74.9, 0.057],[217.6, -384.5, 489.9, 325.6, 0.025],[52.5, -414.3, 586.8, -70.9, 0.065],[154.1, -300.7, 543.2, 375.1, 0.077],[232.7, -357.9, 434.4, -176.1, 0.047],[194.6, -293.0, 629.2, -522.4, 0.07],[52.6, -284.5, 453.3, 34.6, 0.087],[177.8, -438.0, 688.5, 140.4, 0.028],[246.1, -236.9, 551.6, -131.1, 0.055],[76.9, -246.4, 462.0, -159.8, 0.033],[176.9, -200.1, 577.6, 11.1, 0.085],[136.6, -202.1, 551.5, -460.6, 0.083],[55.8, -277.4, 685.8, -504.3, 0.067],[119.7, -353.4, 690.3, 414.6, 0.05],[124.4, -256.4, 405.1, 409.2, 0.007],[157.5, -235.1, 589.9, 449.1, 0.093],[123.7, -328.4, 488.1, -410.9, 0.02],[136.4, -377.9, 525.5, -517.7, 0.054],[110.8, -389.9, 389.0, 23.3, 0.105],[118.7, -225.1, 612.4, -297.1, 0.068],[104.4, -321.5, 445.0, -192.2, 0.048],[241.2, -321.2, 622.6, 422.4, 0.002],[162.9, -220.4, 481.4, -171.6, 0.065],[207.2, -316.2, 613.8, 299.1, 0.031],[118.1, -419.5, 648.9, 459.0, 0.073],[229.7, -389.7, 574.9, -6.0, 0.083]].forEach(function (p, k) {
+      var el = "#bt-cf5-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.60, ease: "power2.out" }, 51.500 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 51.500 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 1.15, ease: "power2.in" }, 51.500 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, 52.750);
+    });
+    [[-82.0, -243.8, 699.5, -330.4, 0.081],[-108.8, -439.7, 638.0, -234.0, 0.111],[-161.7, -407.8, 696.1, -415.2, 0.062],[-102.2, -306.6, 477.5, 489.3, 0.01],[-81.3, -237.8, 484.6, -210.2, 0.065],[-117.8, -208.0, 448.4, -174.0, 0.089],[-230.6, -359.6, 635.7, 344.7, 0.119],[-196.7, -378.3, 675.9, -438.9, 0.059],[-119.4, -277.8, 443.3, 112.7, 0.094],[-148.9, -439.4, 624.8, 34.7, 0.029],[-197.8, -354.5, 587.6, -117.4, 0.095],[-236.7, -287.0, 484.2, 296.4, 0.089],[-181.7, -412.6, 669.6, -503.5, 0.105],[-162.2, -388.8, 408.7, -452.0, 0.039],[-87.7, -329.3, 564.4, -97.7, 0.048],[-193.7, -289.3, 426.7, 264.2, 0.008],[-67.8, -422.0, 384.9, 157.4, 0.048],[-69.0, -264.2, 502.3, 281.1, 0.038],[-170.6, -204.7, 528.0, -466.4, 0.094],[-144.1, -415.8, 448.2, -58.6, 0.021],[-227.4, -219.7, 455.0, -514.4, 0.116],[-240.1, -417.8, 634.0, -427.9, 0.022],[-94.2, -383.6, 571.1, 24.4, 0.063],[-199.1, -357.0, 525.1, 160.2, 0.049],[-181.7, -245.9, 429.1, -397.9, 0.116],[-58.4, -403.9, 585.2, -394.0, 0.012],[-66.1, -310.8, 440.1, -133.3, 0.075],[-132.7, -438.1, 525.7, 402.0, 0.104],[-216.2, -245.5, 644.0, -526.4, 0.033],[-114.1, -379.6, 456.3, -184.7, 0.028]].forEach(function (p, k) {
+      var el = "#bt-cf6-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.10, ease: "power2.out" }, 54.880 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 54.880 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.65, ease: "power2.in" }, 54.880 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, 55.630);
+    });
+    [[159.7, -242.5, 689.0, -90.5, 0.095],[113.4, -295.4, 479.5, -85.2, 0.065],[53.6, -252.4, 509.0, -314.6, 0.047],[157.5, -381.2, 434.5, -49.4, 0.085],[127.0, -328.4, 678.2, -421.1, 0.106],[76.4, -328.0, 633.3, 483.9, 0.055],[210.2, -307.4, 509.4, 255.1, 0.106],[236.1, -241.5, 550.0, -473.4, 0.113],[156.6, -224.2, 577.0, 315.0, 0.073],[165.9, -353.8, 612.8, -32.7, 0.048],[93.8, -391.1, 544.6, -154.1, 0.052],[201.5, -320.3, 481.8, -461.1, 0.098],[128.2, -227.2, 445.7, 340.0, 0.107],[134.9, -353.5, 624.8, -451.3, 0.004],[163.8, -419.6, 446.4, -357.5, 0.103],[207.8, -421.1, 613.6, 162.9, 0.102],[121.2, -222.1, 550.5, -87.4, 0.043],[161.9, -393.7, 454.4, -66.1, 0.096],[175.8, -377.4, 676.9, 52.5, 0.028],[152.0, -410.5, 671.8, 144.3, 0.099],[75.0, -220.7, 647.2, 235.0, 0.074],[107.5, -234.3, 546.9, 306.3, 0.079],[124.8, -345.4, 433.3, -441.7, 0.011],[58.9, -351.0, 464.2, 16.6, 0.12],[246.2, -373.1, 526.4, -412.9, 0.007],[73.8, -385.4, 514.4, -85.2, 0.109],[248.5, -293.1, 533.9, 83.4, 0.113],[205.2, -375.4, 588.8, 357.3, 0.08],[223.2, -439.6, 612.6, 193.9, 0.116],[68.7, -244.5, 575.9, 397.2, 0.104]].forEach(function (p, k) {
+      var el = "#bt-cf7-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.10, ease: "power2.out" }, 54.900 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 54.900 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.65, ease: "power2.in" }, 54.900 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.35, ease: "power1.in" }, 55.650);
+    });
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

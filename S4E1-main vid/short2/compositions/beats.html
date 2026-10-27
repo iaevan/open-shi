@@ -1,0 +1,207 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 24px;
+      background: #DE6384;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.3);
+    }
+    .st-icon {
+      font-size: 54px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 18px 22px 18px;
+      border-radius: 26px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 12px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.34);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 1.05;
+      color: #C13D66;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 1.15;
+    }
+    .row .ic {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin: 7px 0;
+      font-size: 36px;
+    }
+    .row .tx {
+      padding: 7px 0;
+    }
+    .row.steps .ic {
+      border-radius: 50%;
+      background: #DE6384;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 29px;
+    }
+    .row.chip {
+      display: none;
+      margin: 4px 6px 4px 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(222, 99, 132, 0.30);
+      font-size: 30px;
+    }
+    .row.chip .ic {
+      display: none;
+    }
+    .foot {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 3px dotted rgba(91, 19, 78, 0.28);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 38px;
+      color: #C13D66;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 120px;
+      line-height: 1;
+      color: #C13D66;
+    }
+    .stat .lbl {
+      margin-top: 4px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 16px;
+      top: -22px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 140px;
+      line-height: 1;
+      color: #DE6384;
+    }
+    .quote .qt {
+      padding-top: 40px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #C13D66;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="8.960" data-duration="3.440" data-track-index="1" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st1-in" class="sticker"><span class="st-icon">✅</span><span class="st-text" style="font-size: 34px">“Everything’s good.”</span></div>
+    </div>
+    <div id="bt-ls2" class="clip beat" data-start="30.000" data-duration="11.000" data-track-index="2" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-ls2-in" class="cc"><div class="cc-title">What patients hear:</div><div id="bt-ls2-r0" class="row steps"><span class="ic">✕</span><span class="tx">Nothing’s really wrong</span></div><div id="bt-ls2-r1" class="row steps"><span class="ic">✕</span><span class="tx">It’s just stress</span></div><div id="bt-ls2-r2" class="row steps"><span class="ic">✕</span><span class="tx">It’s all in your head</span></div><div id="bt-ls2-r3" class="row steps"><span class="ic">✕</span><span class="tx">Go home, sort it out</span></div></div>
+    </div>
+    <div id="bt-st3" class="clip beat" data-start="42.200" data-duration="5.400" data-track-index="3" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st3-in" class="sticker"><span class="st-icon">😟</span><span class="st-text" style="font-size: 29px">Feel like you’re fretting about <em>nothing</em></span></div>
+    </div>
+    <div id="bt-qt4" class="clip beat" data-start="52.000" data-duration="6.200" data-track-index="4" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-qt4-in" class="cc quote"><div class="qm">&ldquo;</div><div class="qt" style="font-size: 40px">…almost regret <em>speaking up</em>.</div><div class="qw">Dr. Linjo</div></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="59.600" data-duration="6.800" data-track-index="5" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st5-in" class="sticker"><span class="st-icon">💛</span><span class="st-text" style="font-size: 33px">A space to figure it <em>all out</em></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.9, rotation: -8 }, { y: 0, scale: 1, rotation: -2, duration: 0.55, ease: "back.out(1.5)" }, 8.960);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 8.960);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 12.160);
+    tl.fromTo("#bt-ls2-in", { y: 70, scale: 0.9, rotation: -7.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 30.000);
+    tl.fromTo("#bt-ls2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 30.000);
+    tl.to("#bt-ls2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 40.760);
+    tl.fromTo("#bt-ls2-r0", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 32.140);
+    tl.fromTo("#bt-ls2-r0 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 32.140);
+    tl.fromTo("#bt-ls2-r1", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 33.820);
+    tl.fromTo("#bt-ls2-r1 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 33.820);
+    tl.fromTo("#bt-ls2-r2", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 34.940);
+    tl.fromTo("#bt-ls2-r2 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 34.940);
+    tl.fromTo("#bt-ls2-r3", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 35.980);
+    tl.fromTo("#bt-ls2-r3 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 35.980);
+    tl.fromTo("#bt-st3-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 42.200);
+    tl.fromTo("#bt-st3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 42.200);
+    tl.to("#bt-st3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 47.360);
+    tl.fromTo("#bt-qt4-in", { y: 70, scale: 0.9, rotation: -7.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 52.000);
+    tl.fromTo("#bt-qt4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 52.000);
+    tl.to("#bt-qt4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 57.960);
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 59.600);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 59.600);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 66.160);
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

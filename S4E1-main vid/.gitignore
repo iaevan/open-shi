@@ -1,0 +1,8 @@
+.cache/
+short*/assets/host.mp4
+short*/assets/guest.mp4
+short*/.hyperframes/
+renders/raw/
+renders/work-*/
+renders/.*hf-transaction*/
+__pycache__/

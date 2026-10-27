@@ -1,0 +1,213 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 24px;
+      background: #B9378D;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.3);
+    }
+    .st-icon {
+      font-size: 54px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 18px 22px 18px;
+      border-radius: 26px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 12px solid #B9378D;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.34);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 1.05;
+      color: #B9378D;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 31px;
+      line-height: 1.15;
+    }
+    .row .ic {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin: 7px 0;
+      font-size: 36px;
+    }
+    .row .tx {
+      padding: 7px 0;
+    }
+    .row.steps .ic {
+      border-radius: 50%;
+      background: #B9378D;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 29px;
+    }
+    .row.chip {
+      display: none;
+      margin: 4px 6px 4px 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(185, 55, 141, 0.24);
+      font-size: 30px;
+    }
+    .row.chip .ic {
+      display: none;
+    }
+    .foot {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 3px dotted rgba(91, 19, 78, 0.28);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 38px;
+      color: #B9378D;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 120px;
+      line-height: 1;
+      color: #B9378D;
+    }
+    .stat .lbl {
+      margin-top: 4px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 16px;
+      top: -22px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 140px;
+      line-height: 1;
+      color: #B9378D;
+    }
+    .quote .qt {
+      padding-top: 40px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #B9378D;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="0.500" data-duration="3.700" data-track-index="1" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st1-in" class="sticker"><span class="st-icon">🧠</span><span class="st-text" style="font-size: 32px">My default trauma response is <em>fawn</em></span></div>
+    </div>
+    <div id="bt-st2" class="clip beat" data-start="4.500" data-duration="6.900" data-track-index="2" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st2-in" class="sticker"><span class="st-icon">🦁</span><span class="st-text" style="font-size: 32px">Fight · Flight · Freeze · <em>Fawn</em></span></div>
+    </div>
+    <div id="bt-ls3" class="clip beat" data-start="19.600" data-duration="15.800" data-track-index="3" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-ls3-in" class="cc"><div class="cc-title">A lion shows up…</div><div id="bt-ls3-r0" class="row steps"><span class="ic">🏃🏾‍♀️</span><span class="tx">Flight: run away</span></div><div id="bt-ls3-r1" class="row steps"><span class="ic">🥊</span><span class="tx">Fight: defend yourself</span></div><div id="bt-ls3-r2" class="row steps"><span class="ic">🧊</span><span class="tx">Freeze: hope it leaves</span></div><div id="bt-ls3-r3" class="row steps"><span class="ic">🐱</span><span class="tx">Fawn: “nice kitty…”</span></div></div>
+    </div>
+    <div id="bt-st4" class="clip beat" data-start="40.600" data-duration="5.400" data-track-index="4" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st4-in" class="sticker"><span class="st-icon">🕊️</span><span class="st-text" style="font-size: 31px">Keep the peace. Keep <em>everyone</em> happy.</span></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="46.200" data-duration="6.200" data-track-index="5" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st5-in" class="sticker"><span class="st-icon">🔧</span><span class="st-text" style="font-size: 29px">“You criticize me — I work on <em>fixing myself</em>.”</span></div>
+    </div>
+    <div id="bt-st6" class="clip beat" data-start="57.000" data-duration="5.200" data-track-index="6" style="left: 60px; width: 448px; bottom: 789px">
+      <div id="bt-st6-in" class="sticker"><span class="st-icon">🎯</span><span class="st-text" style="font-size: 33px">Trying to be <em>“good enough”</em></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.9, rotation: -8 }, { y: 0, scale: 1, rotation: -2, duration: 0.55, ease: "back.out(1.5)" }, 0.500);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.500);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 3.960);
+    tl.fromTo("#bt-st2-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 4.500);
+    tl.fromTo("#bt-st2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 4.500);
+    tl.to("#bt-st2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 11.160);
+    tl.fromTo("#bt-ls3-in", { y: 70, scale: 0.9, rotation: -7.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 19.600);
+    tl.fromTo("#bt-ls3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 19.600);
+    tl.to("#bt-ls3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 35.160);
+    tl.fromTo("#bt-ls3-r0", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 23.440);
+    tl.fromTo("#bt-ls3-r0 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 23.440);
+    tl.fromTo("#bt-ls3-r1", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 25.120);
+    tl.fromTo("#bt-ls3-r1 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 25.120);
+    tl.fromTo("#bt-ls3-r2", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 28.160);
+    tl.fromTo("#bt-ls3-r2 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 28.160);
+    tl.fromTo("#bt-ls3-r3", { height: 0, opacity: 0, x: -24 }, { height: "auto", opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 31.840);
+    tl.fromTo("#bt-ls3-r3 .ic", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 31.840);
+    tl.fromTo("#bt-st4-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 40.600);
+    tl.fromTo("#bt-st4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 40.600);
+    tl.to("#bt-st4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 45.760);
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.9, rotation: -8 }, { y: 0, scale: 1, rotation: -2, duration: 0.55, ease: "back.out(1.5)" }, 46.200);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 46.200);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 52.160);
+    tl.fromTo("#bt-st6-in", { y: 70, scale: 0.9, rotation: -4.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 57.000);
+    tl.fromTo("#bt-st6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 57.000);
+    tl.to("#bt-st6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 61.960);
+    window.__timelines["beats"] = tl;
+  </script>
+</template>
