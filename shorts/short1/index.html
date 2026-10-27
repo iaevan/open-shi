@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #120A0F;
+      }
+      .panel {
+        position: absolute;
+        left: 10px;
+        width: 1060px;
+        height: 598px;
+        border-radius: 30px;
+        overflow: hidden;
+        background: #050304;
+        box-shadow: 0 24px 60px rgba(216, 0, 104, 0.22), 0 0 0 2px rgba(255, 255, 255, 0.10);
+      }
+      .cam {
+        position: absolute;
+        inset: 0;
+      }
+      .cam video {
+        position: absolute;
+      }
+      #panel-top {
+        top: 372px;
+        z-index: 2;
+      }
+      #panel-bot {
+        top: 990px;
+        z-index: 2;
+      }
+      #cam-top {
+        transform-origin: 0% 100%;
+      }
+      #cam-bot {
+        transform-origin: 0% 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="87.170"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="backdrop" data-composition-id="backdrop" data-composition-src="compositions/backdrop.html" data-start="0" data-duration="87.170" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 0" data-no-timeline></div>
+
+      <div id="panel-top" class="panel">
+        <div id="cam-top" class="cam">
+          <video id="top-solo" class="clip" src="assets/clip.mp4" playsinline data-has-audio="true" data-start="0" data-duration="30.400" data-media-start="0" data-track-index="1" data-layout-allow-overflow style="left: -400.6px; top: -296.4px; width: 1724.7px; height: 970.2px"></video>
+          <video id="top-split" class="clip" src="assets/clip.mp4" playsinline data-has-audio="true" data-start="30.4" data-duration="53.470" data-media-start="30.4" data-track-index="2" data-layout-allow-overflow style="left: -47.1px; top: -336.8px; width: 2261.3px; height: 1272.0px"></video>
+        </div>
+      </div>
+      <div id="panel-bot" class="panel">
+        <div id="cam-bot" class="cam">
+          <video id="bot-split" class="clip" src="assets/clip-silent.mp4" playsinline muted data-start="30.4" data-duration="53.470" data-media-start="30.4" data-track-index="3" data-layout-allow-overflow style="left: -1154.2px; top: -336.8px; width: 2261.3px; height: 1272.0px"></video>
+        </div>
+      </div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="83.870" data-track-index="15" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="beats" data-composition-id="beats" data-composition-src="compositions/beats.html" data-start="0" data-duration="83.870" data-track-index="16" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="83.870" data-track-index="17" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="83.720" data-duration="3.450" data-track-index="19" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // punch-ins on emphasis: hard cut in, ease back out
+      tl.set(["#cam-top", "#cam-bot"], { scale: 1 }, 0);
+      tl.set("#cam-bot", { scale: 1.1 }, 31.700);
+      tl.to("#cam-bot", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 34.400);
+      tl.set("#cam-bot", { scale: 1.12 }, 49.400);
+      tl.to("#cam-bot", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 54.300);
+      tl.set("#cam-bot", { scale: 1.14 }, 77.880);
+      tl.to("#cam-bot", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 79.600);
+      tl.set("#cam-bot", { scale: 1.1 }, 82.700);
+      tl.to("#cam-bot", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 83.750);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-block {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 176px;
+      height: 184px;
+    }
+    #hk-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #hk-l1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 54px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+    #hk-l2 {
+      margin-top: 4px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 74px;
+      line-height: 1.08;
+      color: #FF4FA3;
+    }
+    #hk-swash {
+      position: absolute;
+      left: 250px;
+      top: 168px;
+      width: 500px;
+      height: 26px;
+      overflow: visible;
+    }
+    #hk-bug {
+      position: absolute;
+      left: 806px;
+      top: 390px;
+      width: 246px;
+      height: 69px;
+    }
+    #hk-bug-img {
+      width: 246px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "hookLine1", "type": "string", "label": "Hook line 1", "default": "Building it all alone?"}, {"id": "hookLine2", "type": "string", "label": "Hook line 2", "default": "You need your circle."}]'>
+    <div id="hk-block" class="clip" data-start="0" data-duration="37.546">
+      <div id="hk-inner">
+        <div id="hk-l1" data-var-text="hookLine1">Building it all alone?</div>
+        <div id="hk-l2" data-var-text="hookLine2">You need your circle.</div>
+      </div>
+      <svg id="hk-swash" viewBox="0 0 500 26" data-layout-ignore>
+        <path id="hk-swash-path" d="M6 18 C 120 4, 300 4, 494 14" fill="none" stroke="#F6CB7B"
+          stroke-width="6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div id="hk-bug" class="clip" data-start="0" data-duration="37.546">
+      <img id="hk-bug-img" src="assets/logo.png" alt="HOPE Chat Live" />
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 is the thumbnail: the hook and the logo are already on screen; the swash draws in
+    tl.fromTo("#hk-swash-path", { strokeDasharray: 520, strokeDashoffset: 520 },
+      { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 0.3);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

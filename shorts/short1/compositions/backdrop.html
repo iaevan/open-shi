@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #120A0F;
+    }
+    #bd-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 620px at 8% 4%, rgba(216, 0, 104, 0.42), transparent 70%),
+        radial-gradient(800px 700px at 100% 58%, rgba(216, 0, 104, 0.20), transparent 70%),
+        radial-gradient(700px 520px at 20% 100%, rgba(246, 203, 123, 0.10), transparent 70%),
+        linear-gradient(180deg, #1a0a13 0%, #120A0F 45%, #0c0609 100%);
+    }
+    #bd-tagline {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1640px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: 0.32em;
+      color: rgba(255, 79, 163, 0.75);
+    }
+    #bd-series {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1696px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="backdrop" data-width="1080" data-height="1920" data-no-timeline>
+    <div id="bd-glow" data-layout-ignore></div>
+    <div id="bd-tagline" data-layout-allow-caption-zone>BOLD · BRILLIANT · BEAUTIFUL</div>
+    <div id="bd-series" data-layout-allow-caption-zone>HOPE CHAT LIVE · THE ART OF LIVING WELL</div>
+  </div>
+</template>
