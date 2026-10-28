@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #5B134E;
+      }
+      #frame {
+        position: absolute;
+        left: 40px;
+        top: 452px;
+        width: 1000px;
+        height: 563px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #1b0c18;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35), 0 0 0 6px #F6F3E9;
+        z-index: 2;
+      }
+      #cam {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 40%;
+      }
+      #cam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1000px;
+        height: 563px;
+        object-fit: cover;
+      }
+      #pip {
+        position: absolute;
+        left: 824px;
+        top: 438px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #1b0c18;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 0 6px #F6F3E9;
+        z-index: 3;
+      }
+      #pip video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="67.650" data-width="1080" data-height="1920">
+      <div id="backdrop" data-composition-id="backdrop" data-composition-src="compositions/backdrop.html" data-start="0.000" data-duration="67.650" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 0"></div>
+
+      <div id="frame">
+        <div id="cam" data-layout-allow-overflow>
+          <video id="v-main" class="clip" src="assets/main.mp4" playsinline data-has-audio="true"
+            data-start="0" data-duration="64.250" data-track-index="1"></video>
+        </div>
+      </div>
+      <div id="pip">
+        <video id="v-pip" class="clip" src="assets/pip.mp4" playsinline muted
+          data-start="0" data-duration="64.250" data-track-index="2"></video>
+      </div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.000" data-duration="64.250" data-track-index="15" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="beats" data-composition-id="beats" data-composition-src="compositions/beats.html" data-start="0.000" data-duration="64.250" data-track-index="16" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.000" data-duration="64.250" data-track-index="17" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="64.100" data-duration="3.550" data-track-index="19" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+
+      <audio id="music" src="assets/music.m4a" data-start="0" data-duration="67.650" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx" src="assets/sfx.m4a" data-start="0" data-duration="67.650" data-volume="1" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#cam", { scale: 1 }, 0);
+      tl.set("#cam", { scale: 1.07 }, 13.500);
+      tl.set("#cam", { scale: 1.0 }, 22.650);
+      tl.set("#cam", { scale: 1.07 }, 27.670);
+      tl.set("#cam", { scale: 1.0 }, 36.280);
+      tl.set("#cam", { scale: 1.07 }, 51.070);
+      tl.set("#cam", { scale: 1.0 }, 57.320);
+      tl.set("#cam", { scale: 1.1 }, 17.160);
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 19.560);
+      tl.set("#cam", { scale: 1.1 }, 61.190);
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 62.990);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

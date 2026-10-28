@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-block {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 282px;
+      height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    #hk-l1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 66px;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    #hk-l2 {
+      align-self: flex-start;
+      padding: 4px 22px 10px;
+      border-radius: 18px;
+      background: #5B134E;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 66px;
+      line-height: 1.0;
+      color: #FFAE82;
+      box-shadow: 0 10px 24px rgba(91, 19, 78, 0.35);
+    }
+    #hk-track {
+      position: absolute;
+      left: 40px;
+      top: 268px;
+      width: 1000px;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    #hk-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1000px;
+      height: 8px;
+      border-radius: 4px;
+      background: #ffffff;
+      transform-origin: 0% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id": "hookLine1", "type": "string", "label": "Hook line 1", "default": "Can success keep"}, {"id": "hookAccent", "type": "string", "label": "Hook accent words", "default": "you from growing?"}]'>
+    <div id="hk-track" class="clip" data-start="0" data-duration="64.250" data-layout-ignore><div id="hk-fill"></div></div>
+    <div id="hk-block" class="clip" data-start="0" data-duration="64.250">
+      <div id="hk-l1" data-var-text="hookLine1">Can success keep</div>
+      <div id="hk-l2" data-var-text="hookAccent">you from growing?</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 is the thumbnail: the headline is already on screen; the accent label slides home and the bar fills
+    tl.fromTo("#hk-l2", { x: -24 }, { x: 0, duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#hk-fill", { scaleX: 0 }, { scaleX: 1, duration: 64.250, ease: "none" }, 0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

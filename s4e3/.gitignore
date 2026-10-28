@@ -5,3 +5,6 @@ renders/raw/
 renders/work-*/
 renders/.*hf-transaction*/
 __pycache__/
+short*/assets/main.mp4
+short*/assets/pip.mp4
+short*/.hyperframes/

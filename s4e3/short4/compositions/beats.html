@@ -1,0 +1,202 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35), 0 0 0 5px #F6F3E9;
+    }
+    .st-icon {
+      font-size: 60px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 20px 26px 22px;
+      border-radius: 28px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 14px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.38);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.05;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .chip {
+      display: none;
+      align-items: center;
+      padding: 8px 22px 10px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.22;
+    }
+    .stat .lbl {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 18px;
+      top: -26px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1;
+    }
+    .quote .qt {
+      padding-top: 44px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qt em {
+      font-style: normal;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="0.400" data-duration="5.200" data-track-index="1" style="left: 50px; width: 980px; bottom: 764px">
+      <div id="bt-st1-in" class="sticker" style="background: #5B134E"><span class="st-icon">💼</span><span class="st-text" style="font-size: 32px">Moved from New York City, joined <em>JP Morgan Chase</em></span></div>
+    </div>
+    <div id="bt-st2" class="clip beat" data-start="8.800" data-duration="4.800" data-track-index="2" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st2-in" class="sticker" style="background: #5B134E"><span class="st-icon">🎤</span><span class="st-text" style="font-size: 34px">A roundtable. A speaker who <em>stood out.</em></span></div>
+    </div>
+    <div id="bt-ch3" class="clip beat" data-start="16.660" data-duration="2.540" data-track-index="3" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch3-in" class="cc" style="border-top-color: #2F8FA8"><div class="cc-title" style="color: #237A93">First impression:</div><div class="chips"><span id="bt-ch3-c0" class="chip">Tall</span><span id="bt-ch3-c1" class="chip">Dark</span><span id="bt-ch3-c2" class="chip">Handsome</span></div></div>
+    </div>
+    <div id="bt-st4" class="clip beat" data-start="25.940" data-duration="6.400" data-track-index="4" style="left: 60px; width: 960px; bottom: 764px">
+      <div id="bt-st4-in" class="sticker" style="background: #5B134E"><span class="st-icon">💍</span><span class="st-text" style="font-size: 33px">Her fiancé waited: “give me <em>five minutes</em>”</span></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="37.520" data-duration="5.600" data-track-index="5" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st5-in" class="sticker" style="background: #5B134E"><span class="st-icon">💳</span><span class="st-text" style="font-size: 34px">His business card case? <em>Kente cloth.</em></span></div>
+    </div>
+    <div id="bt-st6" class="clip beat" data-start="44.560" data-duration="6.000" data-track-index="6" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st6-in" class="sticker" style="background: #5B134E"><span class="st-icon">🙋🏾‍♀️</span><span class="st-text" style="font-size: 34px">“Would you <em>mentor me?</em>” “Let’s talk.”</span></div>
+    </div>
+    <div id="bt-qt7" class="clip beat" data-start="53.060" data-duration="6.700" data-track-index="1" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt7-in" class="cc quote" style="border-top-color: #2F8FA8"><div class="qm" style="color: #2F8FA8">&ldquo;</div><div class="qt" style="font-size: 48px">I can mentor you, but you’ve got to <em>drive the bus.</em></div><div class="qw" style="color: #237A93">A mentor to Andrea</div></div>
+    </div>
+    <div id="bt-st8" class="clip beat" data-start="60.470" data-duration="4.200" data-track-index="2" style="left: 110px; width: 860px; bottom: 764px">
+      <div id="bt-st8-in" class="sticker" style="background: #5B134E"><span class="st-icon">🎀</span><span class="st-text" style="font-size: 38px">Now her daughter’s <em>godfather</em></span></div>
+    </div>
+    <div id="bt-cf9" class="clip beat" data-start="63.470" data-duration="1.500" data-track-index="3" style="left: 540px; top: 1040px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf9-in" class="cf-origin"><span id="bt-cf9-p0" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf9-p1" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf9-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p3" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf9-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p5" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf9-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf9-p7" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf9-p8" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p9" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf9-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf9-p11" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf9-p12" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf9-p13" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf9-p14" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf9-p15" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf9-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf9-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p19" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf9-p20" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p21" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf9-p22" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p23" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf9-p24" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p25" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf9-p26" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p27" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf9-p28" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p29" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf9-p30" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p31" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf9-p32" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p33" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-qt10" class="clip beat" data-start="66.460" data-duration="3.860" data-track-index="4" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt10-in" class="cc quote" style="border-top-color: #2F8FA8"><div class="qm" style="color: #2F8FA8">&ldquo;</div><div class="qt" style="font-size: 46px">He believed in me <em>before I believed in myself.</em></div><div class="qw" style="color: #237A93">Andrea Harrison</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 0.400);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.400);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 5.360);
+    tl.fromTo("#bt-st2-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 8.800);
+    tl.fromTo("#bt-st2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 8.800);
+    tl.to("#bt-st2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 13.360);
+    tl.fromTo("#bt-ch3-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 16.660);
+    tl.fromTo("#bt-ch3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 16.660);
+    tl.to("#bt-ch3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 18.960);
+    tl.set("#bt-ch3-c0", { display: "inline-flex" }, 17.160);
+    tl.fromTo("#bt-ch3-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 17.160);
+    tl.set("#bt-ch3-c1", { display: "inline-flex" }, 17.560);
+    tl.fromTo("#bt-ch3-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 17.560);
+    tl.set("#bt-ch3-c2", { display: "inline-flex" }, 18.040);
+    tl.fromTo("#bt-ch3-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 18.040);
+    tl.fromTo("#bt-st4-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 25.940);
+    tl.fromTo("#bt-st4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 25.940);
+    tl.to("#bt-st4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 32.100);
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 37.520);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 37.520);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 42.880);
+    tl.fromTo("#bt-st6-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 44.560);
+    tl.fromTo("#bt-st6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 44.560);
+    tl.to("#bt-st6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 50.320);
+    tl.fromTo("#bt-qt7-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 53.060);
+    tl.fromTo("#bt-qt7-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 53.060);
+    tl.to("#bt-qt7-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 59.520);
+    tl.fromTo("#bt-st8-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 60.470);
+    tl.fromTo("#bt-st8-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 60.470);
+    tl.to("#bt-st8-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 64.430);
+    [[-98.5, -290.1, 441.8, -492.7, 0.016],[-75.5, -207.3, 536.0, -118.3, 0.069],[-311.9, -256.2, 386.4, -251.9, 0.049],[171.8, -359.1, 411.1, 339.4, 0.046],[-298.1, -213.9, 455.0, -447.1, 0.108],[62.0, -234.1, 400.6, 481.7, 0.059],[-267.4, -406.5, 526.0, 91.1, 0.053],[269.8, -302.3, 430.7, 109.4, 0.064],[153.6, -428.0, 649.9, 3.9, 0.024],[-109.6, -268.2, 590.3, 332.8, 0.103],[-118.4, -417.9, 474.6, -302.6, 0.004],[-93.5, -400.2, 665.3, -350.7, 0.048],[328.7, -404.5, 388.2, 510.9, 0.019],[-370.0, -383.4, 489.4, -356.2, 0.052],[-274.3, -335.4, 510.3, -453.4, 0.008],[-354.1, -359.2, 624.6, 29.5, 0.018],[158.2, -435.2, 400.2, -521.7, 0.017],[120.2, -229.0, 475.8, -188.5, 0.044],[-220.3, -410.0, 390.6, 502.4, 0.091],[-244.9, -432.8, 521.3, -450.0, 0.073],[236.6, -389.7, 501.9, -422.9, 0.087],[166.7, -323.5, 408.9, 462.8, 0.068],[-33.9, -212.2, 395.7, -419.7, 0.025],[158.3, -346.8, 387.2, -146.8, 0.052],[363.8, -379.8, 572.1, 344.8, 0.068],[-133.7, -292.2, 546.3, -328.1, 0.035],[310.7, -378.4, 676.8, 520.3, 0.027],[-319.5, -300.7, 618.2, 331.3, 0.089],[12.4, -350.0, 686.3, 305.9, 0.035],[-231.2, -288.8, 686.7, 374.8, 0.037],[-78.3, -292.0, 674.1, 25.5, 0.083],[243.9, -345.2, 495.9, -78.3, 0.059],[-175.7, -216.5, 614.6, -247.4, 0.05],[94.7, -398.0, 695.8, -244.0, 0.099]].forEach(function (p, k) {
+      var el = "#bt-cf9-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.40, ease: "power2.out" }, 63.470 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 63.470 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.95, ease: "power2.in" }, 63.470 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 64.570);
+    });
+    tl.fromTo("#bt-qt10-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 66.460);
+    tl.fromTo("#bt-qt10-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 66.460);
+    tl.to("#bt-qt10-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 70.080);
+    window.__timelines["beats"] = tl;
+  </script>
+</template>
