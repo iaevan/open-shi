@@ -1,0 +1,530 @@
+{
+ "slug": "S4E1",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 190.42,
+   "src_end": 198.356,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 207.082,
+   "src_end": 209.632,
+   "body_start": 7.916
+  },
+  {
+   "src_start": 210.626,
+   "src_end": 241.228,
+   "body_start": 10.446
+  },
+  {
+   "src_start": 242.067,
+   "src_end": 257.242,
+   "body_start": 41.028
+  },
+  {
+   "src_start": 257.675,
+   "src_end": 303.546,
+   "body_start": 56.184
+  },
+  {
+   "src_start": 306.684,
+   "src_end": 356.844,
+   "body_start": 102.355
+  },
+  {
+   "src_start": 357.176,
+   "src_end": 369.982,
+   "body_start": 152.495
+  },
+  {
+   "src_start": 370.785,
+   "src_end": 413.663,
+   "body_start": 165.281
+  },
+  {
+   "src_start": 414.133,
+   "src_end": 418.702,
+   "body_start": 208.14
+  },
+  {
+   "src_start": 419.05,
+   "src_end": 424.745,
+   "body_start": 212.689
+  },
+  {
+   "src_start": 425.156,
+   "src_end": 435.178,
+   "body_start": 218.364
+  },
+  {
+   "src_start": 435.593,
+   "src_end": 534.344,
+   "body_start": 228.367
+  },
+  {
+   "src_start": 534.686,
+   "src_end": 552.147,
+   "body_start": 327.099
+  },
+  {
+   "src_start": 553.013,
+   "src_end": 742.747,
+   "body_start": 344.54
+  },
+  {
+   "src_start": 743.399,
+   "src_end": 799.688,
+   "body_start": 534.254
+  },
+  {
+   "src_start": 800.307,
+   "src_end": 805.908,
+   "body_start": 590.523
+  },
+  {
+   "src_start": 806.384,
+   "src_end": 866.7,
+   "body_start": 596.105
+  },
+  {
+   "src_start": 868.265,
+   "src_end": 882.171,
+   "body_start": 656.401
+  },
+  {
+   "src_start": 882.98,
+   "src_end": 887.261,
+   "body_start": 670.288
+  },
+  {
+   "src_start": 887.815,
+   "src_end": 894.037,
+   "body_start": 674.549
+  },
+  {
+   "src_start": 895.121,
+   "src_end": 934.852,
+   "body_start": 680.751
+  },
+  {
+   "src_start": 935.796,
+   "src_end": 944.502,
+   "body_start": 720.462
+  },
+  {
+   "src_start": 945.008,
+   "src_end": 947.36,
+   "body_start": 729.149
+  },
+  {
+   "src_start": 947.687,
+   "src_end": 963.331,
+   "body_start": 731.482
+  },
+  {
+   "src_start": 964.053,
+   "src_end": 986.668,
+   "body_start": 747.106
+  },
+  {
+   "src_start": 987.471,
+   "src_end": 1018.857,
+   "body_start": 769.701
+  },
+  {
+   "src_start": 1019.214,
+   "src_end": 1085.87,
+   "body_start": 801.068
+  },
+  {
+   "src_start": 1086.573,
+   "src_end": 1238.758,
+   "body_start": 867.705
+  },
+  {
+   "src_start": 1239.37,
+   "src_end": 1259.552,
+   "body_start": 1019.87
+  },
+  {
+   "src_start": 1260.05,
+   "src_end": 1263.135,
+   "body_start": 1040.033
+  },
+  {
+   "src_start": 1264.207,
+   "src_end": 1267.722,
+   "body_start": 1043.098
+  },
+  {
+   "src_start": 1268.767,
+   "src_end": 1270.742,
+   "body_start": 1046.594
+  },
+  {
+   "src_start": 1271.135,
+   "src_end": 1273.032,
+   "body_start": 1048.549
+  },
+  {
+   "src_start": 1273.416,
+   "src_end": 1306.813,
+   "body_start": 1050.427
+  },
+  {
+   "src_start": 1307.326,
+   "src_end": 1360.906,
+   "body_start": 1083.804
+  },
+  {
+   "src_start": 1361.636,
+   "src_end": 1506.027,
+   "body_start": 1137.364
+  },
+  {
+   "src_start": 1507.353,
+   "src_end": 1527.494,
+   "body_start": 1281.735
+  },
+  {
+   "src_start": 1527.994,
+   "src_end": 1557.134,
+   "body_start": 1301.857
+  },
+  {
+   "src_start": 1558.204,
+   "src_end": 1606.241,
+   "body_start": 1330.977
+  },
+  {
+   "src_start": 1606.65,
+   "src_end": 1663.045,
+   "body_start": 1378.994
+  },
+  {
+   "src_start": 1663.628,
+   "src_end": 1669.563,
+   "body_start": 1435.37
+  },
+  {
+   "src_start": 1670.513,
+   "src_end": 1704.039,
+   "body_start": 1441.285
+  },
+  {
+   "src_start": 1704.674,
+   "src_end": 1710.439,
+   "body_start": 1474.792
+  },
+  {
+   "src_start": 1711.341,
+   "src_end": 1716.147,
+   "body_start": 1480.537
+  },
+  {
+   "src_start": 1717.302,
+   "src_end": 1730.622,
+   "body_start": 1485.324
+  },
+  {
+   "src_start": 1731.496,
+   "src_end": 1734.33,
+   "body_start": 1498.624
+  },
+  {
+   "src_start": 1734.93,
+   "src_end": 1891.137,
+   "body_start": 1501.438
+  },
+  {
+   "src_start": 1891.509,
+   "src_end": 1926.744,
+   "body_start": 1657.625
+  },
+  {
+   "src_start": 1927.094,
+   "src_end": 1951.58,
+   "body_start": 1692.841
+  },
+  {
+   "src_start": 1951.964,
+   "src_end": 1999.387,
+   "body_start": 1717.307
+  },
+  {
+   "src_start": 1999.839,
+   "src_end": 2005.534,
+   "body_start": 1764.71
+  },
+  {
+   "src_start": 2006.511,
+   "src_end": 2009.137,
+   "body_start": 1770.385
+  },
+  {
+   "src_start": 2009.651,
+   "src_end": 2043.128,
+   "body_start": 1772.992
+  },
+  {
+   "src_start": 2043.777,
+   "src_end": 2076.054,
+   "body_start": 1806.449
+  },
+  {
+   "src_start": 2076.674,
+   "src_end": 2120.148,
+   "body_start": 1838.707
+  },
+  {
+   "src_start": 2120.486,
+   "src_end": 2146.979,
+   "body_start": 1882.161
+  },
+  {
+   "src_start": 2147.733,
+   "src_end": 2155.042,
+   "body_start": 1908.635
+  },
+  {
+   "src_start": 2155.632,
+   "src_end": 2160.257,
+   "body_start": 1915.924
+  },
+  {
+   "src_start": 2160.821,
+   "src_end": 2213.158,
+   "body_start": 1920.529
+  },
+  {
+   "src_start": 2213.543,
+   "src_end": 2230.736,
+   "body_start": 1972.847
+  },
+  {
+   "src_start": 2231.582,
+   "src_end": 2288.017,
+   "body_start": 1990.02
+  },
+  {
+   "src_start": 2288.46,
+   "src_end": 2321.062,
+   "body_start": 2046.435
+  },
+  {
+   "src_start": 2321.552,
+   "src_end": 2332.48,
+   "body_start": 2079.017
+  },
+  {
+   "src_start": 2334.202,
+   "src_end": 2393.517,
+   "body_start": 2089.926
+  },
+  {
+   "src_start": 2394.38,
+   "src_end": 2397.775,
+   "body_start": 2149.222
+  },
+  {
+   "src_start": 2399.428,
+   "src_end": 2400.206,
+   "body_start": 2152.598
+  },
+  {
+   "src_start": 2400.819,
+   "src_end": 2410.492,
+   "body_start": 2153.356
+  },
+  {
+   "src_start": 2411.117,
+   "src_end": 2412.791,
+   "body_start": 2163.01
+  },
+  {
+   "src_start": 2413.369,
+   "src_end": 2461.487,
+   "body_start": 2164.665
+  },
+  {
+   "src_start": 2461.928,
+   "src_end": 2467.264,
+   "body_start": 2212.763
+  },
+  {
+   "src_start": 2467.991,
+   "src_end": 2468.682,
+   "body_start": 2218.08
+  },
+  {
+   "src_start": 2469.16,
+   "src_end": 2472.165,
+   "body_start": 2218.751
+  },
+  {
+   "src_start": 2472.844,
+   "src_end": 2475.264,
+   "body_start": 2221.737
+  },
+  {
+   "src_start": 2475.797,
+   "src_end": 2490.211,
+   "body_start": 2224.137
+  },
+  {
+   "src_start": 2492.941,
+   "src_end": 2495.475,
+   "body_start": 2238.531
+  },
+  {
+   "src_start": 2496.648,
+   "src_end": 2514.488,
+   "body_start": 2241.045
+  },
+  {
+   "src_start": 2515.661,
+   "src_end": 2523.86,
+   "body_start": 2258.865
+  },
+  {
+   "src_start": 2525.448,
+   "src_end": 2564.564,
+   "body_start": 2267.044
+  },
+  {
+   "src_start": 2564.963,
+   "src_end": 2611.557,
+   "body_start": 2306.14
+  },
+  {
+   "src_start": 2612.094,
+   "src_end": 2709.535,
+   "body_start": 2352.714
+  },
+  {
+   "src_start": 2710.22,
+   "src_end": 2753.865,
+   "body_start": 2450.136
+  },
+  {
+   "src_start": 2754.231,
+   "src_end": 2769.027,
+   "body_start": 2493.761
+  },
+  {
+   "src_start": 2769.608,
+   "src_end": 2819.64,
+   "body_start": 2508.538
+  },
+  {
+   "src_start": 2819.969,
+   "src_end": 2855.221,
+   "body_start": 2558.55
+  },
+  {
+   "src_start": 2855.8,
+   "src_end": 2856.634,
+   "body_start": 2593.782
+  },
+  {
+   "src_start": 2857.096,
+   "src_end": 2861.584,
+   "body_start": 2594.596
+  },
+  {
+   "src_start": 2862.153,
+   "src_end": 2864.33,
+   "body_start": 2599.065
+  },
+  {
+   "src_start": 2865.208,
+   "src_end": 2866.264,
+   "body_start": 2601.222
+  },
+  {
+   "src_start": 2866.698,
+   "src_end": 2893.467,
+   "body_start": 2602.259
+  },
+  {
+   "src_start": 2893.838,
+   "src_end": 2959.909,
+   "body_start": 2629.008
+  },
+  {
+   "src_start": 2960.235,
+   "src_end": 3015.7,
+   "body_start": 2695.06
+  },
+  {
+   "src_start": 3016.075,
+   "src_end": 3031.471,
+   "body_start": 2750.505
+  },
+  {
+   "src_start": 3032.036,
+   "src_end": 3198.716,
+   "body_start": 2765.881
+  },
+  {
+   "src_start": 3199.045,
+   "src_end": 3203.929,
+   "body_start": 2932.542
+  },
+  {
+   "src_start": 3220.33,
+   "src_end": 3253.499,
+   "body_start": 2937.407
+  },
+  {
+   "src_start": 3263.83,
+   "src_end": 3277.938,
+   "body_start": 2970.556
+  },
+  {
+   "src_start": 3288.509,
+   "src_end": 3298.413,
+   "body_start": 2984.864
+  },
+  {
+   "src_start": 3299.104,
+   "src_end": 3301.132,
+   "body_start": 2994.748
+  },
+  {
+   "src_start": 3301.632,
+   "src_end": 3331.75,
+   "body_start": 2996.756
+  }
+ ],
+ "cuts": [
+  {
+   "a": 198.356,
+   "b": 207.082,
+   "note": "Intro retake: drops the repeated \"where we celebrate stories\" and \"Hold on, one second, I'm giving a little bit of feedback.\""
+  },
+  {
+   "a": 303.546,
+   "b": 306.684,
+   "note": "Drops \"All right, let's try this again. Welcome,\" so the guest welcome reads \"...self-trust. welcome, Dr. Linjo.\""
+  },
+  {
+   "a": 3203.929,
+   "b": 3220.33,
+   "note": "Stream hiccup: drops \"Oops, I hit the button before she was able to finish... I'm gonna bring her back... But before I do that,\""
+  },
+  {
+   "a": 3253.499,
+   "b": 3263.83,
+   "note": "Drops \"So, before I totally close this, I do want to bring Dr. Linjo. Oh, she popped off. That's totally okay. So I'll just keep it going with our closing.\""
+  },
+  {
+   "a": 3277.938,
+   "b": 3288.509,
+   "note": "Drops the on-screen aside \"So I'm going to, I thought I. Gonna put our website. Yep, I'm gonna put our website up here as we close out.\""
+  }
+ ],
+ "outro_start_in_final": 3064.874,
+ "final_duration": 3107.344
+}

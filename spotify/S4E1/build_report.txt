@@ -1,0 +1,97 @@
+  source kept 190.4s..3331.8s (3141.3s); hand cuts removed 48.7s; pause tightening removed 63.9s; body is 3026.9s
+  pause  1.70s at    209.6s -> 0.71s
+  pause  1.43s at    241.2s -> 0.59s
+  pause  1.01s at    257.2s -> 0.58s
+  pause  0.91s at    356.8s -> 0.58s
+  pause  1.44s at    370.0s -> 0.64s
+  pause  1.00s at    413.7s -> 0.53s
+  pause  0.90s at    418.7s -> 0.55s
+  pause  0.94s at    424.7s -> 0.53s
+  pause  1.04s at    435.2s -> 0.63s
+  pause  0.91s at    534.3s -> 0.57s
+  pause  1.46s at    552.1s -> 0.59s
+  pause  1.16s at    742.7s -> 0.51s
+  pause  1.17s at    799.7s -> 0.55s
+  pause  1.05s at    805.9s -> 0.57s
+  pause  2.29s at    866.7s -> 0.73s
+  pause  1.47s at    882.2s -> 0.66s
+  pause  1.21s at    887.3s -> 0.66s
+  pause  1.71s at    894.0s -> 0.63s
+  pause  1.49s at    934.9s -> 0.55s
+  pause  1.04s at    944.5s -> 0.53s
+  pause  0.95s at    947.4s -> 0.62s
+  pause  1.32s at    963.3s -> 0.60s
+  pause  1.47s at    986.7s -> 0.67s
+  pause  0.94s at   1018.9s -> 0.58s
+  pause  1.28s at   1085.9s -> 0.58s
+  pause  1.28s at   1238.8s -> 0.67s
+  pause  1.04s at   1259.6s -> 0.54s
+  pause  1.74s at   1263.1s -> 0.67s
+  pause  1.72s at   1267.7s -> 0.68s
+  pause  1.01s at   1270.7s -> 0.62s
+  pause  0.92s at   1273.0s -> 0.54s
+  pause  1.06s at   1306.8s -> 0.55s
+  pause  1.31s at   1360.9s -> 0.58s
+  pause  2.06s at   1506.0s -> 0.73s
+  pause  1.05s at   1527.5s -> 0.55s
+  pause  1.68s at   1557.1s -> 0.61s
+  pause  0.93s at   1606.2s -> 0.52s
+  pause  1.16s at   1663.0s -> 0.58s
+  pause  1.62s at   1669.6s -> 0.67s
+  pause  1.18s at   1704.0s -> 0.55s
+  pause  1.58s at   1710.4s -> 0.68s
+  pause  1.90s at   1716.1s -> 0.74s
+  pause  1.46s at   1730.6s -> 0.59s
+  pause  1.15s at   1734.3s -> 0.55s
+  pause  0.93s at   1891.1s -> 0.56s
+  pause  0.90s at   1926.7s -> 0.55s
+  pause  0.92s at   1951.6s -> 0.54s
+  pause  1.00s at   1999.4s -> 0.55s
+  pause  1.53s at   2005.5s -> 0.55s
+  pause  1.11s at   2009.1s -> 0.60s
+  pause  1.29s at   2043.1s -> 0.64s
+  pause  1.23s at   2076.1s -> 0.61s
+  pause  0.93s at   2120.1s -> 0.59s
+  pause  1.41s at   2147.0s -> 0.66s
+  pause  1.11s at   2155.0s -> 0.52s
+  pause  1.13s at   2160.3s -> 0.57s
+  pause  0.91s at   2213.2s -> 0.53s
+  pause  1.51s at   2230.7s -> 0.66s
+  pause  1.05s at   2288.0s -> 0.61s
+  pause  1.09s at   2321.1s -> 0.60s
+  pause  2.39s at   2332.5s -> 0.67s
+  pause  1.49s at   2393.5s -> 0.63s
+  pause  2.33s at   2397.8s -> 0.68s
+  pause  1.19s at   2400.2s -> 0.58s
+  pause  1.16s at   2410.5s -> 0.54s
+  pause  1.12s at   2412.8s -> 0.54s
+  pause  1.04s at   2461.5s -> 0.60s
+  pause  1.27s at   2467.3s -> 0.54s
+  pause  1.02s at   2468.7s -> 0.54s
+  pause  1.31s at   2472.2s -> 0.63s
+  pause  1.17s at   2475.3s -> 0.64s
+  pause  5.22s at   2490.2s -> 2.49s  (guided breath, kept)
+  pause  3.70s at   2495.5s -> 2.53s  (guided breath, kept)
+  pause  3.67s at   2514.5s -> 2.50s  (guided breath, kept)
+  pause  4.10s at   2523.9s -> 2.51s  (guided breath, kept)
+  pause  0.92s at   2564.6s -> 0.52s
+  pause  1.11s at   2611.6s -> 0.57s
+  pause  1.20s at   2709.5s -> 0.52s
+  pause  0.94s at   2753.9s -> 0.57s
+  pause  1.11s at   2769.0s -> 0.53s
+  pause  0.93s at   2819.6s -> 0.60s
+  pause  1.25s at   2855.2s -> 0.67s
+  pause  0.99s at   2856.6s -> 0.53s
+  pause  1.17s at   2861.6s -> 0.60s
+  pause  1.50s at   2864.3s -> 0.62s
+  pause  0.97s at   2866.3s -> 0.54s
+  pause  0.94s at   2893.5s -> 0.57s
+  pause  0.90s at   2959.9s -> 0.57s
+  pause  0.98s at   3015.7s -> 0.61s
+  pause  1.19s at   3031.5s -> 0.63s
+  pause  0.93s at   3198.7s -> 0.60s
+  pause  1.22s at   3298.4s -> 0.53s
+  pause  1.07s at   3301.1s -> 0.57s
+  intro 39.0s in, host starts at 39.0s, outro starts at 3064.9s
+  final 3107.3s (51:47.3), 50.2 MB
+  loudness -16.1 LUFS, LRA 4.6 LU, true peak -1.30 dBFS (mp3)

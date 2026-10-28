@@ -1,0 +1,63 @@
+# HOPE Chat Live · Spotify cuts
+
+Audio-only versions of each HOPE Chat Live episode for Spotify: the intro and outro bumpers added, retakes and stream-only asides removed, long pauses tightened, loudness set for podcasts, plus the episode artwork and the upload details. Everything for Spotify lives in this folder; nothing outside it was changed.
+
+| Episode | Folder | Status |
+|---|---|---|
+| S4E1 · The Art of Healing with Dr. Linjo | [`S4E1/`](S4E1/) | Done: 51:47, ready to upload. Start with [`S4E1/episode-details.md`](S4E1/episode-details.md). |
+
+## S4E1, what was done
+
+The recording is the six chunks in `S4E1-main vid/chunks/` joined (52:21 of speech after about 3 minutes of dead air and a restart at the top).
+
+**Cut** (`episodes/s4e1.py`, every point placed from the audio, not the transcript times, which drift by up to 0.3 s):
+
+- Dropped the first 190 s: about 150 s of digital silence while the stream was not running, then Cheryl talking with her mic muted and "Okay, here we go."
+- Intro retake: the repeated "where we celebrate stories" and "Hold on, one second, I'm giving a little bit of feedback."
+- "All right, let's try this again. Welcome," before the guest welcome.
+- The closing hiccup: "Oops, I hit the button before she was able to finish…", "I do want to bring Dr. Linjo… Oh, she popped off… I'll just keep it going with our closing", and the on-screen aside "I'm gonna put our website up here as we close out."
+- Ended on "keep living with hope" with half a second of room.
+- Total from hand cuts: 49 s. Nothing else was cut: no words, no "ums", no stumbles.
+
+**Tightened:** every pause of 0.9 s or more was shortened to between 0.55 s and 0.95 s (a 0.9 s gap becomes 0.55 s, 1.5 s becomes 0.62 s, 4 s becomes 0.9 s): 93 pauses, 64 s in all. Shorter pauses were left alone, since that is normal turn-taking. The one exception is the guided breath near 37:36 ("take a big breath… I am safe… I am getting help now"), where the quiet is deliberate: only its four longest silent stretches were trimmed (6.7 s in all, down to 2.5 s each) and the breaths themselves are untouched. Every splice sits inside a gated silence (the mics are noise-gated, pauses are -60 to -90 dBFS) or in the closure between two words, with a 12–20 ms crossfade.
+
+**Added:** `assets/INTRO_hopepodcast.mp3` (host starts over the last of its music bed, 39 s in) and `assets/OUTRO_hopepodcast.mp3` (slides in under Cheryl's sign-off). The outro repeats a "thank you for joining us" that Cheryl also says, which is how the two were supplied.
+
+**Mastered:** the same light voice clean-up chain as the S4E1 Shorts (high-pass 80 Hz, mud cut, presence lift, gentle compression), then -16 LUFS integrated, true peak -1.3 dBTP (measured on the MP3, ceiling -1.0), MP3 128 kbps CBR, 44.1 kHz stereo. The recording is one mono mix, so the voices sit in the centre and the bumpers keep their own stereo.
+
+**Checked:**
+
+- Every stretch removed by the pause tightening is at least 20 dB below speech (loudest removed 50 ms level: -35.8 dBFS; speech is -10 to -25), so no speech was removed.
+- All 98 splices scanned for clicks; the few transients near a splice are mouth noises that were already in the recording.
+- The finished MP3 was transcribed again and compared with the transcript of the source: the five hand-cut joins read cleanly ("…Hope Magazine. Where we celebrate stories that inspire…", "…self-trust. Welcome, Dr. Linjo.", "…I've been a student. I just want to thank Dr. Linjo…", "…compassion. And thanking you for joining us…", "…benefit from it. And so be sure this episode is so full…" (that last word group is how the recogniser spells what Cheryl says)).
+- All 19 chapter times in the details file land on the line they name.
+- I have not listened to it (I cannot play audio here), so give it one pass at the splices before you publish. The times are in `S4E1/edit_list.json`: every kept range of the source with where it sits in the MP3.
+
+**Artwork:** your Season 4 art with a second pill under SEASON 4 reading THE ART OF HEALING, same magenta (#E40369), same fully-rounded shape, right edges lined up, set clear of the headline. Your file is 1254 px, so the 3000 px version is an upscale of it with the new pill drawn at native size, so both pills have the same edges; if you have a bigger master of the art, run the cover script on that.
+
+## Folder layout
+
+```
+spotify/
+  assets/                  INTRO / OUTRO bumpers you sent, the season art (cover-source-s4.webp)
+  episodes/s4e1.py         the edit plan: start/end, hand cuts, pause rule, tags, transcript spelling fixes
+  tools/
+    build_episode.py       cut, tighten, add bumpers, master, tag, write the MP3
+    make_cover.py          season art + episode-name pill
+    transcribe.py          word-level transcription (Parakeet TDT via sherpa-onnx)
+    make_transcript.py     .txt and .srt from that transcription
+  S4E1/                    the deliverables (MP3, covers, details, transcript, edit list, build report)
+  .cache/                  intermediate audio (git-ignored)
+```
+
+## Rebuild or do the next episode
+
+Needs ffmpeg, Python with numpy and Pillow, and (only for transcripts) sherpa-onnx plus the `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8` model from the sherpa-onnx `asr-models` release.
+
+```bash
+python3 -I spotify/tools/build_episode.py s4e1                # about 15 minutes
+python3 -I spotify/tools/build_episode.py s4e1 --encode-only  # new tags/cover, same audio (about 5 minutes)
+python3 -I spotify/tools/make_cover.py "The Art of Healing" spotify/S4E1/S4E1_cover
+```
+
+For another episode: copy `episodes/s4e1.py` to `episodes/s4e2.py`, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and aside, and put those cut points in. The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). The repo also holds `s4e3/chunks` and `video_chunks/`; I only did S4E1, as asked.
