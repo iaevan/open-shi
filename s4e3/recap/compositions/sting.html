@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #st-bg {
+      position: absolute;
+      inset: 0;
+      background: #5B134E;
+    }
+    #st-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(800px 700px at 85% 15%, rgba(222, 99, 132, 0.55), rgba(91, 19, 78, 0) 70%),
+        radial-gradient(760px 700px at 10% 90%, rgba(230, 113, 51, 0.35), rgba(91, 19, 78, 0) 70%);
+    }
+    #st-card {
+      position: absolute;
+      left: 110px;
+      top: 330px;
+      width: 860px;
+      height: 280px;
+      border-radius: 40px;
+      background: #F6F3E9;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    }
+    #st-logo {
+      position: absolute;
+      left: 150px;
+      top: 360px;
+      width: 780px;
+      height: auto;
+    }
+    #st-recap {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 700px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      letter-spacing: 0.3em;
+      color: #FFAE82;
+    }
+    #st-title {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 790px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 128px;
+      line-height: 1.0;
+      color: #ffffff;
+    }
+    #st-title em {
+      font-style: italic;
+      color: #FFAE82;
+    }
+    #st-ep {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1130px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F6F3E9;
+    }
+  </style>
+  <div id="root" data-composition-id="sting" data-width="1080" data-height="1920">
+    <div id="st-bg" class="clip" data-start="0" data-duration="2.800" data-layout-ignore></div>
+    <div id="st-glow" class="clip" data-start="0" data-duration="2.800" data-layout-ignore></div>
+    <div id="st-content" class="clip" data-start="0" data-duration="2.800">
+      <div id="st-card" data-layout-ignore></div>
+      <img id="st-logo" src="assets/logo.png" alt="HOPE Chat Live" />
+      <div id="st-recap">THE RECAP</div>
+      <div id="st-title">The Art of <em>Mentorship</em></div>
+      <div id="st-ep">Season 4 &middot; Episode 3</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 is the thumbnail: title, logo and episode are already on screen; they just settle in
+    tl.fromTo("#st-card", { y: 40, scale: 0.94 }, { y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+    tl.fromTo("#st-logo", { scale: 0.94 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+    tl.fromTo("#st-recap", { y: 16 }, { y: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#st-title", { y: 30 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+    tl.to("#st-content", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 2.800 - 0.45);
+    window.__timelines["sting"] = tl;
+  </script>
+</template>
