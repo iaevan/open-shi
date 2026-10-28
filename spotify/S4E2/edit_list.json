@@ -1,0 +1,230 @@
+{
+ "slug": "S4E2",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 1.85,
+   "src_end": 14.484,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 29.449,
+   "src_end": 63.662,
+   "body_start": 12.834
+  },
+  {
+   "src_start": 64.152,
+   "src_end": 80.812,
+   "body_start": 47.028
+  },
+  {
+   "src_start": 81.384,
+   "src_end": 134.537,
+   "body_start": 63.668
+  },
+  {
+   "src_start": 135.173,
+   "src_end": 136.276,
+   "body_start": 116.801
+  },
+  {
+   "src_start": 136.794,
+   "src_end": 146.575,
+   "body_start": 117.885
+  },
+  {
+   "src_start": 146.943,
+   "src_end": 165.575,
+   "body_start": 127.646
+  },
+  {
+   "src_start": 166.212,
+   "src_end": 258.73,
+   "body_start": 146.259
+  },
+  {
+   "src_start": 259.157,
+   "src_end": 287.659,
+   "body_start": 238.757
+  },
+  {
+   "src_start": 288.263,
+   "src_end": 324.191,
+   "body_start": 267.24
+  },
+  {
+   "src_start": 324.67,
+   "src_end": 424.587,
+   "body_start": 303.148
+  },
+  {
+   "src_start": 425.335,
+   "src_end": 428.452,
+   "body_start": 403.046
+  },
+  {
+   "src_start": 429.374,
+   "src_end": 449.221,
+   "body_start": 406.143
+  },
+  {
+   "src_start": 449.585,
+   "src_end": 530.53,
+   "body_start": 425.97
+  },
+  {
+   "src_start": 530.957,
+   "src_end": 566.26,
+   "body_start": 506.895
+  },
+  {
+   "src_start": 566.888,
+   "src_end": 782.888,
+   "body_start": 542.178
+  },
+  {
+   "src_start": 783.334,
+   "src_end": 832.512,
+   "body_start": 758.159
+  },
+  {
+   "src_start": 833.017,
+   "src_end": 917.349,
+   "body_start": 807.317
+  },
+  {
+   "src_start": 917.974,
+   "src_end": 942.562,
+   "body_start": 891.629
+  },
+  {
+   "src_start": 942.945,
+   "src_end": 970.187,
+   "body_start": 916.197
+  },
+  {
+   "src_start": 970.642,
+   "src_end": 978.087,
+   "body_start": 943.42
+  },
+  {
+   "src_start": 978.805,
+   "src_end": 1052.29,
+   "body_start": 950.846
+  },
+  {
+   "src_start": 1052.712,
+   "src_end": 1094.213,
+   "body_start": 1024.311
+  },
+  {
+   "src_start": 1094.632,
+   "src_end": 1096.952,
+   "body_start": 1065.792
+  },
+  {
+   "src_start": 1097.669,
+   "src_end": 1323.018,
+   "body_start": 1068.092
+  },
+  {
+   "src_start": 1323.635,
+   "src_end": 1468.56,
+   "body_start": 1293.422
+  },
+  {
+   "src_start": 1468.995,
+   "src_end": 1582.332,
+   "body_start": 1438.327
+  },
+  {
+   "src_start": 1582.977,
+   "src_end": 1602.222,
+   "body_start": 1551.645
+  },
+  {
+   "src_start": 1602.806,
+   "src_end": 1703.573,
+   "body_start": 1570.87
+  },
+  {
+   "src_start": 1704.553,
+   "src_end": 1727.966,
+   "body_start": 1671.618
+  },
+  {
+   "src_start": 1728.481,
+   "src_end": 1730.241,
+   "body_start": 1695.011
+  },
+  {
+   "src_start": 1731.059,
+   "src_end": 1734.198,
+   "body_start": 1696.751
+  },
+  {
+   "src_start": 1734.598,
+   "src_end": 1737.587,
+   "body_start": 1699.87
+  },
+  {
+   "src_start": 1737.972,
+   "src_end": 1786.73,
+   "body_start": 1702.84
+  },
+  {
+   "src_start": 1787.231,
+   "src_end": 1788.28,
+   "body_start": 1751.578
+  },
+  {
+   "src_start": 1788.754,
+   "src_end": 1855.972,
+   "body_start": 1752.607
+  },
+  {
+   "src_start": 1857.017,
+   "src_end": 1871.87,
+   "body_start": 1819.805
+  },
+  {
+   "src_start": 1872.511,
+   "src_end": 2050.365,
+   "body_start": 1834.638
+  },
+  {
+   "src_start": 2050.999,
+   "src_end": 2116.869,
+   "body_start": 2012.472
+  },
+  {
+   "src_start": 2117.782,
+   "src_end": 2193.348,
+   "body_start": 2078.323
+  },
+  {
+   "src_start": 2193.74,
+   "src_end": 2206.61,
+   "body_start": 2153.869
+  },
+  {
+   "src_start": 2211.404,
+   "src_end": 2231.88,
+   "body_start": 2166.719
+  }
+ ],
+ "cuts": [
+  {
+   "a": 14.484,
+   "b": 29.449,
+   "note": "Mic-check aside: drops \"and I want to double check and make sure my microphone is on because last week... It all looks good. So\" so it reads \"I'm Cheryl Pullins. Welcome to episode two of season four.\""
+  },
+  {
+   "a": 2206.61,
+   "b": 2211.404,
+   "note": "Drops the on-screen aside \"at myhope.com, and I'll put it on here for you\" so the sign-off reads \"...visit Hope Magazine at myhope.com for more inspiring stories...\""
+  }
+ ],
+ "outro_start_in_final": 2225.195,
+ "final_duration": 2267.664
+}

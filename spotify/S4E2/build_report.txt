@@ -1,0 +1,43 @@
+  source kept 1.9s..2231.9s (2230.0s); hand cuts removed 19.6s; pause tightening removed 22.5s; body is 2187.2s
+  pause  0.97s at     63.7s -> 0.48s
+  pause  1.22s at     80.8s -> 0.65s
+  pause  1.27s at    134.5s -> 0.63s
+  pause  1.09s at    136.3s -> 0.57s
+  pause  0.91s at    146.6s -> 0.54s
+  pause  1.24s at    165.6s -> 0.60s
+  pause  1.03s at    258.7s -> 0.60s
+  pause  1.23s at    287.7s -> 0.63s
+  pause  1.12s at    324.2s -> 0.64s
+  pause  1.40s at    424.6s -> 0.65s
+  pause  1.52s at    428.5s -> 0.60s
+  pause  0.90s at    449.2s -> 0.54s
+  pause  1.01s at    530.5s -> 0.58s
+  pause  1.21s at    566.3s -> 0.58s
+  pause  1.00s at    782.9s -> 0.55s
+  pause  1.06s at    832.5s -> 0.56s
+  pause  1.26s at    917.3s -> 0.64s
+  pause  0.94s at    942.6s -> 0.56s
+  pause  0.94s at    970.2s -> 0.49s
+  pause  1.31s at    978.1s -> 0.59s
+  pause  0.90s at   1052.3s -> 0.48s
+  pause  0.90s at   1094.2s -> 0.48s
+  pause  1.38s at   1097.0s -> 0.66s
+  pause  1.23s at   1323.0s -> 0.61s
+  pause  1.07s at   1468.6s -> 0.64s
+  pause  1.19s at   1582.3s -> 0.55s
+  pause  1.24s at   1602.2s -> 0.66s
+  pause  1.60s at   1703.6s -> 0.62s
+  pause  1.01s at   1728.0s -> 0.50s
+  pause  1.45s at   1730.2s -> 0.63s
+  pause  1.02s at   1734.2s -> 0.62s
+  pause  0.91s at   1737.6s -> 0.53s
+  pause  1.00s at   1786.7s -> 0.50s
+  pause  1.05s at   1788.3s -> 0.58s
+  pause  1.70s at   1856.0s -> 0.65s
+  pause  1.26s at   1871.9s -> 0.62s
+  pause  1.29s at   2050.4s -> 0.66s
+  pause  1.55s at   2116.9s -> 0.64s
+  pause  1.00s at   2193.3s -> 0.61s
+  intro 39.0s in, host starts at 39.0s, outro starts at 2225.2s
+  final 2267.7s (37:47.7), 36.9 MB
+  loudness -16.1 LUFS, LRA 3.7 LU, true peak -1.10 dBFS (mp3)
