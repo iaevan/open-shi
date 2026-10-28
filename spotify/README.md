@@ -6,7 +6,7 @@ Audio-only versions of each HOPE Chat Live episode for Spotify: the intro and ou
 |---|---|---|
 | S4E1 · The Art of Healing with Dr. Linjo | [`S4E1/`](S4E1/) | Done: 51:47, ready to upload. Start with [`S4E1/episode-details.md`](S4E1/episode-details.md). |
 | S4E2 · The Art of Celebration with Bianca B. King | [`S4E2/`](S4E2/) | Done: 37:48, ready to upload. Start with [`S4E2/episode-details.md`](S4E2/episode-details.md). |
-| S4E3 | not done | The chunks are in `s4e3/chunks/`; same recipe as below. |
+| S4E3 · The Art of Mentorship with Shawn Cunningham | [`S4E3/`](S4E3/) | Done: 65:19, ready to upload. Start with [`S4E3/episode-details.md`](S4E3/episode-details.md). |
 
 ## S4E1, what was done
 
@@ -49,18 +49,30 @@ The recording is the five chunks in `video_chunks/` joined (37:16). Unlike S4E1 
 - **Checked:** the loudest stretch removed by the pause tightening is -40.9 dBFS (speech is -10 to -25), so no speech was lost; none of the 41 splices flagged for clicks; the finished MP3, transcribed again, matches the source transcript at 98% word for word (the rest is recogniser noise), both hand-cut joins read cleanly, and all 15 chapter times land on the line they name. Not listened to (I cannot play audio here).
 - **Cover:** same art, the new pill reads THE ART OF CELEBRATION.
 
+## S4E3, what was done
+
+The recording is the twelve chunks in `s4e3/chunks/` joined (64:54). It starts right at the top of the show and is clean, so, as with S4E2, there is little to cut. Same recipe, same tools (`episodes/s4e3.py`).
+
+- **Start** 1.22 s in, just ahead of "Good afternoon" (digital silence, then a click, before it).
+- **Cut** (1 hand cut, 4.4 s): the live-stream schedule line at the very end, "Next week, Tuesday, 12:30, same time, same place." It would be wrong for a podcast listener. The close now reads "…we look forward to seeing you next week. God bless you. Take care."
+- **Tightened** 68 pauses of 0.9 s or more (46.9 s), same rule as S4E1 and S4E2.
+- **Ended** on "Take care" with half a second of room, then the outro.
+- **Mastered** the same way: -16 LUFS, -1.5 dBTP, MP3 128 kbps CBR.
+- **Checked:** the loudest stretch removed by the pause tightening is -36.8 dBFS (speech is -10 to -25), so no speech was lost. Of the 69 splices, the few with a transient next to them are mouth noises already in the recording or a word tail that was decaying at the cut (crossfaded), not splice clicks. The finished MP3, transcribed again, matches the source transcript at 97% word for word (the rest is recogniser noise), the one hand-cut join reads cleanly, and all 21 chapter times land on the line they name. Not listened to (I cannot play audio here).
+- **Cover:** same art, the new pill reads THE ART OF MENTORSHIP. The host is Andrea Harrison, so the MP3's artist tag is her name (S4E1 and S4E2 use Cheryl Pullins).
+
 ## Folder layout
 
 ```
 spotify/
   assets/                  INTRO / OUTRO bumpers you sent, the season art (cover-source-s4.webp)
-  episodes/s4e1.py, s4e2.py  the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
+  episodes/s4e1-3.py         the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
   tools/
     build_episode.py       cut, tighten, add bumpers, master, tag, write the MP3
     make_cover.py          season art + episode-name pill
     transcribe.py          word-level transcription (Parakeet TDT via sherpa-onnx)
     make_transcript.py     .txt and .srt from that transcription
-  S4E1/, S4E2/             the deliverables (MP3, covers, details, transcript, edit list, build report)
+  S4E1/, S4E2/, S4E3/      the deliverables (MP3, covers, details, transcript, edit list, build report)
   .cache/                  intermediate audio (git-ignored)
 ```
 
@@ -74,4 +86,4 @@ python3 -I spotify/tools/build_episode.py s4e1 --encode-only  # new tags/cover, 
 python3 -I spotify/tools/make_cover.py "The Art of Healing" spotify/S4E1/S4E1_cover
 ```
 
-For another episode: copy `episodes/s4e2.py` to `episodes/s4e3.py`, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). `s4e3/chunks` is the one episode not done yet.
+For another episode: copy `episodes/s4e3.py` to a new file, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). All three Season 4 episodes in the repo are done.
