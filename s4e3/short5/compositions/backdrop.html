@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #5B134E;
+    }
+    .flood {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #bd-hope {
+      position: absolute;
+      left: -40px;
+      top: 1000px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 440px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      opacity: 0.07;
+      white-space: nowrap;
+    }
+    #bd-floor {
+      position: absolute;
+      left: 0;
+      top: 1392px;
+      width: 1080px;
+      height: 528px;
+      border-radius: 64px 64px 0 0;
+      background: #5B134E;
+    }
+    #bd-floor-line {
+      position: absolute;
+      left: 40px;
+      top: 1420px;
+      width: 1000px;
+      height: 4px;
+      border-radius: 2px;
+      background: #FFAE82;
+    }
+    #bd-tag {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1452px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      letter-spacing: 0.16em;
+      color: #F6F3E9;
+    }
+    #bd-sub {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1512px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 44px;
+      color: #FFAE82;
+    }
+    #hd-pill {
+      position: absolute;
+      left: 40px;
+      top: 176px;
+      width: 330px;
+      height: 92px;
+      border-radius: 22px;
+      background: #F6F3E9;
+    }
+    #hd-logo {
+      position: absolute;
+      left: 52px;
+      top: 184px;
+      width: 306px;
+      height: auto;
+    }
+    #hd-text {
+      position: absolute;
+      left: 392px;
+      top: 176px;
+      width: 648px;
+      height: 92px;
+      border-radius: 22px;
+      background: #5B134E;
+      padding: 8px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .hd-l1,
+    .hd-l2 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hd-l1 {
+      color: #F6F3E9;
+    }
+    .hd-l2 {
+      color: #FFAE82;
+    }
+  </style>
+  <div id="root" data-composition-id="backdrop" data-width="1080" data-height="1920">
+    <div id="bd-c0" class="flood" style="background: #D4601E" data-layout-ignore></div>
+    <div id="bd-hope" data-layout-ignore>HOPE</div>
+    <div id="bd-floor" data-layout-ignore></div>
+    <div id="bd-floor-line" data-layout-ignore></div>
+    <div id="bd-tag" data-layout-allow-caption-zone>REAL CONVERSATIONS. BOLDER WOMEN.</div>
+    <div id="bd-sub" data-layout-allow-caption-zone>HOPE Chat Live &middot; Season 4</div>
+    <div id="hd-pill" data-layout-ignore></div>
+    <img id="hd-logo" src="assets/logo.png" alt="HOPE Chat Live" />
+    <div id="hd-text">
+      <div class="hd-l1">Season 4 &middot; Episode 3</div>
+      <div class="hd-l2">The Art of Mentorship</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#bd-c0", { yPercent: 0 }, 0);
+    window.__timelines["backdrop"] = tl;
+  </script>
+</template>

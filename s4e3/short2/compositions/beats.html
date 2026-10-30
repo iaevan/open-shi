@@ -1,0 +1,208 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35), 0 0 0 5px #F6F3E9;
+    }
+    .st-icon {
+      font-size: 60px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 20px 26px 22px;
+      border-radius: 28px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 14px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.38);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.05;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .chip {
+      display: none;
+      align-items: center;
+      padding: 8px 22px 10px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.22;
+    }
+    .stat .lbl {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 18px;
+      top: -26px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1;
+    }
+    .quote .qt {
+      padding-top: 44px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qt em {
+      font-style: normal;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-ch1" class="clip beat" data-start="0.180" data-duration="5.370" data-track-index="1" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch1-in" class="cc" style="border-top-color: #DE6384"><div class="cc-title" style="color: #C13D66">She is…</div><div class="chips"><span id="bt-ch1-c0" class="chip">Talented</span><span id="bt-ch1-c1" class="chip">Capable</span><span id="bt-ch1-c2" class="chip">Full of dreams</span></div></div>
+    </div>
+    <div id="bt-st2" class="clip beat" data-start="5.750" data-duration="4.350" data-track-index="2" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st2-in" class="sticker" style="background: #5B134E"><span class="st-icon">🧩</span><span class="st-text" style="font-size: 36px">Figuring it all out <em>by herself</em></span></div>
+    </div>
+    <div id="bt-ch3" class="clip beat" data-start="10.500" data-duration="10.400" data-track-index="3" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch3-in" class="cc" style="border-top-color: #DE6384"><div class="cc-title" style="color: #C13D66">She’s tired of…</div><div class="chips"><span id="bt-ch3-c0" class="chip">Making mistakes</span><span id="bt-ch3-c1" class="chip">Feeling overlooked</span><span id="bt-ch3-c2" class="chip">Wondering: is it too late?</span></div></div>
+    </div>
+    <div id="bt-ch4" class="clip beat" data-start="33.920" data-duration="6.380" data-track-index="4" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch4-in" class="cc" style="border-top-color: #DE6384"><div class="cc-title" style="color: #C13D66">Shawn’s first steps:</div><div class="chips"><span id="bt-ch4-c0" class="chip">1 · Cry. Let it out.</span><span id="bt-ch4-c1" class="chip">2 · Wipe your tears</span><span id="bt-ch4-c2" class="chip">3 · Get back up</span></div></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="40.700" data-duration="4.300" data-track-index="5" style="left: 80px; width: 920px; bottom: 764px">
+      <div id="bt-st5-in" class="sticker" style="background: #5B134E"><span class="st-icon">🪞</span><span class="st-text" style="font-size: 34px">Look in the mirror. <em>Say it out loud.</em></span></div>
+    </div>
+    <div id="bt-ch6" class="clip beat" data-start="44.900" data-duration="6.000" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch6-in" class="cc" style="border-top-color: #DE6384"><div class="cc-title" style="color: #C13D66">Every single day:</div><div class="chips"><span id="bt-ch6-c0" class="chip">I love myself</span><span id="bt-ch6-c1" class="chip">I am worthy</span><span id="bt-ch6-c2" class="chip">I deserve better</span></div></div>
+    </div>
+    <div id="bt-qt7" class="clip beat" data-start="53.270" data-duration="5.120" data-track-index="1" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt7-in" class="cc quote" style="border-top-color: #DE6384"><div class="qm" style="color: #DE6384">&ldquo;</div><div class="qt" style="font-size: 46px">There’s another opportunity to <em>do it differently.</em></div><div class="qw" style="color: #C13D66">Shawn Cunningham</div></div>
+    </div>
+    <div id="bt-cf8" class="clip beat" data-start="57.470" data-duration="1.020" data-track-index="2" style="left: 540px; top: 1040px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf8-in" class="cf-origin"><span id="bt-cf8-p0" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p1" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p2" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p3" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p5" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf8-p7" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p8" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf8-p9" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf8-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf8-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p12" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p13" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p14" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf8-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p18" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p19" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p20" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf8-p21" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p23" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p24" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p25" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p26" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p27" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p28" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf8-p29" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p30" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p31" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p32" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf8-p33" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf8-p34" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf8-p35" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p36" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p37" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf8-p38" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p39" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-ch1-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 0.180);
+    tl.fromTo("#bt-ch1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.180);
+    tl.to("#bt-ch1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 5.310);
+    tl.set("#bt-ch1-c0", { display: "inline-flex" }, 0.480);
+    tl.fromTo("#bt-ch1-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.480);
+    tl.set("#bt-ch1-c1", { display: "inline-flex" }, 2.480);
+    tl.fromTo("#bt-ch1-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 2.480);
+    tl.set("#bt-ch1-c2", { display: "inline-flex" }, 4.240);
+    tl.fromTo("#bt-ch1-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.240);
+    tl.fromTo("#bt-st2-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 5.750);
+    tl.fromTo("#bt-st2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 5.750);
+    tl.to("#bt-st2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 9.860);
+    tl.fromTo("#bt-ch3-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 10.500);
+    tl.fromTo("#bt-ch3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 10.500);
+    tl.to("#bt-ch3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 20.660);
+    tl.set("#bt-ch3-c0", { display: "inline-flex" }, 11.200);
+    tl.fromTo("#bt-ch3-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 11.200);
+    tl.set("#bt-ch3-c1", { display: "inline-flex" }, 13.840);
+    tl.fromTo("#bt-ch3-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 13.840);
+    tl.set("#bt-ch3-c2", { display: "inline-flex" }, 18.000);
+    tl.fromTo("#bt-ch3-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 18.000);
+    tl.fromTo("#bt-ch4-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 33.920);
+    tl.fromTo("#bt-ch4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 33.920);
+    tl.to("#bt-ch4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 40.060);
+    tl.set("#bt-ch4-c0", { display: "inline-flex" }, 35.020);
+    tl.fromTo("#bt-ch4-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 35.020);
+    tl.set("#bt-ch4-c1", { display: "inline-flex" }, 38.140);
+    tl.fromTo("#bt-ch4-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 38.140);
+    tl.set("#bt-ch4-c2", { display: "inline-flex" }, 40.220);
+    tl.fromTo("#bt-ch4-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 40.220);
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 40.700);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 40.700);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 44.760);
+    tl.fromTo("#bt-ch6-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 44.900);
+    tl.fromTo("#bt-ch6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 44.900);
+    tl.to("#bt-ch6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 50.660);
+    tl.set("#bt-ch6-c0", { display: "inline-flex" }, 45.400);
+    tl.fromTo("#bt-ch6-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 45.400);
+    tl.set("#bt-ch6-c1", { display: "inline-flex" }, 46.600);
+    tl.fromTo("#bt-ch6-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 46.600);
+    tl.set("#bt-ch6-c2", { display: "inline-flex" }, 48.920);
+    tl.fromTo("#bt-ch6-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 48.920);
+    tl.fromTo("#bt-qt7-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 53.270);
+    tl.fromTo("#bt-qt7-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 53.270);
+    tl.to("#bt-qt7-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 58.150);
+    [[-12.6, -262.8, 380.1, 175.8, 0.056],[-151.7, -205.3, 536.4, -326.0, 0.105],[-257.9, -332.9, 637.6, -253.2, 0.096],[289.2, -280.5, 409.8, 324.3, 0.097],[167.7, -381.3, 604.2, 320.1, 0.012],[74.4, -248.2, 589.7, -150.8, 0.112],[12.3, -354.7, 603.3, 329.9, 0.117],[112.1, -258.8, 517.5, -154.0, 0.014],[-321.9, -359.1, 479.9, -328.1, 0.058],[81.8, -400.2, 660.3, 23.9, 0.023],[-405.7, -279.9, 669.4, 129.9, 0.037],[23.0, -269.4, 597.2, -12.1, 0.022],[-339.4, -305.9, 637.8, -443.8, 0.072],[-44.4, -399.5, 634.8, 18.0, 0.057],[370.2, -246.1, 597.7, -52.5, 0.087],[-404.4, -329.1, 460.4, 325.9, 0.023],[-143.3, -324.0, 694.1, 461.1, 0.051],[-194.9, -313.9, 533.1, -386.4, 0.045],[113.0, -312.1, 497.3, -363.9, 0.11],[163.3, -263.8, 586.8, 513.0, 0.088],[366.8, -269.8, 382.0, -54.7, 0.007],[92.4, -336.7, 598.3, -139.4, 0.118],[296.9, -214.9, 441.6, 483.2, 0.074],[257.2, -392.0, 548.0, -458.1, 0.028],[-115.9, -234.8, 580.2, 115.1, 0.017],[179.7, -210.9, 532.9, 242.0, 0.008],[169.2, -230.5, 646.5, -449.8, 0.074],[342.5, -414.4, 524.6, 209.3, 0.095],[267.3, -245.3, 678.9, -22.5, 0.053],[-19.0, -339.0, 646.1, -224.9, 0.044],[369.3, -220.1, 654.6, -237.8, 0.116],[-46.8, -289.1, 608.4, -270.5, 0.073],[29.8, -207.9, 435.5, -139.9, 0.006],[168.6, -282.4, 404.8, 250.0, 0.014],[-30.2, -318.7, 404.1, -460.1, 0.062],[-264.0, -369.9, 438.8, 258.1, 0.061],[249.2, -426.8, 602.6, 232.4, 0.015],[216.1, -438.4, 559.5, -534.9, 0.097],[-262.0, -278.1, 501.9, -63.8, 0.048],[181.8, -354.8, 637.7, -138.0, 0.08]].forEach(function (p, k) {
+      var el = "#bt-cf8-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.50, ease: "power2.out" }, 57.470 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 57.470 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 1.05, ease: "power2.in" }, 57.470 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 58.670);
+    });
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35), 0 0 0 5px #F6F3E9;
+    }
+    .st-icon {
+      font-size: 60px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 20px 26px 22px;
+      border-radius: 28px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 14px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.38);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.05;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .chip {
+      display: none;
+      align-items: center;
+      padding: 8px 22px 10px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.22;
+    }
+    .stat .lbl {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 18px;
+      top: -26px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1;
+    }
+    .quote .qt {
+      padding-top: 44px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qt em {
+      font-style: normal;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="0.600" data-duration="4.800" data-track-index="1" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st1-in" class="sticker" style="background: #5B134E"><span class="st-icon">📱</span><span class="st-text" style="font-size: 34px">Don’t look to social media to <em>find yourself</em></span></div>
+    </div>
+    <div id="bt-st2" class="clip beat" data-start="7.280" data-duration="4.400" data-track-index="2" style="left: 60px; width: 960px; bottom: 764px">
+      <div id="bt-st2-in" class="sticker" style="background: #5B134E"><span class="st-icon">🔎</span><span class="st-text" style="font-size: 33px">You’re seeing just a <em>portion</em> of someone’s life</span></div>
+    </div>
+    <div id="bt-st3" class="clip beat" data-start="16.950" data-duration="4.600" data-track-index="3" style="left: 120px; width: 840px; bottom: 764px">
+      <div id="bt-st3-in" class="sticker" style="background: #5B134E"><span class="st-icon">🤍</span><span class="st-text" style="font-size: 38px">Give yourself some <em>grace</em></span></div>
+    </div>
+    <div id="bt-st4" class="clip beat" data-start="23.190" data-duration="4.600" data-track-index="4" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st4-in" class="sticker" style="background: #5B134E"><span class="st-icon">🚫</span><span class="st-text" style="font-size: 36px">Don’t compare your life to <em>a feed</em></span></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="29.590" data-duration="5.600" data-track-index="5" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st5-in" class="sticker" style="background: #5B134E"><span class="st-icon">👏🏾</span><span class="st-text" style="font-size: 34px">Pat yourself on the back: <em>you’re here</em></span></div>
+    </div>
+    <div id="bt-ch6" class="clip beat" data-start="40.170" data-duration="9.730" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch6-in" class="cc" style="border-top-color: #B9378D"><div class="cc-title" style="color: #B9378D">The lie:</div><div class="chips"><span id="bt-ch6-c0" class="chip">“Not fabulous”</span><span id="bt-ch6-c1" class="chip">“Nothing of substance”</span><span id="bt-ch6-c2" class="chip">“Poor in many areas”</span><span id="bt-ch6-c3" class="chip">“Less than”</span></div></div>
+    </div>
+    <div id="bt-qt7" class="clip beat" data-start="54.560" data-duration="5.190" data-track-index="1" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt7-in" class="cc quote" style="border-top-color: #B9378D"><div class="qm" style="color: #B9378D">&ldquo;</div><div class="qt" style="font-size: 44px">You are amazing and worthy to be here: <em>already divinely made.</em></div><div class="qw" style="color: #B9378D">Shawn Cunningham</div></div>
+    </div>
+    <div id="bt-cf8" class="clip beat" data-start="58.660" data-duration="1.190" data-track-index="2" style="left: 540px; top: 1040px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf8-in" class="cf-origin"><span id="bt-cf8-p0" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p1" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p3" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p4" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p5" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p6" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p8" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p9" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p10" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p12" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p13" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p14" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p15" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p16" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p17" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p18" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p19" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf8-p20" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p21" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf8-p22" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p23" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p24" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p25" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p26" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf8-p27" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p28" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p29" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf8-p30" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p31" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p32" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf8-p33" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p34" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p35" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p36" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p37" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf8-p38" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf8-p39" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf8-p40" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p41" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 0.600);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.600);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 5.160);
+    tl.fromTo("#bt-st2-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 7.280);
+    tl.fromTo("#bt-st2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 7.280);
+    tl.to("#bt-st2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 11.440);
+    tl.fromTo("#bt-st3-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 16.950);
+    tl.fromTo("#bt-st3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 16.950);
+    tl.to("#bt-st3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 21.310);
+    tl.fromTo("#bt-st4-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 23.190);
+    tl.fromTo("#bt-st4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 23.190);
+    tl.to("#bt-st4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 27.550);
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 29.590);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 29.590);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 34.950);
+    tl.fromTo("#bt-ch6-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 40.170);
+    tl.fromTo("#bt-ch6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 40.170);
+    tl.to("#bt-ch6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 49.660);
+    tl.set("#bt-ch6-c0", { display: "inline-flex" }, 40.670);
+    tl.fromTo("#bt-ch6-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 40.670);
+    tl.set("#bt-ch6-c1", { display: "inline-flex" }, 42.750);
+    tl.fromTo("#bt-ch6-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 42.750);
+    tl.set("#bt-ch6-c2", { display: "inline-flex" }, 46.170);
+    tl.fromTo("#bt-ch6-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 46.170);
+    tl.set("#bt-ch6-c3", { display: "inline-flex" }, 47.770);
+    tl.fromTo("#bt-ch6-c3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 47.770);
+    tl.fromTo("#bt-qt7-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 54.560);
+    tl.fromTo("#bt-qt7-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 54.560);
+    tl.to("#bt-qt7-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 59.510);
+    [[376.2, -294.8, 395.5, 347.0, 0.011],[344.2, -251.5, 407.5, -88.4, 0.029],[-370.3, -335.7, 683.2, 141.1, 0.07],[64.8, -295.2, 692.4, -489.7, 0.103],[-67.9, -329.8, 562.7, 65.1, 0.082],[68.5, -353.3, 499.2, 51.6, 0.008],[100.0, -319.1, 550.2, 299.4, 0.056],[-116.3, -259.6, 437.5, 302.2, 0.01],[21.2, -410.0, 613.4, -229.0, 0.118],[10.0, -239.6, 489.5, 467.9, 0.051],[222.2, -337.5, 660.2, -201.2, 0.083],[67.1, -309.5, 648.8, 480.3, 0.057],[-369.0, -368.4, 587.1, 532.5, 0.099],[182.0, -412.9, 491.0, 475.9, 0.043],[-5.3, -252.4, 472.0, 257.4, 0.048],[-352.3, -307.8, 555.8, 414.1, 0.098],[173.4, -436.8, 598.5, -129.1, 0.028],[-272.0, -255.7, 454.7, -16.2, 0.071],[-183.2, -235.0, 551.1, 118.6, 0.038],[160.0, -323.7, 577.6, 190.3, 0.006],[-85.6, -294.6, 534.1, -107.5, 0.023],[-49.9, -226.4, 572.2, -429.4, 0.068],[377.1, -347.3, 402.5, -315.4, 0.045],[382.6, -344.5, 531.7, -415.4, 0.059],[-16.5, -274.8, 426.1, 269.6, 0.089],[276.2, -238.7, 387.4, 487.1, 0.063],[159.7, -419.4, 622.6, -218.1, 0.077],[164.8, -262.7, 497.3, -359.6, 0.093],[114.6, -347.2, 632.3, 279.0, 0.023],[267.4, -377.6, 452.6, 19.0, 0.043],[411.3, -389.6, 531.1, -330.9, 0.073],[-44.3, -424.9, 696.2, 491.4, 0.044],[-334.2, -312.8, 488.1, -18.7, 0.118],[-17.2, -356.7, 635.9, -448.4, 0.079],[237.1, -380.0, 533.0, -347.2, 0.095],[-347.1, -427.1, 611.0, -39.8, 0.089],[188.8, -240.8, 420.7, -376.8, 0.109],[93.7, -343.0, 531.8, 472.5, 0.019],[-402.0, -391.8, 612.4, -429.0, 0.09],[-55.6, -409.2, 644.4, -312.1, 0.03],[1.0, -383.3, 484.3, 47.9, 0.1],[344.4, -284.9, 526.6, 90.0, 0.109]].forEach(function (p, k) {
+      var el = "#bt-cf8-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.50, ease: "power2.out" }, 58.660 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 58.660 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 1.05, ease: "power2.in" }, 58.660 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 59.860);
+    });
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

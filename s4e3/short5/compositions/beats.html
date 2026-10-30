@@ -1,0 +1,207 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35), 0 0 0 5px #F6F3E9;
+    }
+    .st-icon {
+      font-size: 60px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 20px 26px 22px;
+      border-radius: 28px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 14px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.38);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.05;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .chip {
+      display: none;
+      align-items: center;
+      padding: 8px 22px 10px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.22;
+    }
+    .stat .lbl {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 18px;
+      top: -26px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1;
+    }
+    .quote .qt {
+      padding-top: 44px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qt em {
+      font-style: normal;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="0.600" data-duration="5.800" data-track-index="1" style="left: 50px; width: 980px; bottom: 764px">
+      <div id="bt-st1-in" class="sticker" style="background: #5B134E"><span class="st-icon">🤔</span><span class="st-text" style="font-size: 32px">Can success become the thing that <em>keeps us from growing?</em></span></div>
+    </div>
+    <div id="bt-st2" class="clip beat" data-start="7.590" data-duration="6.000" data-track-index="2" style="left: 50px; width: 980px; bottom: 764px">
+      <div id="bt-st2-in" class="sticker" style="background: #5B134E"><span class="st-icon">🙋🏾‍♀️</span><span class="st-text" style="font-size: 32px">We start to believe we should have <em>all the answers</em></span></div>
+    </div>
+    <div id="bt-st3" class="clip beat" data-start="14.210" data-duration="4.400" data-track-index="3" style="left: 130px; width: 820px; bottom: 764px">
+      <div id="bt-st3-in" class="sticker" style="background: #5B134E"><span class="st-icon">🌱</span><span class="st-text" style="font-size: 40px">The answer is <em>humility</em></span></div>
+    </div>
+    <div id="bt-st4" class="clip beat" data-start="22.050" data-duration="4.400" data-track-index="4" style="left: 50px; width: 980px; bottom: 764px">
+      <div id="bt-st4-in" class="sticker" style="background: #5B134E"><span class="st-icon">🌦️</span><span class="st-text" style="font-size: 32px">Her morning-show weatherman: <em>first job ever</em></span></div>
+    </div>
+    <div id="bt-sx5" class="clip beat" data-start="28.620" data-duration="4.640" data-track-index="5" style="left: 160px; width: 760px; bottom: 764px">
+      <div id="bt-sx5-in" class="cc stat" style="border-top-color: #D4601E"><div id="bt-sx5-big" class="big" style="color: #B9500F">🙋🏾‍♀️ 40+</div><div class="lbl">learning from a 20-year-old</div></div>
+    </div>
+    <div id="bt-ch6" class="clip beat" data-start="40.610" data-duration="12.890" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch6-in" class="cc" style="border-top-color: #D4601E"><div class="cc-title" style="color: #B9500F">He taught her:</div><div class="chips"><span id="bt-ch6-c0" class="chip">Social media</span><span id="bt-ch6-c1" class="chip">LinkedIn</span><span id="bt-ch6-c2" class="chip">Instagram</span><span id="bt-ch6-c3" class="chip">YouTube</span><span id="bt-ch6-c4" class="chip">Her own show</span></div></div>
+    </div>
+    <div id="bt-st7" class="clip beat" data-start="54.770" data-duration="2.400" data-track-index="1" style="left: 140px; width: 800px; bottom: 764px">
+      <div id="bt-st7-in" class="sticker" style="background: #5B134E"><span class="st-icon">🧰</span><span class="st-text" style="font-size: 40px">A whole <em>new skill set</em></span></div>
+    </div>
+    <div id="bt-ch8" class="clip beat" data-start="57.300" data-duration="6.850" data-track-index="2" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch8-in" class="cc" style="border-top-color: #D4601E"><div class="cc-title" style="color: #B9500F">To keep growing:</div><div class="chips"><span id="bt-ch8-c0" class="chip">Humble yourself</span><span id="bt-ch8-c1" class="chip">Say “I don’t know”</span><span id="bt-ch8-c2" class="chip">Ask: teach me</span></div></div>
+    </div>
+    <div id="bt-cf9" class="clip beat" data-start="62.050" data-duration="1.500" data-track-index="3" style="left: 540px; top: 1040px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf9-in" class="cf-origin"><span id="bt-cf9-p0" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p1" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf9-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p3" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf9-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p5" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf9-p6" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf9-p8" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p9" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf9-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf9-p11" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf9-p12" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf9-p13" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf9-p14" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf9-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p17" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf9-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p19" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf9-p20" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p21" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf9-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p23" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf9-p24" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p25" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf9-p26" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf9-p27" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf9-p28" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf9-p29" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf9-p30" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf9-p31" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf9-p32" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf9-p33" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 0.600);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.600);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 6.160);
+    tl.fromTo("#bt-st2-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 7.590);
+    tl.fromTo("#bt-st2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 7.590);
+    tl.to("#bt-st2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 13.350);
+    tl.fromTo("#bt-st3-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 14.210);
+    tl.fromTo("#bt-st3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 14.210);
+    tl.to("#bt-st3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 18.370);
+    tl.fromTo("#bt-st4-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 22.050);
+    tl.fromTo("#bt-st4-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 22.050);
+    tl.to("#bt-st4-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 26.210);
+    tl.fromTo("#bt-sx5-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 28.620);
+    tl.fromTo("#bt-sx5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 28.620);
+    tl.to("#bt-sx5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 33.020);
+    tl.fromTo("#bt-sx5-big", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power4.out" }, 28.870);
+    tl.fromTo("#bt-ch6-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 40.610);
+    tl.fromTo("#bt-ch6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 40.610);
+    tl.to("#bt-ch6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 53.260);
+    tl.set("#bt-ch6-c0", { display: "inline-flex" }, 41.310);
+    tl.fromTo("#bt-ch6-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 41.310);
+    tl.set("#bt-ch6-c1", { display: "inline-flex" }, 44.430);
+    tl.fromTo("#bt-ch6-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 44.430);
+    tl.set("#bt-ch6-c2", { display: "inline-flex" }, 45.070);
+    tl.fromTo("#bt-ch6-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 45.070);
+    tl.set("#bt-ch6-c3", { display: "inline-flex" }, 46.110);
+    tl.fromTo("#bt-ch6-c3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 46.110);
+    tl.set("#bt-ch6-c4", { display: "inline-flex" }, 50.750);
+    tl.fromTo("#bt-ch6-c4", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 50.750);
+    tl.fromTo("#bt-st7-in", { y: 70, scale: 0.92, rotation: -3.5 }, { y: 0, scale: 1, rotation: 1.5, duration: 0.55, ease: "back.out(1.5)" }, 54.770);
+    tl.fromTo("#bt-st7-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 54.770);
+    tl.to("#bt-st7-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 56.930);
+    tl.fromTo("#bt-ch8-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 57.300);
+    tl.fromTo("#bt-ch8-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 57.300);
+    tl.to("#bt-ch8-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 63.910);
+    tl.set("#bt-ch8-c0", { display: "inline-flex" }, 57.800);
+    tl.fromTo("#bt-ch8-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 57.800);
+    tl.set("#bt-ch8-c1", { display: "inline-flex" }, 60.520);
+    tl.fromTo("#bt-ch8-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 60.520);
+    tl.set("#bt-ch8-c2", { display: "inline-flex" }, 62.760);
+    tl.fromTo("#bt-ch8-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 62.760);
+    [[86.0, -264.1, 439.6, 190.8, 0.041],[302.7, -219.4, 557.4, 126.0, 0.005],[-251.2, -427.1, 684.4, -83.6, 0.02],[-295.7, -321.5, 675.6, 97.7, 0.093],[220.1, -412.9, 674.1, -318.6, 0.027],[296.1, -385.4, 671.6, -111.7, 0.041],[-228.4, -412.7, 661.4, -480.8, 0.045],[-274.3, -256.8, 615.6, 378.8, 0.116],[-287.9, -338.9, 666.5, -320.7, 0.001],[-278.8, -420.2, 540.3, 78.8, 0.065],[-60.7, -295.6, 584.4, -439.1, 0.07],[334.2, -372.7, 393.2, -248.4, 0.082],[186.3, -376.9, 564.1, -503.0, 0.104],[342.7, -256.8, 575.6, -493.5, 0.044],[279.2, -226.4, 662.1, -145.2, 0.025],[369.4, -337.9, 385.9, 323.3, 0.039],[-295.1, -253.2, 466.3, 339.9, 0.037],[-301.7, -388.2, 388.1, 303.2, 0.097],[-117.0, -386.7, 561.1, -468.4, 0.078],[352.7, -296.2, 499.4, 388.7, 0.044],[-250.0, -402.4, 462.9, -485.5, 0.117],[-180.1, -239.4, 418.5, -379.8, 0.006],[-221.5, -293.3, 575.7, 503.7, 0.043],[-14.5, -266.7, 687.8, 267.3, 0.036],[-330.1, -308.3, 605.2, 285.3, 0.046],[124.0, -265.8, 571.1, 117.2, 0.042],[-169.6, -230.8, 635.5, 346.0, 0.019],[272.9, -248.7, 531.6, 98.8, 0.065],[-248.5, -315.7, 682.9, 38.3, 0.113],[61.6, -340.5, 519.4, -206.5, 0.063],[286.8, -337.7, 685.7, -470.5, 0.027],[-301.6, -367.9, 525.1, -10.6, 0.076],[135.9, -207.0, 458.0, -44.7, 0.045],[285.6, -208.6, 571.0, 122.3, 0.081]].forEach(function (p, k) {
+      var el = "#bt-cf9-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.40, ease: "power2.out" }, 62.050 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 62.050 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.95, ease: "power2.in" }, 62.050 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 63.150);
+    });
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

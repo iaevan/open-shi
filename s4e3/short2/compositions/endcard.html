@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ec-wipe1,
+    #ec-wipe2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #ec-wipe1 {
+      background: #DE6384;
+    }
+    #ec-wipe2 {
+      background: #5B134E;
+    }
+    #ec-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(800px 700px at 85% 12%, rgba(222, 99, 132, 0.5), rgba(91, 19, 78, 0) 70%),
+        radial-gradient(760px 700px at 5% 95%, rgba(230, 113, 51, 0.3), rgba(91, 19, 78, 0) 70%);
+    }
+    #ec-card {
+      position: absolute;
+      left: 70px;
+      top: 300px;
+      width: 940px;
+      height: 250px;
+      border-radius: 40px;
+      background: #F6F3E9;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    }
+    #ec-logo {
+      position: absolute;
+      left: 140px;
+      top: 326px;
+      width: 800px;
+      height: auto;
+    }
+    #ec-title {
+      position: absolute;
+      left: 40px;
+      width: 1000px;
+      top: 620px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 100px;
+      line-height: 1.02;
+      color: #ffffff;
+    }
+    #ec-title em {
+      font-style: italic;
+      color: #FFAE82;
+    }
+    #ec-ep {
+      position: absolute;
+      left: 60px;
+      width: 960px;
+      top: 860px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F6F3E9;
+    }
+    #ec-btn {
+      position: absolute;
+      left: 150px;
+      width: 780px;
+      top: 990px;
+      height: 108px;
+      border-radius: 54px;
+      background: #DE6384;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      color: #ffffff;
+    }
+    #ec-live {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1136px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: #FFAE82;
+    }
+    #ec-web {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1204px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 44px;
+      color: #F6F3E9;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-wipe1" class="clip" data-start="0" data-duration="3.550" data-layout-ignore></div>
+    <div id="ec-wipe2" class="clip" data-start="0" data-duration="3.550" data-layout-ignore></div>
+    <div id="ec-glow" class="clip" data-start="0" data-duration="3.550" data-layout-ignore></div>
+    <div id="ec-content" class="clip" data-start="0" data-duration="3.550">
+      <div id="ec-card" data-layout-ignore></div>
+      <img id="ec-logo" src="assets/logo.png" alt="HOPE Chat Live" />
+      <div id="ec-title">The Art of <em>Mentorship</em></div>
+      <div id="ec-ep">HOPE Chat Live &middot; Season 4 &middot; Episode 3</div>
+      <div id="ec-btn"><span>&#9654;</span><span>Watch the full episode</span></div>
+      <div id="ec-live">Streamed live Tue, Oct 27 &middot; 12:30 PM ET</div>
+      <div id="ec-web">myhopemag.com</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-wipe1", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power3.inOut" }, 0);
+    tl.fromTo("#ec-wipe2", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power3.inOut" }, 0.1);
+    tl.fromTo("#ec-card", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 0.35);
+    tl.fromTo("#ec-logo", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.45);
+    tl.fromTo("#ec-title", { opacity: 0, y: 36, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.6);
+    tl.fromTo("#ec-ep", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.85);
+    tl.fromTo("#ec-btn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.0);
+    tl.fromTo("#ec-live", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.95);
+    tl.fromTo("#ec-web", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.1);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
