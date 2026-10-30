@@ -8,3 +8,11 @@ shorts/renders/raw/
 __pycache__/
 shorts/renders/.*hf-transaction*/
 shorts/renders/work-*/
+
+# Large media files — stored on Google Drive instead of git
+*.mp4
+*.mov
+*.MOV
+*.heic
+*.HEIC
+*.M4V
