@@ -1,0 +1,420 @@
+{
+ "slug": "S4E4",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 11.92,
+   "src_end": 52.675,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 53.239,
+   "src_end": 143.13,
+   "body_start": 40.735
+  },
+  {
+   "src_start": 143.561,
+   "src_end": 156.183,
+   "body_start": 130.607
+  },
+  {
+   "src_start": 156.574,
+   "src_end": 172.802,
+   "body_start": 143.21
+  },
+  {
+   "src_start": 173.664,
+   "src_end": 214.484,
+   "body_start": 159.418
+  },
+  {
+   "src_start": 214.94,
+   "src_end": 250.759,
+   "body_start": 200.218
+  },
+  {
+   "src_start": 251.061,
+   "src_end": 252.629,
+   "body_start": 236.017
+  },
+  {
+   "src_start": 253.385,
+   "src_end": 287.873,
+   "body_start": 237.565
+  },
+  {
+   "src_start": 288.193,
+   "src_end": 380.334,
+   "body_start": 272.034
+  },
+  {
+   "src_start": 381.038,
+   "src_end": 413.481,
+   "body_start": 364.156
+  },
+  {
+   "src_start": 413.913,
+   "src_end": 432.51,
+   "body_start": 396.579
+  },
+  {
+   "src_start": 434.292,
+   "src_end": 478.048,
+   "body_start": 415.157
+  },
+  {
+   "src_start": 478.834,
+   "src_end": 525.378,
+   "body_start": 458.893
+  },
+  {
+   "src_start": 525.821,
+   "src_end": 561.616,
+   "body_start": 505.418
+  },
+  {
+   "src_start": 562.277,
+   "src_end": 691.178,
+   "body_start": 541.193
+  },
+  {
+   "src_start": 692.025,
+   "src_end": 697.601,
+   "body_start": 670.074
+  },
+  {
+   "src_start": 698.49,
+   "src_end": 700.121,
+   "body_start": 675.63
+  },
+  {
+   "src_start": 701.307,
+   "src_end": 703.096,
+   "body_start": 677.242
+  },
+  {
+   "src_start": 704.122,
+   "src_end": 726.131,
+   "body_start": 679.011
+  },
+  {
+   "src_start": 726.487,
+   "src_end": 736.499,
+   "body_start": 701.001
+  },
+  {
+   "src_start": 737.315,
+   "src_end": 805.837,
+   "body_start": 710.993
+  },
+  {
+   "src_start": 806.429,
+   "src_end": 823.984,
+   "body_start": 779.495
+  },
+  {
+   "src_start": 824.45,
+   "src_end": 840.392,
+   "body_start": 797.03
+  },
+  {
+   "src_start": 841.455,
+   "src_end": 855.895,
+   "body_start": 812.953
+  },
+  {
+   "src_start": 856.45,
+   "src_end": 891.141,
+   "body_start": 827.373
+  },
+  {
+   "src_start": 891.513,
+   "src_end": 902.069,
+   "body_start": 862.044
+  },
+  {
+   "src_start": 902.424,
+   "src_end": 906.086,
+   "body_start": 872.58
+  },
+  {
+   "src_start": 906.572,
+   "src_end": 921.062,
+   "body_start": 876.223
+  },
+  {
+   "src_start": 921.639,
+   "src_end": 960.891,
+   "body_start": 890.693
+  },
+  {
+   "src_start": 961.64,
+   "src_end": 969.209,
+   "body_start": 929.926
+  },
+  {
+   "src_start": 969.608,
+   "src_end": 983.201,
+   "body_start": 937.475
+  },
+  {
+   "src_start": 983.635,
+   "src_end": 990.743,
+   "body_start": 951.049
+  },
+  {
+   "src_start": 991.189,
+   "src_end": 1010.024,
+   "body_start": 958.137
+  },
+  {
+   "src_start": 1010.822,
+   "src_end": 1029.136,
+   "body_start": 976.952
+  },
+  {
+   "src_start": 1029.597,
+   "src_end": 1060.548,
+   "body_start": 995.246
+  },
+  {
+   "src_start": 1060.86,
+   "src_end": 1068.592,
+   "body_start": 1026.178
+  },
+  {
+   "src_start": 1069.078,
+   "src_end": 1118.992,
+   "body_start": 1033.89
+  },
+  {
+   "src_start": 1119.533,
+   "src_end": 1165.689,
+   "body_start": 1083.785
+  },
+  {
+   "src_start": 1166.51,
+   "src_end": 1171.165,
+   "body_start": 1129.921
+  },
+  {
+   "src_start": 1171.861,
+   "src_end": 1185.102,
+   "body_start": 1134.556
+  },
+  {
+   "src_start": 1185.548,
+   "src_end": 1194.887,
+   "body_start": 1147.778
+  },
+  {
+   "src_start": 1195.705,
+   "src_end": 1250.793,
+   "body_start": 1157.098
+  },
+  {
+   "src_start": 1251.228,
+   "src_end": 1259.604,
+   "body_start": 1212.166
+  },
+  {
+   "src_start": 1260.208,
+   "src_end": 1273.476,
+   "body_start": 1220.523
+  },
+  {
+   "src_start": 1273.851,
+   "src_end": 1284.728,
+   "body_start": 1233.771
+  },
+  {
+   "src_start": 1285.616,
+   "src_end": 1324.018,
+   "body_start": 1244.629
+  },
+  {
+   "src_start": 1324.585,
+   "src_end": 1326.532,
+   "body_start": 1283.011
+  },
+  {
+   "src_start": 1326.925,
+   "src_end": 1351.374,
+   "body_start": 1284.939
+  },
+  {
+   "src_start": 1352.24,
+   "src_end": 1370.649,
+   "body_start": 1309.369
+  },
+  {
+   "src_start": 1371.53,
+   "src_end": 1419.516,
+   "body_start": 1327.758
+  },
+  {
+   "src_start": 1419.936,
+   "src_end": 1443.718,
+   "body_start": 1375.724
+  },
+  {
+   "src_start": 1444.072,
+   "src_end": 1450.395,
+   "body_start": 1399.487
+  },
+  {
+   "src_start": 1450.738,
+   "src_end": 1458.144,
+   "body_start": 1405.79
+  },
+  {
+   "src_start": 1458.544,
+   "src_end": 1464.055,
+   "body_start": 1413.176
+  },
+  {
+   "src_start": 1464.496,
+   "src_end": 1470.402,
+   "body_start": 1418.668
+  },
+  {
+   "src_start": 1470.793,
+   "src_end": 1482.444,
+   "body_start": 1424.554
+  },
+  {
+   "src_start": 1483.013,
+   "src_end": 1537.152,
+   "body_start": 1436.186
+  },
+  {
+   "src_start": 1537.497,
+   "src_end": 1539.819,
+   "body_start": 1490.305
+  },
+  {
+   "src_start": 1540.383,
+   "src_end": 1630.631,
+   "body_start": 1492.607
+  },
+  {
+   "src_start": 1631.03,
+   "src_end": 1658.552,
+   "body_start": 1582.835
+  },
+  {
+   "src_start": 1659.017,
+   "src_end": 1662.534,
+   "body_start": 1610.338
+  },
+  {
+   "src_start": 1662.925,
+   "src_end": 1667.346,
+   "body_start": 1613.835
+  },
+  {
+   "src_start": 1667.936,
+   "src_end": 1735.398,
+   "body_start": 1618.237
+  },
+  {
+   "src_start": 1736.598,
+   "src_end": 1776.204,
+   "body_start": 1685.68
+  },
+  {
+   "src_start": 1776.519,
+   "src_end": 1778.313,
+   "body_start": 1725.266
+  },
+  {
+   "src_start": 1778.803,
+   "src_end": 1862.975,
+   "body_start": 1727.041
+  },
+  {
+   "src_start": 1863.301,
+   "src_end": 1867.96,
+   "body_start": 1811.193
+  },
+  {
+   "src_start": 1869.417,
+   "src_end": 1874.992,
+   "body_start": 1815.832
+  },
+  {
+   "src_start": 1876.039,
+   "src_end": 1941.222,
+   "body_start": 1821.387
+  },
+  {
+   "src_start": 1941.785,
+   "src_end": 1943.058,
+   "body_start": 1886.55
+  },
+  {
+   "src_start": 1944.467,
+   "src_end": 1983.373,
+   "body_start": 1887.803
+  },
+  {
+   "src_start": 1983.767,
+   "src_end": 1988.993,
+   "body_start": 1926.69
+  },
+  {
+   "src_start": 1989.746,
+   "src_end": 1998.582,
+   "body_start": 1931.897
+  },
+  {
+   "src_start": 1999.268,
+   "src_end": 2088.898,
+   "body_start": 1940.713
+  },
+  {
+   "src_start": 2089.295,
+   "src_end": 2095.345,
+   "body_start": 2030.323
+  },
+  {
+   "src_start": 2096.413,
+   "src_end": 2123.48,
+   "body_start": 2036.354
+  },
+  {
+   "src_start": 2123.943,
+   "src_end": 2126.481,
+   "body_start": 2063.401
+  },
+  {
+   "src_start": 2127.508,
+   "src_end": 2162.361,
+   "body_start": 2065.919
+  },
+  {
+   "src_start": 2162.753,
+   "src_end": 2170.308,
+   "body_start": 2100.752
+  },
+  {
+   "src_start": 2170.846,
+   "src_end": 2179.698,
+   "body_start": 2108.288
+  },
+  {
+   "src_start": 2186.76,
+   "src_end": 2204.2,
+   "body_start": 2117.39
+  }
+ ],
+ "cuts": [
+  {
+   "a": 2179.698,
+   "b": 2186.76,
+   "note": "On-screen aside: drops \"And I'm gonna put the magazine URL up on the screen so you have it there if you're watching the actual podcast.\" so the close reads \"...share this episode. Visit Hope Magazine, myhopemag.com...\""
+  }
+ ],
+ "outro_start_in_final": 2172.83,
+ "final_duration": 2215.288
+}

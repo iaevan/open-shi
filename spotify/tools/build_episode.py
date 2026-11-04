@@ -122,6 +122,23 @@ def snap(a, t, span=0.04):
     return bt + w / 2 / SR
 
 
+def skip_tick(a, cb, limit):
+    """If an isolated tick (mouth click, key tap: a 3 ms burst above -32 dBFS followed by near-silence) sits right at
+    the start of what we keep, move the cut past it, so the pause cut doesn't leave it next to the speech."""
+    w = int(0.003 * SR)
+    i0, i1 = int((cb - 0.01) * SR), int(min(cb + 0.15, limit) * SR)
+    seg = a[i0:i1]
+    n = len(seg) // w
+    if n < 24:
+        return cb
+    r = 10 * np.log10((seg[:n * w].astype(np.float64).reshape(n, w) ** 2).mean(1) + 1e-12)
+    for k in range(n - 20):
+        if r[k] > -32 and r[k + 7:k + 20].max() < -42:
+            moved = (i0 + (k + 1) * w) / SR + 0.03
+            return moved if moved < limit else cb
+    return cb
+
+
 def tighten(a, db, lo, hi, p, breath):
     """Cut list that shortens the long pauses between lo and hi (seconds). Returns [(a, b)] spans to drop."""
     drops = []
@@ -144,6 +161,7 @@ def tighten(a, db, lo, hi, p, breath):
         tail = target - head
         ca = snap(a, t0 + head)
         cb = snap(a, r1 / 100 - tail)
+        cb = skip_tick(a, cb, r1 / 100 - 0.15)
         if cb - ca > 0.15:
             drops.append((ca, cb, length, in_breath))
     return drops
