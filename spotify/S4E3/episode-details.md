@@ -14,7 +14,7 @@ Copy each block as-is. The top of the description is your own copy; the rest com
 
 | Field | Value |
 |---|---|
-| **Title** | `The Art of Mentorship with Shawn Cunningham` |
+| **Title** | `Episode 20: The Art of Mentorship: Leadership, Growth & Legacy | S04E03` |
 | Season number | `4` |
 | Episode number | `3` |
 | Episode type | Full |
@@ -22,9 +22,7 @@ Copy each block as-is. The top of the description is your own copy; the rest com
 | Language | English |
 | Publish date | Yours to pick. The stream was live on Tuesday, October 27 (12:30 PM ET). |
 
-Title alternative, if you want your YouTube wording (it is 50 characters, so it fits):
-
-- `The Art of Mentorship: Leadership, Growth & Legacy`
+Shorter alternative: `The Art of Mentorship with Shawn Cunningham`
 
 ## Short description (first lines people see)
 
