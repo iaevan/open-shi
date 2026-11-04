@@ -25,7 +25,6 @@ from recap_lib import (AQUA, BLUE, CREAM, CTA_LEN, MAGENTA, ORANGE, PEACH, PLUM,
                        build_groups, norm, t_of, write_backdrop, write_beats, write_captions, write_chapters,
                        write_cta, write_index, write_sting)
 from segdefs import snapped  # noqa: E402
-from sentences import load_all  # noqa: E402
 
 SEGMENTS = snapped()  # (global_start, global_end, framing, chapter)
 
@@ -57,19 +56,34 @@ def cfg_for(offs):
     return segs, chapters, offs[-1][1]
 
 
+TEXT_FIXES = {(9, "But"): "That's", (2, "he"): "He"}  # (segment, heard word) -> what she said
+MOVE_BACK = {(12, "for,")}  # a word stamped just after the cut that is really the last word of the previous segment
+
+
 def map_words(segs):
-    """Transcript words inside each segment, on the recap's clock."""
-    allw = load_all()
+    """Caption words for each segment on the recap's clock.
+
+    Both the text and the timing come from a transcription of the cut montage itself (transcripts/montage.json, made by
+    `tools/transcribe.py recap/assets/montage.mp4 transcripts/montage.json`): the long-file word times drift (a sentence's last word
+    is often stamped late, with the pause that follows), the short cut file's do not. A word belongs to the segment whose
+    in-point it follows (words are assigned on the cut points, 0.1 s early, so a late-stamped last word stays with its sentence).
+    """
+    mont = json.load(open(os.path.join(ROOT, "transcripts", "montage.json")))
     out = []
     for si, s in enumerate(segs):
-        for w in allw:
-            if w["start"] >= s["g0"] - 0.001 and w["start"] < s["g1"] - 0.2:
+        m0 = s["m0"] - STING
+        m_next = segs[si + 1]["m0"] - STING if si + 1 < len(segs) else 1e9
+        for w in mont:
+            if m0 - 0.1 <= w["start"] < m_next - 0.1:
                 t = w["text"]
                 base = t.strip(".,?!")
-                if base in FIXES:
-                    t = FIXES[base] + t[len(base):]
-                out.append({"text": t, "start": round(w["start"] - s["g0"] + s["m0"], 3),
-                            "end": round(min(w["end"], s["g1"]) - s["g0"] + s["m0"], 3), "seg": si})
+                fix = TEXT_FIXES.get((si, base)) or FIXES.get(base)
+                if fix:
+                    t = fix + t[len(base):]
+                seg = si - 1 if (si, w["text"]) in MOVE_BACK else si
+                end_cap = segs[seg]["m1"] + 0.1
+                out.append({"text": t, "start": round(w["start"] + STING, 3),
+                            "end": round(min(max(w["end"], w["start"] + 0.08) + STING, end_cap), 3), "seg": seg})
     return out
 
 

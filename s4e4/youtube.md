@@ -75,7 +75,7 @@ HOPE Chat Live, HOPE Magazine, Michelle McCoy, Treasured Wellness, high-function
 
 ## Recap reel: YouTube title and description
 
-The recap is 9:16, 1:55, so it can go up as a Short (Shorts may run up to 3 minutes) or as a regular vertical video.
+The recap is 9:16, 1:51, so it can go up as a Short (Shorts may run up to 3 minutes) or as a regular vertical video.
 
 **Title** (68 characters)
 
