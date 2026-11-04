@@ -1,0 +1,133 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .strip {
+      position: absolute;
+      left: 40px;
+      top: 284px;
+      width: 1000px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .cs-num {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 52px;
+      line-height: 1;
+    }
+    .cs-title {
+      flex: 1;
+      font-size: 30px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .cs-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .dot.on {
+      width: 40px;
+      background: #ffffff;
+    }
+    .slam {
+      position: absolute;
+      left: 40px;
+      top: 352px;
+      width: 1000px;
+      height: 563px;
+      border-radius: 28px;
+      background: rgba(91, 19, 78, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .sl-num {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 210px;
+      line-height: 0.95;
+      color: #FFAE82;
+    }
+    .sl-title {
+      padding: 0 50px;
+      font-family: "Playfair Display", serif;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 84px;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="chapters" data-width="1080" data-height="1920">
+    <div id="cs-0" class="clip strip" data-start="2.800" data-duration="13.600" data-track-index="1"><span class="cs-num">01</span><span class="cs-title">Meet Michelle</span><span class="cs-dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div id="sl-0" class="clip slam" data-start="2.800" data-duration="1.700" data-track-index="2"><div class="sl-num">01</div><div class="sl-title">Meet Michelle</div></div>
+    <div id="cs-1" class="clip strip" data-start="16.400" data-duration="18.580" data-track-index="1"><span class="cs-num">02</span><span class="cs-title">Her Psalm 23 moment</span><span class="cs-dots"><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div id="sl-1" class="clip slam" data-start="16.400" data-duration="2.150" data-track-index="2"><div class="sl-num">02</div><div class="sl-title">Her Psalm 23 moment</div></div>
+    <div id="cs-2" class="clip strip" data-start="34.980" data-duration="18.140" data-track-index="1"><span class="cs-num">03</span><span class="cs-title">More than functioning</span><span class="cs-dots"><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div id="sl-2" class="clip slam" data-start="34.980" data-duration="1.850" data-track-index="2"><div class="sl-num">03</div><div class="sl-title">More than functioning</div></div>
+    <div id="cs-3" class="clip strip" data-start="53.120" data-duration="10.090" data-track-index="1"><span class="cs-num">04</span><span class="cs-title">Common isn't normal</span><span class="cs-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div id="sl-3" class="clip slam" data-start="53.120" data-duration="1.850" data-track-index="2"><div class="sl-num">04</div><div class="sl-title">Common isn't normal</div></div>
+    <div id="cs-4" class="clip strip" data-start="63.210" data-duration="12.240" data-track-index="1"><span class="cs-num">05</span><span class="cs-title">Start with one thing</span><span class="cs-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div id="sl-4" class="clip slam" data-start="63.210" data-duration="2.150" data-track-index="2"><div class="sl-num">05</div><div class="sl-title">Start with one thing</div></div>
+    <div id="cs-5" class="clip strip" data-start="75.450" data-duration="12.920" data-track-index="1"><span class="cs-num">06</span><span class="cs-title">Start at night</span><span class="cs-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span></span></div>
+    <div id="sl-5" class="clip slam" data-start="75.450" data-duration="1.850" data-track-index="2"><div class="sl-num">06</div><div class="sl-title">Start at night</div></div>
+    <div id="cs-6" class="clip strip" data-start="88.370" data-duration="19.120" data-track-index="1"><span class="cs-num">07</span><span class="cs-title">Water first</span><span class="cs-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot on"></span></span></div>
+    <div id="sl-6" class="clip slam" data-start="88.370" data-duration="1.700" data-track-index="2"><div class="sl-num">07</div><div class="sl-title">Water first</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cs-0", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 3.900);
+    tl.fromTo("#sl-0", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 2.800);
+    tl.fromTo("#sl-0 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 2.800);
+    tl.fromTo("#sl-0 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.920);
+    tl.to("#sl-0", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.200);
+    tl.fromTo("#cs-1", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 17.950);
+    tl.fromTo("#sl-1", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 16.400);
+    tl.fromTo("#sl-1 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 16.400);
+    tl.fromTo("#sl-1 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 16.520);
+    tl.to("#sl-1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 18.250);
+    tl.fromTo("#cs-2", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 36.230);
+    tl.fromTo("#sl-2", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 34.980);
+    tl.fromTo("#sl-2 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 34.980);
+    tl.fromTo("#sl-2 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 35.100);
+    tl.to("#sl-2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.530);
+    tl.fromTo("#cs-3", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 54.370);
+    tl.fromTo("#sl-3", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 53.120);
+    tl.fromTo("#sl-3 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 53.120);
+    tl.fromTo("#sl-3 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 53.240);
+    tl.to("#sl-3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 54.670);
+    tl.fromTo("#cs-4", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 64.760);
+    tl.fromTo("#sl-4", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 63.210);
+    tl.fromTo("#sl-4 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 63.210);
+    tl.fromTo("#sl-4 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 63.330);
+    tl.to("#sl-4", { opacity: 0, duration: 0.3, ease: "power2.in" }, 65.060);
+    tl.fromTo("#cs-5", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 76.700);
+    tl.fromTo("#sl-5", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 75.450);
+    tl.fromTo("#sl-5 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 75.450);
+    tl.fromTo("#sl-5 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 75.570);
+    tl.to("#sl-5", { opacity: 0, duration: 0.3, ease: "power2.in" }, 77.000);
+    tl.fromTo("#cs-6", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 89.470);
+    tl.fromTo("#sl-6", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 88.370);
+    tl.fromTo("#sl-6 .sl-num", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power4.out" }, 88.370);
+    tl.fromTo("#sl-6 .sl-title", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 88.490);
+    tl.to("#sl-6", { opacity: 0, duration: 0.3, ease: "power2.in" }, 89.770);
+    window.__timelines["chapters"] = tl;
+  </script>
+</template>

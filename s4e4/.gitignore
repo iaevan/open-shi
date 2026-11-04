@@ -1,0 +1,8 @@
+# regenerated or large media: the source episode and the finished videos live on Google Drive, not in git
+.cache/
+recap/assets/montage.mp4
+recap/assets/music.m4a
+recap/assets/sfx.m4a
+recap/.hyperframes/
+renders/
+__pycache__/
