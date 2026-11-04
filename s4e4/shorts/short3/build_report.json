@@ -1,0 +1,69 @@
+{
+ "dur": 46.028,
+ "groups": 42,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 1.32,
+   "name": "doughnut",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 3.16,
+   "name": "sleeping",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 5.64,
+   "name": "brain",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.48,
+   "name": "clock3",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 12.36,
+   "name": "cookie",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 23.4,
+   "name": "coffee",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 28.28,
+   "name": "weary",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 32.92,
+   "name": "iphone",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 35.88,
+   "name": "dizzy_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 44.68,
+   "name": "bulb",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 27,
+ "missing": []
+}

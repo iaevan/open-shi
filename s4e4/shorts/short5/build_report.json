@@ -1,0 +1,51 @@
+{
+ "dur": 38.16,
+ "groups": 51,
+ "heroes": 4,
+ "emoji": [
+  {
+   "t": 0.68,
+   "name": "sweat_smile",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 6.84,
+   "name": "weary",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 17.08,
+   "name": "melting_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 19.4,
+   "name": "see_no_evil",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 26.62,
+   "name": "crown",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 29.5,
+   "name": "battery",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 36.78,
+   "name": "seedling",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 22,
+ "missing": []
+}

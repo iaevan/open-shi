@@ -6,3 +6,11 @@ recap/assets/sfx.m4a
 recap/.hyperframes/
 renders/
 __pycache__/
+
+# Shorts: cut media and per-project copies are rebuilt by shorts/tools (Apple emoji artwork is not redistributed: shorts/tools/emoji.py rebuilds it)
+shorts/short*/assets/*.mp4
+shorts/short*/assets/*.m4a
+shorts/short*/assets/emoji/
+shorts/short*/.hyperframes/
+shorts/short*/voice_ref.wav
+shorts/emoji/

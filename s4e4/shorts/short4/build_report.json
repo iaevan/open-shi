@@ -1,0 +1,51 @@
+{
+ "dur": 24.883,
+ "groups": 24,
+ "heroes": 4,
+ "emoji": [
+  {
+   "t": 1.88,
+   "name": "droplet",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.72,
+   "name": "potable_water",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 11.24,
+   "name": "sleeping",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 13.72,
+   "name": "crown",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 17.24,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 19.08,
+   "name": "sunrise",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 23.08,
+   "name": "raised_hands",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 27,
+ "missing": []
+}
