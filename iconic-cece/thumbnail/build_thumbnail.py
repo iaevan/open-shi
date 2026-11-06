@@ -8,6 +8,9 @@ photo, variant, work = sys.argv[1], sys.argv[2], sys.argv[3]
 KIT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "brand", "kit"))
 FONTS = os.environ.get("ICONIC_FONTS", "/tmp/claude-0/-home-user-open-shi/5b6bd6d3-d203-5f70-b220-72b16dc165ce/scratchpad/fonts")
 os.makedirs(work, exist_ok=True); W, H = 1280, 720
+HOPE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "brand", "hope_wordmark.json")))   # official HOPE logo (vector) from the HOPE Style Guide
+HB = HOPE["bbox"]; HVB = f"{HB[0]} {HB[1]} {HB[2] - HB[0]} {HOPE['tag_bbox'][3] - HB[1]}"; HOPE_W = 244; HOPE_H = round(HOPE_W * (HOPE["tag_bbox"][3] - HB[1]) / (HB[2] - HB[0]))
+HOPE_MAGENTA = "#9F2278"   # HOPE magenta, sampled from the Style Guide cover frame
 rng = np.random.default_rng(11)
 
 def grade(im, contrast=1.04, color=1.05, sharp=(1.0, 45)):
@@ -51,10 +54,13 @@ html,body{{margin:0;padding:0}} body{{position:relative;overflow:hidden;width:{W
 .her{{font-family:PFI;color:#D6B060;font-size:142px;line-height:120px;display:block;margin-top:6px;text-shadow:0 2px 20px rgba(20,10,22,.5)}}"""
 body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{W}px;height:{H}px">
 <img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">
-<div class="abs kick" style="left:60px;top:92px">CECE WINANS</div>
-<div class="abs head" style="left:58px;top:146px">Before the<br>World Knew<span class="her">Her</span></div>
+<svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="{HOPE_H}" viewBox="{HVB}"><g fill="#FAEED6"><path d="{HOPE['word']}"/><path d="{HOPE['tag']}"/></g></svg>
+<div class="abs" style="left:60px;top:{36 + HOPE_H + 14}px;width:{HOPE_W}px;height:4px;background:{HOPE_MAGENTA}"></div>
+<div class="abs kick" style="left:60px;top:{36 + HOPE_H + 38}px">CECE WINANS</div>
+<div class="abs head" style="left:58px;top:{36 + HOPE_H + 80}px">Before the<br>World Knew<span class="her">Her</span></div>
 <div class="abs" style="left:60px;top:566px;width:5px;height:86px;background:#D6B060"></div>
 <div class="abs kick" style="left:86px;top:566px;font-size:24px;letter-spacing:7px">EPISODE ONE</div>
-<img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:84px;top:604px;width:340px">"""
+<img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:84px;top:604px;width:340px">
+<div class="abs" style="left:0;bottom:0;width:{W}px;height:10px;background:{HOPE_MAGENTA}"></div>"""
 html = f"{work}/thumb_{variant}.html"; open(html, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>")
 json.dump([dict(src=html, out=f"{work}/thumbnail_{variant}.jpg", w=W, h=H, type="html", format="jpeg", quality=92)], open(f"{work}/jobs_{variant}.json", "w")); print("wrote", html)
