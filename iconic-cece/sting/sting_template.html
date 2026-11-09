@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;src:url('file://__FONTS__/PlayfairDisplay_700Bold.ttf');font-weight:700}
+@font-face{font-family:PFI;src:url('file://__FONTS__/PlayfairDisplay_500Medium_Italic.ttf')}
+@font-face{font-family:MS;src:url('file://__FONTS__/Montserrat_600SemiBold.ttf');font-weight:600}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;overflow:hidden;background:#140a16}
+#bg,#glow,#grain,#fade,.abs{position:absolute}
+#bg{inset:-6%;background:radial-gradient(ellipse 62% 78% at 50% 46%,#7b3b73 0%,#5c2858 40%,#2c1230 100%)}
+#glow{inset:0;background:radial-gradient(ellipse 40% 34% at 50% 46%,rgba(214,176,96,.55),rgba(214,176,96,0) 70%);opacity:0}
+#grain{inset:-64px;background:url('__GRAIN__');opacity:.05;mix-blend-mode:overlay}
+#fade{inset:0;background:#000;opacity:1}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.t{position:absolute;white-space:nowrap;text-align:center;transform-origin:50% 50%}
+.pf{font-family:PF;font-weight:700;color:#FAEED6}.pfi{font-family:PFI;color:#D6B060}.ms{font-family:MS;font-weight:600;letter-spacing:.34em}
+</style></head><body><div id="stage"><div id="bg"></div><div id="glow"></div><svg id="rings"></svg><svg id="marks"></svg><svg id="main"></svg><div id="html"></div><div id="grain"></div><div id="fade"></div></div>
+<script>
+const C = __CFG__, W = C.W, H = C.H, V = C.aspect === "9x16", GOLD = "#D6B060", CREAM = "#FAEED6", MAG = "#9F2278", NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id), clamp = x => Math.min(1, Math.max(0, x)), ph = (t, a, d) => clamp((t - a) / d);
+const eo3 = x => 1 - Math.pow(1 - x, 3), eo5 = x => 1 - Math.pow(1 - x, 5), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, lerp = (a, b, k) => a + (b - a) * k;
+$("stage").style.width = W + "px"; $("stage").style.height = H + "px";
+for (const id of ["rings", "marks", "main"]) { const s = $(id); s.setAttribute("width", W); s.setAttribute("height", H); s.setAttribute("viewBox", `0 0 ${W} ${H}`); }
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || $("main")).appendChild(e); return e; };
+const div = (cls, html, css) => { const d = document.createElement("div"); d.className = "t " + cls; d.innerHTML = html; Object.assign(d.style, css); $("html").appendChild(d); return d; };
+const cx = W / 2;
+
+/* ---------- rings (concentric line art, as in the reference) ---------- */
+$("glow").style.background = `radial-gradient(ellipse 38% ${V ? 22 : 34}% at 50% ${C.kind === "intro" ? (V ? 40 : 40.5) : 50}%,rgba(214,176,96,.5),rgba(214,176,96,0) 70%)`;
+const RC = { x: cx, y: C.kind === "intro" ? H * (V ? .40 : .46) : H * (V ? .50 : .50) };
+const rings = [0, 1, 2, 3].map(i => el("circle", { cx: RC.x, cy: RC.y, r: 10, fill: "none", stroke: GOLD, "stroke-width": 2 }, $("rings")));
+const pulse = el("circle", { cx: RC.x, cy: RC.y, r: 10, fill: "none", stroke: CREAM, "stroke-width": 5, opacity: 0 }, $("rings"));
+const RMAX = Math.hypot(W, H) * .5;
+
+/* ---------- two-tone corner brackets (gold / HOPE magenta) ---------- */
+const M = V ? 54 : 60, A = V ? 120 : 110, marks = [];
+[[M, M, 1, 1], [W - M, M, -1, 1], [W - M, H - M, -1, -1], [M, H - M, 1, -1]].forEach(([x, y, sx, sy]) => {
+  const g = el("g", {}, $("marks")), h = el("line", { stroke: GOLD, "stroke-width": 3.5, "stroke-linecap": "square" }, g), v = el("line", { stroke: MAG, "stroke-width": 3.5, "stroke-linecap": "square" }, g);
+  marks.push({ x, y, sx, sy, h, v });
+});
+
+/* ---------- logo lockup built from the kit's own glyph outlines ---------- */
+function lockup(L, width, x, y, opts = {}) {                          // x,y = centre; returns controller
+  const k = width / L.W, g = el("g", { transform: `translate(${x - width / 2} ${y - L.H * k / 2}) scale(${k})` }), ico = [], her = [];
+  const gl = el("linearGradient", { id: "gl" + (opts.id || ""), gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: L.icoBox[3] * 1.3, y2: -L.icoBox[3] * .5 }, g);
+  [[0, 0], [.5, .95], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fffaf0", "stop-opacity": a }, gl));
+  L.ico.forEach(l => ico.push({ l, p: el("path", { d: l.d, fill: GOLD }, g), s: el("path", { d: l.d, fill: `url(#gl${opts.id || ""})` }, g) }));
+  L.her.forEach(l => her.push({ l, p: el("path", { d: l.d, fill: CREAM }, g) }));
+  const hx = L.hair, hl = el("line", { x1: (hx[0] + hx[2]) / 2, y1: hx[1], x2: (hx[0] + hx[2]) / 2, y2: hx[3], stroke: GOLD, "stroke-width": 3.2 }, g);
+  const place = (o, a, dy, sc) => o.p.setAttribute("transform", `translate(${o.l.cx} ${o.l.cy + dy}) scale(${sc}) translate(${-o.l.cx} ${-o.l.cy})`) || o.p.setAttribute("opacity", a);
+  return { g, L, k,
+    setLetters(list, t, t0, stag, dur, rise, glintT) { list.forEach((o, i) => { const q = eo5(ph(t, t0 + i * stag, dur)); o.p.setAttribute("opacity", q); o.p.setAttribute("transform", `translate(${o.l.cx} ${o.l.cy + (1 - q) * rise}) scale(${lerp(.92, 1, q)}) translate(${-o.l.cx} ${-o.l.cy})`);
+      if (o.s) { o.s.setAttribute("d", o.l.d); o.s.setAttribute("opacity", q); o.s.setAttribute("transform", o.p.getAttribute("transform")); } }); },
+    glint(t, t0, dur) { const q = ph(t, t0, dur), gx = lerp(L.icoBox[0] - L.icoBox[3] * 1.6, L.icoBox[0] + L.icoBox[2] + L.icoBox[3] * .4, eio(q)); gl.setAttribute("gradientTransform", `translate(${gx} ${L.icoBox[1] + L.icoBox[3] * .75})`); ico.forEach(o => o.s.setAttribute("display", q <= 0 || q >= 1 ? "none" : "inline")); },
+    hair(t, t0, dur) { const q = eo3(ph(t, t0, dur)), cxl = (hx[0] + hx[2]) / 2, hw = (hx[2] - hx[0]) / 2 * q; hl.setAttribute("x1", cxl - hw); hl.setAttribute("x2", cxl + hw); hl.setAttribute("opacity", q > 0 ? 1 : 0); },
+    ico, her };
+}
+/* ---------- HOPE logo (official vector, cream) ---------- */
+function hopeLogo(width, x, y) {
+  const b = C.hope.bbox, tb = C.hope.tagbox, hw = b[2] - b[0], hh = tb[3] - b[1], k = width / hw;
+  const g = el("g", { transform: `translate(${x - width / 2} ${y - hh * k / 2}) scale(${k}) translate(${-b[0]} ${-b[1]})`, fill: CREAM });
+  el("path", { d: C.hope.word }, g); el("path", { d: C.hope.tag }, g); return { g, h: hh * k };
+}
+
+const items = [];                                                       // {fn(t)} per-frame updaters
+let LK;
+if (C.kind === "intro") {
+  const lw = V ? 900 : 1020, ly = V ? H * .40 : H * .405; LK = lockup(C.stacked, lw, cx, ly);
+  const tagY = ly + C.stacked.H * lw / C.stacked.W / 2 + (V ? 66 : 58);
+  const tag = div("pfi", "Bold.&nbsp; Brilliant.&nbsp; Beautiful.", { left: 0, width: W + "px", top: tagY - 34 + "px", fontSize: (V ? 54 : 50) + "px", color: GOLD });
+  const pres = div("ms", "PRESENTED BY", { left: 0, width: W + "px", top: (V ? H * .745 : H * .735) + "px", fontSize: (V ? 22 : 18) + "px", color: CREAM });
+  const hp = hopeLogo(V ? 330 : 270, cx, (V ? H * .745 : H * .735) + (V ? 98 : 84)); const hopeG = hp.g;
+  items.push(t => {
+    LK.setLetters(LK.ico, t, 1.0, .2, .75, 70); LK.setLetters(LK.her, t, 2.35, .075, .6, 26); LK.glint(t, 3.3, .95); LK.hair(t, 3.15, .7);
+    const pop = 1 + .03 * Math.sin(Math.PI * ph(t, 3.3, .6)) * (1 - ph(t, 3.3, .6)) ; LK.g.setAttribute("transform", `translate(${cx - lw * pop / 2} ${ly - C.stacked.H * lw / C.stacked.W * pop / 2}) scale(${LK.k * pop})`);
+    const a = eo3(ph(t, 4.45, .9)); tag.style.opacity = a; tag.style.transform = `translateY(${(1 - a) * 22}px)`; tag.style.letterSpacing = lerp(.2, .02, a) + "em";
+    const b = eo3(ph(t, 5.5, .8)); pres.style.opacity = b; pres.style.transform = `translateY(${(1 - b) * 16}px)`; hopeG.setAttribute("opacity", eo3(ph(t, 5.7, .8)));
+  });
+} else {
+  const hz = V ? 640 : 560, hy = V ? 150 : 118; LK = lockup(C.horiz, hz, cx, hy, { id: "h" });
+  const hd = div("pf", V ? "Thank you<br>for <span class='pfi' style='font-size:1.0em'>watching</span>" : "Thank you for <span class='pfi'>watching</span>", { left: 0, width: W + "px", top: (V ? 250 : 190) + "px", fontSize: (V ? 118 : 92) + "px", lineHeight: (V ? 126 : 100) + "px" });
+  const tg = div("pfi", "Bold.&nbsp; Brilliant.&nbsp; Beautiful.", { left: 0, width: W + "px", top: (V ? 540 : 322) + "px", fontSize: (V ? 50 : 42) + "px", color: GOLD });
+  /* end-screen slots: subscribe circle + 16:9 "watch next" frame (YouTube end-screen elements sit on top of these) */
+  const fw = V ? 900 : 800, fh = fw * 9 / 16, fx = V ? cx : 1380, fy = V ? 940 : 640; const cr = V ? 125 : 170, ccx = V ? cx : 430, ccy = V ? 1415 : 640;
+  const frame = el("rect", { x: fx - fw / 2, y: fy - fh / 2, width: fw, height: fh, rx: 22, fill: "rgba(20,10,22,.30)", stroke: GOLD, "stroke-width": 2.5 });
+  const frameIn = el("rect", { x: fx - fw / 2 + 14, y: fy - fh / 2 + 14, width: fw - 28, height: fh - 28, rx: 14, fill: "none", stroke: GOLD, "stroke-width": 1.2, "stroke-dasharray": "3 9", opacity: .7 });
+  const circ = el("circle", { cx: ccx, cy: ccy, r: cr, fill: "rgba(20,10,22,.30)", stroke: GOLD, "stroke-width": 2.5 });
+  const circIn = el("circle", { cx: ccx, cy: ccy, r: cr - 16, fill: "none", stroke: GOLD, "stroke-width": 1.2, "stroke-dasharray": "3 9", opacity: .7 });
+  const l1 = div("ms", "WATCH NEXT", { left: fx - 300 + "px", width: "600px", top: fy + fh / 2 + 26 + "px", fontSize: (V ? 26 : 22) + "px", color: CREAM });
+  const l2 = div("ms", "SUBSCRIBE", { left: ccx - 300 + "px", width: "600px", top: ccy + cr + 26 + "px", fontSize: (V ? 26 : 22) + "px", color: CREAM });
+  const credY = V ? 1778 : 985;
+  const hp = hopeLogo(V ? 260 : 190, V ? cx : cx - 120, credY);
+  const pres = V ? div("ms", "PRESENTED BY", { left: 0, width: W + "px", top: credY - 106 + "px", fontSize: "20px", color: CREAM })
+                 : div("ms", "PRESENTED BY", { left: cx - 600 - 120 - 190 + "px", width: "600px", textAlign: "right", top: credY - 12 + "px", fontSize: "16px", color: CREAM });
+  const url = V ? div("ms", "MYHOPEMAG.COM", { left: 0, width: W + "px", top: credY + 64 + "px", fontSize: "20px", color: GOLD, letterSpacing: ".3em" })
+                : div("ms", "MYHOPEMAG.COM", { left: cx - 120 + 140 + "px", width: "500px", textAlign: "left", top: credY - 12 + "px", fontSize: "16px", color: GOLD, letterSpacing: ".3em" });
+  const hopeG = hp.g;
+  items.push(t => {
+    LK.setLetters(LK.ico, t, .6, .07, .6, 40); LK.setLetters(LK.her, t, 1.0, .04, .5, 16); LK.glint(t, 2.9, .9); LK.hair(t, 1.5, .6);
+    const a = eo3(ph(t, 1.5, 1.0)); hd.style.opacity = a; hd.style.transform = `translateY(${(1 - a) * 34}px)`;
+    const b = eo3(ph(t, 2.5, .9)); tg.style.opacity = b; tg.style.transform = `translateY(${(1 - b) * 18}px)`; tg.style.letterSpacing = lerp(.18, .02, b) + "em";
+    const s1 = eo5(ph(t, 3.2, .9)), s2 = eo5(ph(t, 3.5, .9)), sh = 1 + .004 * Math.sin(t * 1.6);
+    frame.setAttribute("opacity", s1); frameIn.setAttribute("opacity", s1 * .7); frame.setAttribute("transform", `translate(${fx} ${fy}) scale(${lerp(.94, 1, s1)}) translate(${-fx} ${-fy})`); frameIn.setAttribute("transform", frame.getAttribute("transform"));
+    frameIn.setAttribute("stroke-dashoffset", -t * 6); circIn.setAttribute("stroke-dashoffset", t * 6);
+    circ.setAttribute("opacity", s2); circIn.setAttribute("opacity", s2 * .7); circ.setAttribute("transform", `translate(${ccx} ${ccy}) scale(${lerp(.9, 1, s2) * sh}) translate(${-ccx} ${-ccy})`); circIn.setAttribute("transform", circ.getAttribute("transform"));
+    l1.style.opacity = eo3(ph(t, 3.9, .8)); l2.style.opacity = eo3(ph(t, 4.1, .8));
+    const c = eo3(ph(t, 4.8, .9)); pres.style.opacity = c; url.style.opacity = c; hopeG.setAttribute("opacity", c);
+  });
+}
+/* ---------- global per-frame state ---------- */
+window.setT = function (t) {
+  const d = C.dur, intro = C.kind === "intro";
+  $("bg").style.transform = `scale(${1 + .03 * (t / d)})`;
+  rings.forEach((r, i) => { const t0 = .35 + i * .32, q = eo3(ph(t, t0, 2.6)), rad = lerp(40, RMAX * (.34 + i * .2), q) * (1 + .012 * Math.sin(t * 1.3 + i)); r.setAttribute("r", rad); r.setAttribute("opacity", (.24 - i * .04) * Math.min(1, q * 3)); r.setAttribute("stroke-width", 2); });
+  if (intro) { const q = ph(t, 3.3, 1.1); pulse.setAttribute("r", lerp(60, RMAX * 1.25, eo3(q))); pulse.setAttribute("opacity", q > 0 && q < 1 ? .5 * (1 - q) : 0); pulse.setAttribute("stroke-width", lerp(7, 1.5, q));
+    $("glow").style.opacity = .42 * Math.sin(Math.PI * clamp((t - 3.25) / 2.0)) * (t > 3.25 ? 1 : 0) + .12 * eo3(ph(t, 1, 2)); }
+  else { $("glow").style.opacity = .12 * eo3(ph(t, .5, 2)); const q = ph(t, 1.4, 1.2); pulse.setAttribute("r", lerp(60, RMAX * 1.1, eo3(q))); pulse.setAttribute("opacity", q > 0 && q < 1 ? .35 * (1 - q) : 0); }
+  marks.forEach((m, i) => { const q = eo5(ph(t, .15 + i * .08, .9)), len = A * q; m.h.setAttribute("x1", m.x); m.h.setAttribute("y1", m.y); m.h.setAttribute("x2", m.x + m.sx * len); m.h.setAttribute("y2", m.y);
+    m.v.setAttribute("x1", m.x); m.v.setAttribute("y1", m.y); m.v.setAttribute("x2", m.x); m.v.setAttribute("y2", m.y + m.sy * len); m.h.setAttribute("opacity", q > 0 ? 1 : 0); m.v.setAttribute("opacity", q > 0 ? 1 : 0); });
+  items.forEach(f => f(t));
+  /* grain is a static dither (it only hides gradient banding); a moving grain would triple the file size */
+  const fi = 1 - eo3(ph(t, 0, intro ? .8 : .9)), fo = eio(ph(t, d - (intro ? .7 : 1.6), intro ? .7 : 1.6)); $("fade").style.opacity = Math.max(fi, fo);
+};
+document.fonts.ready.then(() => { window.setT(0); window.READY = true; });
+</script></body></html>
