@@ -1,10 +1,10 @@
 """Original sound design for the ICONIC: HER STORY stings, synthesised in numpy (no samples, no third-party music).
 usage: python3 make_audio.py <intro|outro> <out.wav>      Events are timed to the animation in sting_template.html."""
-import sys
+import subprocess, sys
 import numpy as np
 from scipy.signal import fftconvolve
 import scipy.io.wavfile as wav
-SR = 48000; kind, out = sys.argv[1], sys.argv[2]
+SR = 48000; kind, out = sys.argv[1], sys.argv[2]; MUSIC = sys.argv[3] if len(sys.argv) > 3 else None   # optional: a real music track to conform instead of the built-in synth
 DUR = {"intro": 8.4, "outro": 15.0}[kind]; N = int(DUR * SR); rng = np.random.default_rng(21)
 dry = np.zeros((N, 2)); wet = np.zeros((N, 2))
 def hz(n): return 440.0 * 2 ** ((n - 69) / 12)                   # MIDI -> Hz
@@ -46,7 +46,25 @@ def reverb(x, t60=2.4, pre=.02):
 def chord_bells(names, t0, vel, T=4.0, spread=.035, pan=0.0):
     for i, nm in enumerate(names): add(wet, bell(hz(NOTE[nm]), T, vel), t0 + i * spread, 1.0, pan + rng.uniform(-.25, .25)); add(dry, bell(hz(NOTE[nm]), T, vel * .5), t0 + i * spread, 1.0, pan)
 
-if kind == "intro":
+def load_music(path, start=0.0, dur=None, tempo=None, gain_db=0.0):     # decode with ffmpeg (optionally time-stretch, pitch preserved)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(start)] + (["-t", str(dur)] if dur else []) + ["-i", path] + (["-af", f"atempo={tempo}"] if tempo else []) + ["-ar", str(SR), "-ac", "2", "-f", "f32le", "-"]
+    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64) * 10 ** (gain_db / 20)
+def xfade(a, b, ms=6):                                                  # equal-power join of two clips
+    n = int(ms / 1000 * SR); t = np.linspace(0, np.pi / 2, n)[:, None]; return np.concatenate([a[:-n], a[-n:] * np.cos(t) + b[:n] * np.sin(t), b[n:]])
+
+if MUSIC and kind == "intro":
+    HIT, LAND = 2.03, 3.29            # the track's big hit is at 2.04 s; the build before it is stretched so the hit lands on the title (3.3 s)
+    pre = load_music(MUSIC, 0, HIT, tempo=HIT / LAND, gain_db=14)[: int(LAND * SR)]                      # quiet build, lifted so it is audible under the letter reveal
+    pre *= np.minimum(1, np.arange(len(pre)) / (0.6 * SR))[:, None]
+    m = xfade(pre, load_music(MUSIC, HIT, DUR - LAND + .2)); m = m[:N]; dry[: len(m)] += m
+    add(dry, band_sweep(3.0, lambda q: 300 * 2 ** (4 * q ** 1.4), lambda q: 1.4, .5) * np.linspace(0, 1, int(3.0 * SR)) ** 2 * .22, 0.3, 0.35)     # faint riser (unpitched)
+    add(dry, boom(2.6, 62, 49), 3.3, .30)                                                                   # sub hit under the orchestral hit (G1)
+    add(dry, band_sweep(1.1, lambda q: 9000 * 2 ** (-3.3 * q), lambda q: .9, .22) * np.hanning(int(1.1 * SR)) * .5, 3.3, 0.0)   # glint whoosh
+    fo = np.ones(N); i0 = int(7.7 * SR); fo[i0:] = np.linspace(1, 0, N - i0) ** 1.5
+elif MUSIC and kind == "outro":
+    m = load_music(MUSIC, 0.5, DUR)[:N]; m[: int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))[:, None]; dry[: len(m)] += m   # drop the track's 0.5 s of lead-in silence
+    fo = np.ones(N); i0 = int(13.4 * SR); fo[i0:] = np.linspace(1, 0, N - i0) ** 1.4
+elif kind == "intro":
     add(wet, pad([NOTE[x] for x in ("D3", "A3", "D4", "F4s")], 7.6, 2.6, 1.6, 1.0), 0.0, 1.0, 0)
     add(dry, band_sweep(3.0, lambda q: 300 * 2 ** (4 * q ** 1.4), lambda q: 1.4, .5) * np.linspace(0, 1, int(3.0 * SR)) ** 2, 0.3, 0.35)              # riser to the impact
     for i, nm in enumerate(("D5", "E5", "F5s", "A5", "B5", "D6")):                                                                                      # ICONIC letters

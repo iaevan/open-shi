@@ -10,7 +10,9 @@ brackets, a light glint across the title, a soft fade out. Built entirely in cod
 | `ICONIC_HerStory_outro_16x9.mp4` | 15 s | End screen. Leaves a "WATCH NEXT" 16:9 slot and a "SUBSCRIBE" circle for YouTube end-screen elements |
 | `ICONIC_HerStory_intro_9x16.mp4`, `..._outro_9x16.mp4` | 8.4 s / 15 s | Shorts / Reels / WhatsApp (1080x1920) |
 
-Audio is original (numpy synthesis in `make_audio.py`, D major, timed to the animation), -14 LUFS (intro) / -16 LUFS (outro).
+Music is real instrumental music generated with ElevenLabs Music v2.5 (through Higgsfield) - see `music/README.md` for the prompts, job ids and the alternates.
+`make_audio.py` conforms it to the picture (the intro's build is time-stretched so the orchestral hit lands exactly on the title at 3.3 s; the outro starts on the first chord), and adds only a faint unpitched riser, a sub hit and a glint whoosh.
+Loudness is set exactly: -14 LUFS (intro) / -16 LUFS (outro), -1 dBFS limiter (`mux.sh`). Without a music file `make_audio.py` falls back to its built-in synth.
 
 ## Rebuild / change the wording
 
