@@ -47,10 +47,11 @@ function lockup(L, width, x, y, opts = {}) {                          // x,y = c
   const hx = L.hair, hl = el("line", { x1: (hx[0] + hx[2]) / 2, y1: hx[1], x2: (hx[0] + hx[2]) / 2, y2: hx[3], stroke: GOLD, "stroke-width": 3.2 }, g);
   const place = (o, a, dy, sc) => o.p.setAttribute("transform", `translate(${o.l.cx} ${o.l.cy + dy}) scale(${sc}) translate(${-o.l.cx} ${-o.l.cy})`) || o.p.setAttribute("opacity", a);
   return { g, L, k,
-    setLetters(list, t, t0, stag, dur, rise, glintT) { list.forEach((o, i) => { const q = eo5(ph(t, t0 + i * stag, dur)); o.p.setAttribute("opacity", q); o.p.setAttribute("transform", `translate(${o.l.cx} ${o.l.cy + (1 - q) * rise}) scale(${lerp(.92, 1, q)}) translate(${-o.l.cx} ${-o.l.cy})`);
+    setLetters(list, t, t0, stag, dur, rise, glintT) { list.forEach((o, i) => { const q = eo5(ph(t, Array.isArray(t0) ? t0[i] : t0 + i * stag, dur)); o.p.setAttribute("opacity", q); o.p.setAttribute("transform", `translate(${o.l.cx} ${o.l.cy + (1 - q) * rise}) scale(${lerp(.92, 1, q)}) translate(${-o.l.cx} ${-o.l.cy})`);
       if (o.s) { o.s.setAttribute("d", o.l.d); o.s.setAttribute("opacity", q); o.s.setAttribute("transform", o.p.getAttribute("transform")); } }); },
     glint(t, t0, dur) { const q = ph(t, t0, dur), gx = lerp(L.icoBox[0] - L.icoBox[3] * 1.6, L.icoBox[0] + L.icoBox[2] + L.icoBox[3] * .4, eio(q)); gl.setAttribute("gradientTransform", `translate(${gx} ${L.icoBox[1] + L.icoBox[3] * .75})`); ico.forEach(o => o.s.setAttribute("display", q <= 0 || q >= 1 ? "none" : "inline")); },
     hair(t, t0, dur) { const q = eo3(ph(t, t0, dur)), cxl = (hx[0] + hx[2]) / 2, hw = (hx[2] - hx[0]) / 2 * q; hl.setAttribute("x1", cxl - hw); hl.setAttribute("x2", cxl + hw); hl.setAttribute("opacity", q > 0 ? 1 : 0); },
+    pop(p) { g.setAttribute("transform", `translate(${x - width * p / 2} ${y - L.H * k * p / 2}) scale(${k * p})`); },
     ico, her };
 }
 /* ---------- HOPE logo (official vector, cream) ---------- */
@@ -60,6 +61,9 @@ function hopeLogo(width, x, y) {
   el("path", { d: C.hope.word }, g); el("path", { d: C.hope.tag }, g); return { g, h: hh * k };
 }
 
+/* musical events (seconds): [time, strength] - rings pulse, the lockup pops and the glow breathes on each */
+const PULSES = C.kind === "intro" ? [[3.02, 1], [4.51, .5], [7.39, .45]] : [[.9, .6], [6.11, 1], [11.52, 1]];
+const popAt = t => PULSES.reduce((p, [tp, a]) => p + .03 * a * Math.sin(Math.PI * ph(t, tp, .6)) * (1 - ph(t, tp, .6)), 1);
 const items = [];                                                       // {fn(t)} per-frame updaters
 let LK;
 if (C.kind === "intro") {
@@ -68,11 +72,13 @@ if (C.kind === "intro") {
   const tag = div("pfi", "Bold.&nbsp; Brilliant.&nbsp; Beautiful.", { left: 0, width: W + "px", top: tagY - 34 + "px", fontSize: (V ? 54 : 50) + "px", color: GOLD });
   const pres = div("ms", "PRESENTED BY", { left: 0, width: W + "px", top: (V ? H * .745 : H * .735) + "px", fontSize: (V ? 22 : 18) + "px", color: CREAM });
   const hp = hopeLogo(V ? 330 : 270, cx, (V ? H * .745 : H * .735) + (V ? 98 : 84)); const hopeG = hp.g;
+  /* timed to the sung hook "Un-a-pol-o-get-i-cal-ly  I-CON-IC" (three repeats): ICONIC lands on the first "iconic", HER STORY spells out over the next
+     "unapologetically", the glint crosses on the second "iconic", the HOPE credit arrives on the third downbeat */
+  const ICO_T = [1.73, 1.97, 2.13, 2.25, 2.45, 2.57], HER_T = [2.98, 3.20, 3.38, 3.53, 3.64, 3.81, 3.93, 4.06];
   items.push(t => {
-    LK.setLetters(LK.ico, t, 1.0, .2, .75, 70); LK.setLetters(LK.her, t, 2.35, .075, .6, 26); LK.glint(t, 3.3, .95); LK.hair(t, 3.15, .7);
-    const pop = 1 + .03 * Math.sin(Math.PI * ph(t, 3.3, .6)) * (1 - ph(t, 3.3, .6)) ; LK.g.setAttribute("transform", `translate(${cx - lw * pop / 2} ${ly - C.stacked.H * lw / C.stacked.W * pop / 2}) scale(${LK.k * pop})`);
-    const a = eo3(ph(t, 4.45, .9)); tag.style.opacity = a; tag.style.transform = `translateY(${(1 - a) * 22}px)`; tag.style.letterSpacing = lerp(.2, .02, a) + "em";
-    const b = eo3(ph(t, 5.5, .8)); pres.style.opacity = b; pres.style.transform = `translateY(${(1 - b) * 16}px)`; hopeG.setAttribute("opacity", eo3(ph(t, 5.7, .8)));
+    LK.setLetters(LK.ico, t, ICO_T, 0, .55, 70); LK.setLetters(LK.her, t, HER_T, 0, .5, 26); LK.glint(t, 4.45, .95); LK.hair(t, 4.0, .7); LK.pop(popAt(t));
+    const a = eo3(ph(t, 5.2, .9)); tag.style.opacity = a; tag.style.transform = `translateY(${(1 - a) * 22}px)`; tag.style.letterSpacing = lerp(.2, .02, a) + "em";
+    const b = eo3(ph(t, 5.9, .8)); pres.style.opacity = b; pres.style.transform = `translateY(${(1 - b) * 16}px)`; hopeG.setAttribute("opacity", eo3(ph(t, 6.0, .8)));
   });
 } else {
   const hz = V ? 640 : 560, hy = V ? 150 : 118; LK = lockup(C.horiz, hz, cx, hy, { id: "h" });
@@ -94,30 +100,32 @@ if (C.kind === "intro") {
                 : div("ms", "MYHOPEMAG.COM", { left: cx - 120 + 140 + "px", width: "500px", textAlign: "left", top: credY - 12 + "px", fontSize: "16px", color: GOLD, letterSpacing: ".3em" });
   const hopeG = hp.g;
   items.push(t => {
-    LK.setLetters(LK.ico, t, .6, .07, .6, 40); LK.setLetters(LK.her, t, 1.0, .04, .5, 16); LK.glint(t, 2.9, .9); LK.hair(t, 1.5, .6);
-    const a = eo3(ph(t, 1.5, 1.0)); hd.style.opacity = a; hd.style.transform = `translateY(${(1 - a) * 34}px)`;
-    const b = eo3(ph(t, 2.5, .9)); tg.style.opacity = b; tg.style.transform = `translateY(${(1 - b) * 18}px)`; tg.style.letterSpacing = lerp(.18, .02, b) + "em";
-    const s1 = eo5(ph(t, 3.2, .9)), s2 = eo5(ph(t, 3.5, .9)), sh = 1 + .004 * Math.sin(t * 1.6);
+    LK.setLetters(LK.ico, t, .55, .07, .6, 40); LK.setLetters(LK.her, t, .95, .04, .5, 16); LK.glint(t, 6.15, .9); LK.hair(t, 1.3, .6); LK.pop(popAt(t));
+    const a = eo3(ph(t, .9, 1.0)); hd.style.opacity = a; hd.style.transform = `translateY(${(1 - a) * 34}px)`;
+    const b = eo3(ph(t, 1.8, .9)); tg.style.opacity = b; tg.style.transform = `translateY(${(1 - b) * 18}px)`; tg.style.letterSpacing = lerp(.18, .02, b) + "em";
+    const s1 = eo5(ph(t, 2.7, .9)), s2 = eo5(ph(t, 2.95, .9)), sh = 1 + .004 * Math.sin(t * 1.6);
     frame.setAttribute("opacity", s1); frameIn.setAttribute("opacity", s1 * .7); frame.setAttribute("transform", `translate(${fx} ${fy}) scale(${lerp(.94, 1, s1)}) translate(${-fx} ${-fy})`); frameIn.setAttribute("transform", frame.getAttribute("transform"));
     frameIn.setAttribute("stroke-dashoffset", -t * 6); circIn.setAttribute("stroke-dashoffset", t * 6);
     circ.setAttribute("opacity", s2); circIn.setAttribute("opacity", s2 * .7); circ.setAttribute("transform", `translate(${ccx} ${ccy}) scale(${lerp(.9, 1, s2) * sh}) translate(${-ccx} ${-ccy})`); circIn.setAttribute("transform", circ.getAttribute("transform"));
-    l1.style.opacity = eo3(ph(t, 3.9, .8)); l2.style.opacity = eo3(ph(t, 4.1, .8));
-    const c = eo3(ph(t, 4.8, .9)); pres.style.opacity = c; url.style.opacity = c; hopeG.setAttribute("opacity", c);
+    l1.style.opacity = eo3(ph(t, 3.5, .8)); l2.style.opacity = eo3(ph(t, 3.7, .8));
+    const c = eo3(ph(t, 6.2, .9)); pres.style.opacity = c; url.style.opacity = c; hopeG.setAttribute("opacity", c);
   });
 }
 /* ---------- global per-frame state ---------- */
+const pulseEls = PULSES.map(() => el("circle", { cx: RC.x, cy: RC.y, r: 10, fill: "none", stroke: CREAM, "stroke-width": 5, opacity: 0 }, $("rings")));
 window.setT = function (t) {
   const d = C.dur, intro = C.kind === "intro";
   $("bg").style.transform = `scale(${1 + .03 * (t / d)})`;
   rings.forEach((r, i) => { const t0 = .35 + i * .32, q = eo3(ph(t, t0, 2.6)), rad = lerp(40, RMAX * (.34 + i * .2), q) * (1 + .012 * Math.sin(t * 1.3 + i)); r.setAttribute("r", rad); r.setAttribute("opacity", (.24 - i * .04) * Math.min(1, q * 3)); r.setAttribute("stroke-width", 2); });
-  if (intro) { const q = ph(t, 3.3, 1.1); pulse.setAttribute("r", lerp(60, RMAX * 1.25, eo3(q))); pulse.setAttribute("opacity", q > 0 && q < 1 ? .5 * (1 - q) : 0); pulse.setAttribute("stroke-width", lerp(7, 1.5, q));
-    $("glow").style.opacity = .42 * Math.sin(Math.PI * clamp((t - 3.25) / 2.0)) * (t > 3.25 ? 1 : 0) + .12 * eo3(ph(t, 1, 2)); }
-  else { $("glow").style.opacity = .12 * eo3(ph(t, .5, 2)); const q = ph(t, 1.4, 1.2); pulse.setAttribute("r", lerp(60, RMAX * 1.1, eo3(q))); pulse.setAttribute("opacity", q > 0 && q < 1 ? .35 * (1 - q) : 0); }
+  let glow = .12 * eo3(ph(t, 1, 2));
+  PULSES.forEach(([tp, amp], i) => { const q = ph(t, tp, 1.1), e = pulseEls[i]; e.setAttribute("r", lerp(60, RMAX * 1.25, eo3(q))); e.setAttribute("opacity", q > 0 && q < 1 ? .5 * amp * (1 - q) : 0); e.setAttribute("stroke-width", lerp(7, 1.5, q));
+    glow += .38 * amp * Math.sin(Math.PI * clamp((t - tp) / 2.0)) * (t > tp ? 1 : 0); });
+  $("glow").style.opacity = Math.min(.8, glow);
   marks.forEach((m, i) => { const q = eo5(ph(t, .15 + i * .08, .9)), len = A * q; m.h.setAttribute("x1", m.x); m.h.setAttribute("y1", m.y); m.h.setAttribute("x2", m.x + m.sx * len); m.h.setAttribute("y2", m.y);
     m.v.setAttribute("x1", m.x); m.v.setAttribute("y1", m.y); m.v.setAttribute("x2", m.x); m.v.setAttribute("y2", m.y + m.sy * len); m.h.setAttribute("opacity", q > 0 ? 1 : 0); m.v.setAttribute("opacity", q > 0 ? 1 : 0); });
   items.forEach(f => f(t));
   /* grain is a static dither (it only hides gradient banding); a moving grain would triple the file size */
-  const fi = 1 - eo3(ph(t, 0, intro ? .8 : .9)), fo = eio(ph(t, d - (intro ? .7 : 1.6), intro ? .7 : 1.6)); $("fade").style.opacity = Math.max(fi, fo);
+  const fi = 1 - eo3(ph(t, 0, .8)), fo = eio(ph(t, d - (intro ? .65 : .9), intro ? .65 : .9)); $("fade").style.opacity = Math.max(fi, fo);
 };
 document.fonts.ready.then(() => { window.setT(0); window.READY = true; });
 </script></body></html>

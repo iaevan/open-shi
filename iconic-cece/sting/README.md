@@ -2,17 +2,16 @@
 
 Animated stings in the series look (plum background, gold/cream type, HOPE magenta + the HOPE logo), styled after the
 reference title sting that was shared with us: letter-by-letter title reveal, concentric line-art rings, two-tone corner
-brackets, a light glint across the title, a soft fade out. Built entirely in code - no stock footage, no sampled music.
+brackets, a light glint across the title, a soft fade out. Built entirely in code - no stock footage.
 
 | File | Length | Use |
 |---|---|---|
 | `ICONIC_HerStory_intro_16x9.mp4` | 8.4 s | Start of every YouTube episode (1920x1080, 30 fps) |
-| `ICONIC_HerStory_outro_16x9.mp4` | 15 s | End screen. Leaves a "WATCH NEXT" 16:9 slot and a "SUBSCRIBE" circle for YouTube end-screen elements |
-| `ICONIC_HerStory_intro_9x16.mp4`, `..._outro_9x16.mp4` | 8.4 s / 15 s | Shorts / Reels / WhatsApp (1080x1920) |
+| `ICONIC_HerStory_outro_16x9.mp4` | 12.8 s | End screen. Leaves a "WATCH NEXT" 16:9 slot and a "SUBSCRIBE" circle for YouTube end-screen elements |
+| `ICONIC_HerStory_intro_9x16.mp4`, `..._outro_9x16.mp4` | 8.4 s / 12.8 s | Shorts / Reels / WhatsApp (1080x1920) |
 
-Music is real instrumental music generated with ElevenLabs Music v2.5 (through Higgsfield) - see `music/README.md` for the prompts, job ids and the alternates.
-`make_audio.py` conforms it to the picture (the intro's build is time-stretched so the orchestral hit lands exactly on the title at 3.3 s; the outro starts on the first chord), and adds only a faint unpitched riser, a sub hit and a glint whoosh.
-Loudness is set exactly: -14 LUFS (intro) / -16 LUFS (outro), -1 dBFS limiter (`mux.sh`). Without a music file `make_audio.py` falls back to its built-in synth.
+Music is the series' official theme (see `music/README.md`): the intro is the sung hook "Unapologetically iconic" with the title spelling out
+on the words; the outro is the instrumental ending. Loudness is set exactly: -14 LUFS (intro) / -16 LUFS (outro), -1 dBFS limiter (`mux.sh`).
 
 ## Rebuild / change the wording
 

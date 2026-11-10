@@ -1,10 +1,17 @@
-# Music (generated with ElevenLabs Music v2.5, via Higgsfield, instrumental)
+# Music
 
-| File | Used for | Job id | Prompt (short) |
+## Official series theme - used in the intro and outro
+`official/theme_vocal.m4a` ("Unapologetically Iconic", Suno, ~86 bpm, 3:03) and `official/theme_instrumental.mp3`
+("She Is Unapologetically Iconic (Instrumental)", same arrangement, no vocals). `make_audio_official.py` cuts them:
+
+| Video | Source | Cut | Why |
 |---|---|---|---|
-| `intro.mp3` (12 s) | Intro: quiet build, then a big orchestral hit at 2.03 s (stretched to land on 3.3 s in the video), G major | `45330ea9-1910-4f53-bc1d-fe3611c270fe` | cinematic title sting, shimmering bell and strings swell, then uplifting orchestral hit with strings, brass, timpani, bell chime, glowing tail |
-| `outro.mp3` (16 s) | Outro: soulful piano + string pad + bell motif, resolves on C major | `1defd159-d28c-4b60-bb4d-8d62fac9de7a` | graceful outro theme, solo piano, lush strings, tender bell, soft cello, ~72 bpm |
-| `alt/intro_alt.mp3` | Alternative intro: long crescendo, hit at 4.0 s, quick decay | `2fbfe102-a02d-4c43-b2c0-5e2cc5a28b36` | harp / celesta sparkle with string crescendo, then resonant orchestral impact |
-| `alt/outro_alt.mp3` | Alternative outro: steadier piano + strings + bells | `3ca16c02-7070-486a-bfab-5f7e234b7606` | warm uplifting end-credits music, ~76 bpm |
+| Intro (8.4 s) | vocal version, 163.75 s -> 172.15 s | the final chorus: the sung hook "Un-a-pol-o-get-i-cal-ly I-CON-IC" three times (one every 2.8 s) | The title spells out on the words: ICONIC lands on the first "iconic", HER STORY on the second "unapologetically", the glint crosses on the second "iconic", the HOPE credit arrives on the third hook. Cut in the 0.25 s gap before the first "un" |
+| Outro (12.8 s) | instrumental version, 169.85 s -> 182.65 s | last-chorus groove -> breakdown -> return -> final hit and ring-out | No voice over the end-screen elements; the end-screen frames appear in the breakdown and the return (6.1 s) and the final hit (11.5 s) get the last ring pulse |
 
-`make_audio.py <kind> <out.wav> <music.mp3>` conforms a track to the animation (see the code for the exact edit points).
+How the cut points were found: ASR token timings (Parakeet) for the sung words, onset detection for the kicks and the final hit, and a check that
+the cut intro really contains the hook at 0.3 / 3.0 / 5.8 s. The vocal and instrumental files share tempo and structure but are separate renders
+(their offset drifts from +1.49 s to +1.54 s), so they are never layered - each video uses one file.
+
+## Earlier placeholder music (not used now)
+`alt/elevenlabs_*.mp3` - instrumental tracks generated with ElevenLabs Music v2.5 via Higgsfield (job ids in git history, commit 168b730).

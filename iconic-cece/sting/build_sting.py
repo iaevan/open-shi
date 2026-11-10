@@ -29,7 +29,7 @@ def horizontal():
                 hair=[xd, PAD + cap1 * .06, xd, y1 - cap1 * .06], icoBox=[PAD, y1 - cap1, w1, cap1])
 
 size = (1920, 1080) if aspect == "16x9" else (1080, 1920)
-dur = {"intro": 8.4, "outro": 15.0}[kind]
+dur = {"intro": 8.4, "outro": 12.8}[kind]
 cfg = dict(kind=kind, aspect=aspect, W=size[0], H=size[1], dur=dur, stacked=stacked(), horiz=horizontal(),
            hope=dict(word=HOPE["word"], tag=HOPE["tag"], bbox=HOPE["bbox"], tagbox=HOPE["tag_bbox"]))
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sting_template.html")).read()
