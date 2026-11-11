@@ -8,6 +8,7 @@ Audio-only versions of each HOPE Chat Live episode for Spotify: the intro and ou
 | S4E2 · The Art of Celebration with Bianca B. King | [`S4E2/`](S4E2/) | Done: 37:48, ready to upload. Start with [`S4E2/episode-details.md`](S4E2/episode-details.md). |
 | S4E3 · The Art of Mentorship with Shawn Cunningham | [`S4E3/`](S4E3/) | Done: 65:19, ready to upload. Start with [`S4E3/episode-details.md`](S4E3/episode-details.md). |
 | S4E4 · The Art of Restoring Your Energy with Michelle McCoy | [`S4E4/`](S4E4/) | Done: 36:55, ready to upload. Start with [`S4E4/episode-details.md`](S4E4/episode-details.md). |
+| S4E5 · The Art of Gathering with Erica McLain | [`S4E5/`](S4E5/) | Done: 52:47, ready to upload. Start with [`S4E5/episode-details.md`](S4E5/episode-details.md). |
 
 ## S4E1, what was done
 
@@ -74,18 +75,29 @@ The source is one MP4 (36:50) downloaded from Google Drive into `.cache/s4e4_sou
 - **Checked:** the loudest stretch removed by the pause tightening is -36.4 dBFS (speech is -10 to -25), so no speech was lost; the finished MP3, transcribed again, matches the source transcript at 99% word for word; the hand-cut join reads cleanly; the chapter times land on the line they name.
 - **Cover:** same art. The pill reads RESTORING YOUR ENERGY: the full "THE ART OF RESTORING YOUR ENERGY" does not fit in a pill of the same size without getting too small to read.
 
+## S4E5, what was done
+
+The source is one MP4 (53:29) downloaded from Google Drive into `.cache/s4e5_source.mp4` (git-ignored). Same recipe, same tools (`episodes/s4e5.py`).
+
+- **Start** at "Hello, hello, hello" (3.45 s in; the first 3 s are digital silence and a breath).
+- **Cut** (4 hand cuts, 59.5 s), all live-stream-only: the greeting chatter after the intro ("I'm actually trying to figure out how I can post this live… Your office is beautiful… we're good"), "I'm sure there are people here in the comment section… put a one in the chat", "Let me go ahead and put the link up on the screen for you as well", and "Thanks for joining. Thanks for joining us today. And let me pull this down so I can say goodbye properly" (the sign-off that follows is kept). The sponsor read (Harper Collins, *Contend*) is left in.
+- **Tightened** 90 pauses of 0.9 s or more (56 s), same rule as the others.
+- **Mastered** the same way: -16 LUFS, -2.0 dBTP, MP3 128 kbps CBR.
+- **Checked:** the loudest stretch removed by the pause tightening is -35.5 dBFS (speech is -10 to -25), so no speech was lost; the finished MP3, transcribed again, matches the source transcript at 98% word for word; all four hand-cut joins read cleanly (each candidate cut point was test-joined and transcribed before I picked it, because the recording's transcript times drift here); the chapter times land on the line they name. Not listened to (I cannot play audio here).
+- **Cover:** same art, the new pill reads THE ART OF GATHERING. The host is Andrea Harrison, so the MP3's artist tag is her name.
+
 ## Folder layout
 
 ```
 spotify/
   assets/                  INTRO / OUTRO bumpers you sent, the season art (cover-source-s4.webp)
-  episodes/s4e1-4.py         the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
+  episodes/s4e1-5.py         the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
   tools/
     build_episode.py       cut, tighten, add bumpers, master, tag, write the MP3
     make_cover.py          season art + episode-name pill
     transcribe.py          word-level transcription (Parakeet TDT via sherpa-onnx)
     make_transcript.py     .txt and .srt from that transcription
-  S4E1/ to S4E4/           the deliverables (MP3, covers, details, transcript, edit list, build report)
+  S4E1/ to S4E5/           the deliverables (MP3, covers, details, transcript, edit list, build report)
   .cache/                  intermediate audio (git-ignored)
 ```
 
@@ -99,4 +111,4 @@ python3 -I spotify/tools/build_episode.py s4e1 --encode-only  # new tags/cover, 
 python3 -I spotify/tools/make_cover.py "The Art of Healing" spotify/S4E1/S4E1_cover
 ```
 
-For another episode: copy `episodes/s4e3.py` to a new file, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). All four Season 4 episodes are done.
+For another episode: copy `episodes/s4e3.py` to a new file, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). All five Season 4 episodes are done.
