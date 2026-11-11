@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #cap-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .caption-group {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 1184px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .caption-line {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      max-width: 1010px;
+    }
+    .caption-word {
+      position: relative;
+      display: inline-block;
+      margin: 0 12px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(91, 19, 78, 0.45);
+    }
+    .hero .caption-word {
+      font-family: "Playfair Display", serif;
+      font-style: normal;
+      font-weight: 800;
+      text-transform: none;
+      color: #5B134E;
+      text-shadow: none;
+      margin: 0 12px;
+    }
+    .hero .caption-line {
+      padding: 8px 30px 14px;
+      border-radius: 26px;
+      background: #F6F3E9;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-layer"></div>
+  </div>
+  <script>
+    (function () {
+      var TRANSCRIPT = [{"text": "Joining", "start": 3.04, "end": 3.84}, {"text": "me", "start": 3.84, "end": 4.16}, {"text": "is", "start": 4.16, "end": 4.48}, {"text": "my", "start": 4.48, "end": 4.8}, {"text": "guest,", "start": 4.8, "end": 5.52}, {"text": "Erica", "start": 5.52, "end": 6.08}, {"text": "McLain.", "start": 6.08, "end": 7.2}, {"text": "She", "start": 7.2, "end": 7.6}, {"text": "is", "start": 7.6, "end": 7.84}, {"text": "a", "start": 7.84, "end": 8.08}, {"text": "former", "start": 8.08, "end": 8.56}, {"text": "Olympian,", "start": 8.56, "end": 10.24}, {"text": "Stanford,", "start": 10.24, "end": 11.2}, {"text": "and", "start": 11.2, "end": 11.44}, {"text": "Berkeley", "start": 11.44, "end": 12.0}, {"text": "trained,", "start": 12.08, "end": 13.12}, {"text": "and", "start": 13.12, "end": 13.28}, {"text": "also", "start": 13.28, "end": 13.6}, {"text": "a", "start": 13.6, "end": 13.76}, {"text": "former", "start": 13.76, "end": 14.08}, {"text": "Facebook", "start": 14.08, "end": 14.72}, {"text": "and", "start": 14.72, "end": 14.88}, {"text": "Google", "start": 14.88, "end": 15.6}, {"text": "product", "start": 15.6, "end": 16.08}, {"text": "leader.", "start": 16.08, "end": 16.7}, {"text": "And", "start": 16.72, "end": 16.8}, {"text": "that's", "start": 16.8, "end": 17.12}, {"text": "why", "start": 17.04, "end": 17.2}, {"text": "I", "start": 17.2, "end": 17.28}, {"text": "say", "start": 17.28, "end": 17.44}, {"text": "design", "start": 17.6, "end": 18.08}, {"text": "is", "start": 18.08, "end": 18.32}, {"text": "not", "start": 18.32, "end": 18.48}, {"text": "decor,", "start": 18.48, "end": 19.36}, {"text": "it's", "start": 19.36, "end": 19.68}, {"text": "biology.", "start": 19.6, "end": 20.96}, {"text": "Because every", "start": 22.1, "end": 22.5}, {"text": "sensory", "start": 22.5, "end": 23.3}, {"text": "thing", "start": 23.3, "end": 23.62}, {"text": "you", "start": 23.62, "end": 23.86}, {"text": "are", "start": 23.86, "end": 24.1}, {"text": "experiencing", "start": 24.1, "end": 24.98}, {"text": "on", "start": 24.98, "end": 25.22}, {"text": "a", "start": 25.22, "end": 25.38}, {"text": "day-to-day", "start": 25.38, "end": 26.02}, {"text": "basis,", "start": 26.02, "end": 26.58}, {"text": "in", "start": 26.58, "end": 26.74}, {"text": "a", "start": 26.74, "end": 26.82}, {"text": "moment-by-moment,", "start": 26.82, "end": 27.54}, {"text": "room-by-room", "start": 27.62, "end": 28.34}, {"text": "basis,", "start": 28.34, "end": 29.38}, {"text": "is", "start": 29.38, "end": 29.62}, {"text": "affecting", "start": 29.62, "end": 30.18}, {"text": "you", "start": 30.18, "end": 30.34}, {"text": "chemically.", "start": 30.34, "end": 31.22}, {"text": "It", "start": 31.22, "end": 31.46}, {"text": "measurably", "start": 32.1, "end": 32.82}, {"text": "is", "start": 32.98, "end": 33.22}, {"text": "when", "start": 33.46, "end": 33.62}, {"text": "you", "start": 33.62, "end": 33.78}, {"text": "understand", "start": 33.78, "end": 34.1}, {"text": "the", "start": 34.1, "end": 34.26}, {"text": "real", "start": 34.26, "end": 34.42}, {"text": "scientific", "start": 34.82, "end": 35.86}, {"text": "impact", "start": 35.86, "end": 36.34}, {"text": "of", "start": 36.34, "end": 36.58}, {"text": "design,", "start": 36.58, "end": 37.3}, {"text": "is", "start": 37.38, "end": 37.54}, {"text": "that", "start": 37.54, "end": 37.7}, {"text": "nothing", "start": 37.78, "end": 38.34}, {"text": "about", "start": 38.34, "end": 38.66}, {"text": "the", "start": 38.98, "end": 39.3}, {"text": "design", "start": 39.3, "end": 39.86}, {"text": "itself", "start": 40.18, "end": 40.58}, {"text": "or", "start": 40.74, "end": 40.9}, {"text": "your", "start": 40.9, "end": 41.14}, {"text": "taste,", "start": 41.14, "end": 41.7}, {"text": "your", "start": 41.7, "end": 41.94}, {"text": "style", "start": 41.94, "end": 42.58}, {"text": "needs", "start": 42.58, "end": 42.9}, {"text": "to", "start": 42.9, "end": 43.06}, {"text": "change", "start": 43.06, "end": 43.38}, {"text": "at", "start": 43.38, "end": 43.54}, {"text": "all.", "start": 43.54, "end": 43.94}, {"text": "We", "start": 44.26, "end": 44.42}, {"text": "have", "start": 44.42, "end": 44.58}, {"text": "in", "start": 44.74, "end": 44.98}, {"text": "grade", "start": 45.3, "end": 45.54}, {"text": "school,", "start": 45.54, "end": 45.78}, {"text": "they", "start": 45.78, "end": 45.94}, {"text": "mostly", "start": 45.94, "end": 46.1}, {"text": "taught", "start": 46.1, "end": 46.34}, {"text": "you", "start": 46.34, "end": 46.5}, {"text": "we", "start": 46.5, "end": 46.58}, {"text": "have", "start": 46.58, "end": 46.74}, {"text": "five", "start": 46.74, "end": 46.98}, {"text": "senses.", "start": 46.98, "end": 47.86}, {"text": "Depending", "start": 47.86, "end": 48.26}, {"text": "on", "start": 48.26, "end": 48.42}, {"text": "who", "start": 48.42, "end": 48.58}, {"text": "you", "start": 48.58, "end": 48.66}, {"text": "ask,", "start": 48.66, "end": 48.9}, {"text": "we", "start": 48.9, "end": 48.98}, {"text": "have", "start": 48.98, "end": 49.14}, {"text": "up", "start": 49.14, "end": 49.22}, {"text": "to", "start": 49.22, "end": 49.38}, {"text": "53,", "start": 49.38, "end": 49.94}, {"text": "but", "start": 49.94, "end": 50.1}, {"text": "that", "start": 50.1, "end": 50.26}, {"text": "gets", "start": 50.26, "end": 50.5}, {"text": "really", "start": 50.5, "end": 50.66}, {"text": "into", "start": 50.66, "end": 50.82}, {"text": "the", "start": 50.82, "end": 50.98}, {"text": "minutia.", "start": 50.98, "end": 52.34}, {"text": "Really,", "start": 52.34, "end": 52.82}, {"text": "we", "start": 52.82, "end": 53.06}, {"text": "have", "start": 53.06, "end": 53.3}, {"text": "eight", "start": 53.3, "end": 53.86}, {"text": "primary", "start": 54.02, "end": 54.74}, {"text": "ones,", "start": 54.74, "end": 55.22}, {"text": "what", "start": 55.46, "end": 55.62}, {"text": "I", "start": 55.62, "end": 55.78}, {"text": "like", "start": 55.78, "end": 55.94}, {"text": "to", "start": 55.94, "end": 56.1}, {"text": "just", "start": 56.1, "end": 56.26}, {"text": "call", "start": 56.26, "end": 56.5}, {"text": "conversation", "start": 56.5, "end": 57.22}, {"text": "zones.", "start": 57.22, "end": 58.1}, {"text": "So", "start": 58.1, "end": 58.26}, {"text": "maybe", "start": 58.34, "end": 58.58}, {"text": "you", "start": 58.66, "end": 58.9}, {"text": "have", "start": 58.9, "end": 59.14}, {"text": "like", "start": 59.14, "end": 59.38}, {"text": "a", "start": 59.38, "end": 59.7}, {"text": "pair", "start": 59.7, "end": 59.94}, {"text": "of", "start": 59.94, "end": 60.1}, {"text": "chairs", "start": 60.1, "end": 60.82}, {"text": "or", "start": 60.82, "end": 61.14}, {"text": "stools", "start": 61.14, "end": 61.78}, {"text": "over", "start": 61.78, "end": 62.02}, {"text": "in", "start": 62.02, "end": 62.26}, {"text": "like", "start": 62.26, "end": 62.5}, {"text": "one", "start": 62.66, "end": 62.98}, {"text": "little", "start": 62.98, "end": 63.3}, {"text": "area.", "start": 63.3, "end": 64.26}, {"text": "You", "start": 64.9, "end": 65.14}, {"text": "have", "start": 65.14, "end": 65.38}, {"text": "a", "start": 65.86, "end": 66.02}, {"text": "table", "start": 66.02, "end": 66.42}, {"text": "of", "start": 66.42, "end": 66.58}, {"text": "maybe", "start": 66.58, "end": 66.82}, {"text": "four", "start": 66.82, "end": 67.06}, {"text": "chairs", "start": 67.06, "end": 67.38}, {"text": "around", "start": 67.38, "end": 67.54}, {"text": "it.", "start": 67.54, "end": 67.7}, {"text": "That's", "start": 67.74, "end": 68.14}, {"text": "where,", "start": 68.06, "end": 68.22}, {"text": "like,", "start": 68.22, "end": 68.38}, {"text": "putting", "start": 68.38, "end": 68.62}, {"text": "a", "start": 68.62, "end": 68.7}, {"text": "tablecloth", "start": 68.7, "end": 69.26}, {"text": "down", "start": 69.26, "end": 69.5}, {"text": "can", "start": 69.5, "end": 69.66}, {"text": "help", "start": 69.66, "end": 69.9}, {"text": "because", "start": 69.9, "end": 70.06}, {"text": "it's", "start": 70.06, "end": 70.3}, {"text": "noise-dampening.", "start": 70.3, "end": 71.74}, {"text": "Just", "start": 72.06, "end": 72.3}, {"text": "kind", "start": 72.3, "end": 72.38}, {"text": "of", "start": 72.38, "end": 72.54}, {"text": "look", "start": 72.54, "end": 72.78}, {"text": "out", "start": 72.78, "end": 72.94}, {"text": "for", "start": 72.94, "end": 73.1}, {"text": "those", "start": 73.1, "end": 73.26}, {"text": "cues.", "start": 73.26, "end": 73.74}, {"text": "If", "start": 73.74, "end": 73.82}, {"text": "you're", "start": 73.82, "end": 74.14}, {"text": "feeling,", "start": 74.06, "end": 74.38}, {"text": "if", "start": 74.38, "end": 74.46}, {"text": "you", "start": 74.46, "end": 74.62}, {"text": "feel", "start": 74.86, "end": 75.02}, {"text": "yourself", "start": 75.02, "end": 75.34}, {"text": "getting", "start": 75.34, "end": 75.58}, {"text": "a", "start": 75.58, "end": 75.66}, {"text": "little", "start": 75.66, "end": 75.82}, {"text": "tense,", "start": 75.82, "end": 76.3}, {"text": "or", "start": 76.3, "end": 76.46}, {"text": "even", "start": 76.46, "end": 76.62}, {"text": "go", "start": 76.62, "end": 76.86}, {"text": "back", "start": 76.86, "end": 77.02}, {"text": "out", "start": 77.02, "end": 77.18}, {"text": "in", "start": 77.18, "end": 77.26}, {"text": "your", "start": 77.26, "end": 77.34}, {"text": "car", "start": 77.34, "end": 77.58}, {"text": "and", "start": 77.58, "end": 77.66}, {"text": "just", "start": 77.66, "end": 77.82}, {"text": "sit", "start": 77.82, "end": 78.14}, {"text": "for", "start": 78.14, "end": 78.3}, {"text": "a", "start": 78.3, "end": 78.38}, {"text": "moment,", "start": 78.38, "end": 78.78}, {"text": "and", "start": 78.78, "end": 78.94}, {"text": "that's", "start": 78.94, "end": 79.18}, {"text": "okay,", "start": 79.18, "end": 79.58}, {"text": "So,", "start": 79.98, "end": 80.22}, {"text": "here,", "start": 80.22, "end": 80.46}, {"text": "there's", "start": 80.54, "end": 80.86}, {"text": "one", "start": 80.86, "end": 81.02}, {"text": "tip:", "start": 81.02, "end": 81.42}, {"text": "right,", "start": 81.42, "end": 82.3}, {"text": "if", "start": 82.3, "end": 82.54}, {"text": "you", "start": 82.54, "end": 82.7}, {"text": "feel", "start": 82.7, "end": 82.86}, {"text": "that", "start": 82.86, "end": 83.1}, {"text": "way,", "start": 83.1, "end": 83.5}, {"text": "step", "start": 83.5, "end": 83.9}, {"text": "away.", "start": 83.9, "end": 84.62}, {"text": "What", "start": 84.9, "end": 85.14}, {"text": "I", "start": 85.3, "end": 85.54}, {"text": "want", "start": 85.54, "end": 85.78}, {"text": "everyone", "start": 85.78, "end": 86.34}, {"text": "to", "start": 86.34, "end": 86.58}, {"text": "feel", "start": 86.58, "end": 86.82}, {"text": "comfortable", "start": 86.82, "end": 87.62}, {"text": "and", "start": 87.62, "end": 87.86}, {"text": "safe", "start": 87.86, "end": 88.34}, {"text": "doing", "start": 88.66, "end": 88.98}, {"text": "is", "start": 88.98, "end": 89.22}, {"text": "honoring", "start": 89.3, "end": 90.02}, {"text": "yourself.", "start": 90.02, "end": 90.64}, {"text": "There's", "start": 90.82, "end": 91.14}, {"text": "literally", "start": 91.06, "end": 91.46}, {"text": "a", "start": 91.46, "end": 91.62}, {"text": "science", "start": 91.62, "end": 91.94}, {"text": "behind", "start": 91.94, "end": 92.34}, {"text": "how", "start": 92.34, "end": 92.58}, {"text": "you're", "start": 92.58, "end": 93.14}, {"text": "feeling.", "start": 93.14, "end": 94.18}, {"text": "And", "start": 94.18, "end": 94.42}, {"text": "then", "start": 94.42, "end": 94.66}, {"text": "there", "start": 94.66, "end": 94.82}, {"text": "are", "start": 94.82, "end": 94.98}, {"text": "steps", "start": 94.98, "end": 95.38}, {"text": "you", "start": 95.38, "end": 95.54}, {"text": "can", "start": 95.54, "end": 95.7}, {"text": "take.", "start": 95.7, "end": 95.99}, {"text": "There's", "start": 96.18, "end": 96.58}, {"text": "nothing", "start": 96.5, "end": 96.9}, {"text": "wrong", "start": 96.9, "end": 97.22}, {"text": "with", "start": 97.22, "end": 97.46}, {"text": "you.", "start": 97.46, "end": 97.94}, {"text": "So", "start": 97.94, "end": 98.1}, {"text": "honor", "start": 98.18, "end": 98.58}, {"text": "yourself.", "start": 98.58, "end": 99.13}];
+      var GROUPS = [{"s": 0, "e": 3, "start": 2.99, "end": 4.76, "hero": false}, {"s": 4, "e": 4, "start": 4.75, "end": 5.48, "hero": false}, {"s": 5, "e": 6, "start": 5.47, "end": 7.16, "hero": false}, {"s": 7, "e": 9, "start": 7.15, "end": 8.04, "hero": false}, {"s": 10, "e": 11, "start": 8.03, "end": 10.2, "hero": true}, {"s": 12, "e": 12, "start": 10.19, "end": 11.16, "hero": false}, {"s": 13, "e": 15, "start": 11.15, "end": 13.08, "hero": false}, {"s": 16, "e": 19, "start": 13.07, "end": 14.04, "hero": false}, {"s": 20, "e": 22, "start": 14.03, "end": 15.56, "hero": false}, {"s": 23, "e": 24, "start": 15.55, "end": 16.68, "hero": false}, {"s": 25, "e": 28, "start": 16.67, "end": 17.24, "hero": false}, {"s": 29, "e": 29, "start": 17.23, "end": 17.56, "hero": false}, {"s": 30, "e": 33, "start": 17.55, "end": 19.32, "hero": true}, {"s": 34, "e": 35, "start": 19.31, "end": 21.76, "hero": true}, {"s": 36, "e": 37, "start": 22.05, "end": 23.26, "hero": false}, {"s": 38, "e": 40, "start": 23.25, "end": 24.06, "hero": false}, {"s": 41, "e": 43, "start": 24.05, "end": 25.34, "hero": false}, {"s": 44, "e": 45, "start": 25.33, "end": 26.54, "hero": false}, {"s": 46, "e": 48, "start": 26.53, "end": 27.58, "hero": false}, {"s": 49, "e": 50, "start": 27.57, "end": 29.34, "hero": false}, {"s": 51, "e": 53, "start": 29.33, "end": 30.3, "hero": false}, {"s": 54, "e": 54, "start": 30.29, "end": 31.18, "hero": false}, {"s": 55, "e": 57, "start": 31.17, "end": 33.42, "hero": true}, {"s": 58, "e": 61, "start": 33.41, "end": 34.22, "hero": false}, {"s": 62, "e": 62, "start": 34.21, "end": 34.78, "hero": false}, {"s": 63, "e": 65, "start": 34.77, "end": 36.54, "hero": false}, {"s": 66, "e": 66, "start": 36.53, "end": 37.34, "hero": false}, {"s": 67, "e": 70, "start": 37.33, "end": 38.94, "hero": false}, {"s": 71, "e": 72, "start": 38.93, "end": 40.14, "hero": false}, {"s": 73, "e": 76, "start": 40.13, "end": 41.66, "hero": false}, {"s": 77, "e": 78, "start": 41.65, "end": 42.54, "hero": false}, {"s": 79, "e": 83, "start": 42.53, "end": 44.22, "hero": true}, {"s": 84, "e": 86, "start": 44.21, "end": 45.26, "hero": false}, {"s": 87, "e": 88, "start": 45.25, "end": 45.74, "hero": false}, {"s": 89, "e": 92, "start": 45.73, "end": 46.46, "hero": false}, {"s": 93, "e": 96, "start": 46.45, "end": 47.82, "hero": false}, {"s": 97, "e": 100, "start": 47.81, "end": 48.62, "hero": false}, {"s": 101, "e": 101, "start": 48.61, "end": 48.86, "hero": false}, {"s": 102, "e": 105, "start": 48.85, "end": 49.34, "hero": false}, {"s": 106, "e": 106, "start": 49.33, "end": 49.9, "hero": false}, {"s": 107, "e": 110, "start": 49.89, "end": 50.62, "hero": false}, {"s": 111, "e": 113, "start": 50.61, "end": 52.3, "hero": false}, {"s": 114, "e": 114, "start": 52.29, "end": 52.78, "hero": false}, {"s": 115, "e": 116, "start": 52.77, "end": 53.26, "hero": false}, {"s": 117, "e": 119, "start": 53.25, "end": 55.42, "hero": true}, {"s": 120, "e": 123, "start": 55.41, "end": 56.06, "hero": false}, {"s": 124, "e": 125, "start": 56.05, "end": 56.46, "hero": false}, {"s": 126, "e": 127, "start": 56.45, "end": 58.06, "hero": true}, {"s": 128, "e": 131, "start": 58.05, "end": 59.1, "hero": false}, {"s": 132, "e": 135, "start": 59.09, "end": 60.06, "hero": false}, {"s": 136, "e": 139, "start": 60.05, "end": 61.98, "hero": false}, {"s": 140, "e": 143, "start": 61.97, "end": 63.26, "hero": false}, {"s": 144, "e": 144, "start": 63.25, "end": 64.76, "hero": false}, {"s": 145, "e": 146, "start": 64.85, "end": 65.82, "hero": false}, {"s": 147, "e": 150, "start": 65.81, "end": 66.78, "hero": false}, {"s": 151, "e": 154, "start": 66.77, "end": 67.7, "hero": false}, {"s": 155, "e": 156, "start": 67.69, "end": 68.18, "hero": false}, {"s": 157, "e": 157, "start": 68.17, "end": 68.34, "hero": false}, {"s": 158, "e": 160, "start": 68.33, "end": 69.22, "hero": false}, {"s": 161, "e": 164, "start": 69.21, "end": 70.02, "hero": false}, {"s": 165, "e": 165, "start": 70.01, "end": 70.26, "hero": false}, {"s": 166, "e": 166, "start": 70.25, "end": 72.02, "hero": true}, {"s": 167, "e": 170, "start": 72.01, "end": 72.74, "hero": false}, {"s": 171, "e": 174, "start": 72.73, "end": 73.7, "hero": false}, {"s": 175, "e": 177, "start": 73.69, "end": 74.34, "hero": false}, {"s": 178, "e": 181, "start": 74.33, "end": 75.3, "hero": false}, {"s": 182, "e": 185, "start": 75.29, "end": 76.26, "hero": false}, {"s": 186, "e": 189, "start": 76.25, "end": 76.98, "hero": false}, {"s": 190, "e": 193, "start": 76.97, "end": 77.54, "hero": false}, {"s": 194, "e": 197, "start": 77.53, "end": 78.26, "hero": false}, {"s": 198, "e": 199, "start": 78.25, "end": 78.74, "hero": false}, {"s": 200, "e": 202, "start": 78.73, "end": 79.94, "hero": true}, {"s": 203, "e": 203, "start": 79.93, "end": 80.18, "hero": false}, {"s": 204, "e": 204, "start": 80.17, "end": 80.5, "hero": false}, {"s": 205, "e": 207, "start": 80.49, "end": 81.38, "hero": false}, {"s": 208, "e": 208, "start": 81.37, "end": 82.26, "hero": false}, {"s": 209, "e": 212, "start": 82.25, "end": 83.06, "hero": false}, {"s": 213, "e": 213, "start": 83.05, "end": 83.46, "hero": false}, {"s": 214, "e": 215, "start": 83.45, "end": 84.86, "hero": true}, {"s": 216, "e": 219, "start": 84.85, "end": 86.3, "hero": false}, {"s": 220, "e": 223, "start": 86.29, "end": 87.82, "hero": false}, {"s": 224, "e": 224, "start": 87.81, "end": 88.62, "hero": false}, {"s": 225, "e": 226, "start": 88.61, "end": 89.26, "hero": false}, {"s": 227, "e": 228, "start": 89.25, "end": 90.78, "hero": true}, {"s": 229, "e": 229, "start": 90.77, "end": 91.02, "hero": false}, {"s": 230, "e": 232, "start": 91.01, "end": 91.9, "hero": true}, {"s": 233, "e": 235, "start": 91.89, "end": 93.1, "hero": false}, {"s": 236, "e": 236, "start": 93.09, "end": 94.14, "hero": false}, {"s": 237, "e": 240, "start": 94.13, "end": 94.94, "hero": false}, {"s": 241, "e": 244, "start": 94.93, "end": 96.14, "hero": false}, {"s": 245, "e": 247, "start": 96.13, "end": 97.18, "hero": false}, {"s": 248, "e": 249, "start": 97.17, "end": 97.9, "hero": false}, {"s": 250, "e": 250, "start": 97.89, "end": 98.14, "hero": false}, {"s": 251, "e": 252, "start": 98.13, "end": 99.93, "hero": true}];
+      var fitCanvas = document.createElement("canvas").getContext("2d");
+      function fit(text, weight, style, family, base, maxWidth) {
+        for (var size = base; size > 42; size -= 2) {
+          fitCanvas.font = style + " " + weight + " " + size + "px " + family;
+          if (fitCanvas.measureText(text).width <= maxWidth) return size;
+        }
+        return 42;
+      }
+      var layer = document.getElementById("cap-layer");
+      var tl = gsap.timeline({ paused: true });
+      GROUPS.forEach(function (g, gi) {
+        var groupEl = document.createElement("div");
+        groupEl.className = "caption-group" + (g.hero ? " hero" : "");
+        groupEl.id = "cg-" + gi;
+        var line = document.createElement("div");
+        line.className = "caption-line";
+        line.id = "cg-line-" + gi;
+        groupEl.appendChild(line);
+        var ws = TRANSCRIPT.slice(g.s, g.e + 1);
+        var text = ws.map(function (w) { return w.text; }).join(" ");
+        var size = g.hero
+          ? fit(text, 800, "normal", "'Playfair Display'", 80, 880)
+          : fit(text.toUpperCase(), 900, "normal", "Montserrat", 64, 960);
+        ws.forEach(function (w, k) {
+          var wi = g.s + k;
+          var word = document.createElement("span");
+          word.className = "caption-word";
+          word.id = "cw-" + wi;
+          word.style.fontSize = size + "px";
+          word.textContent = w.text;
+          line.appendChild(word);
+        });
+        layer.appendChild(groupEl);
+        tl.set(groupEl, { visibility: "visible" }, g.start);
+        tl.fromTo(groupEl, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, g.start);
+        if (g.hero) {
+          tl.fromTo(line, { scale: 0.6, rotation: 4 }, { scale: 1, rotation: -1.5, duration: 0.5, ease: "back.out(1.6)" }, g.start);
+        } else {
+          tl.fromTo(line, { y: 18 }, { y: 0, duration: 0.22, ease: "power3.out" }, g.start);
+        }
+        // the spoken word pops
+        ws.forEach(function (w, k) {
+          var wi = g.s + k;
+          if (g.hero) {
+            tl.fromTo("#cw-" + wi, { scale: 1 }, { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, w.start);
+          } else {
+            tl.fromTo("#cw-" + wi, { scale: 1, y: 0 }, { scale: 1.07, y: -3, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, w.start);
+          }
+        });
+        tl.to(groupEl, { opacity: 0, duration: 0.12, ease: "power2.in" }, g.end - 0.12);
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, g.end);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

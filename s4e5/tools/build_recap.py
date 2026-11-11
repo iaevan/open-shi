@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build the S4E4 recap reel (9:16, ~115 s) as a HyperFrames project in s4e4/recap/.
+"""Build the S4E5 recap reel (9:16, ~105 s) as a HyperFrames project in s4e5/recap/.
 
-    python3 -I tools/segdefs.py           # snap the cut points onto the audio (cached)
+    python3 -I tools/segdefs.py           # the cut points (set by hand on the audio)
     python3 -I tools/prepare_recap.py     # cut the montage clip (needs ffmpeg + .cache/episode.mp4)
+    python3 -I tools/transcribe.py recap/assets/montage.mp4 transcripts/montage.json   # caption timing, from the cut audio
     python3 -I tools/build_recap.py       # write index.html, compositions/, backing track + sound effects
 
-Episode 4: "The Art of Restoring Your Energy", host Cheryl Pullins, guest Michelle McCoy (Treasured Wellness).
-SEGMENTS come from tools/segdefs.py. Who speaks in each was checked by reading the transcript and by voice (verify_speakers).
+Episode 5: "The Art of Gathering", host Andrea Harrison, guest Erica McLain (Living Lux Lab).
+SEGMENTS come from tools/segdefs.py. Who speaks in each was checked on the video (the tiles) and by reading the transcript.
 """
 import json
 import os
@@ -32,16 +33,16 @@ DARK_TEAL = "#2F8FA8"
 DARK_ORANGE = "#D4601E"
 DEEP_MAGENTA = "#8E2A6F"
 CHAPTERS = [
-    dict(num="01", title="Meet Michelle", color=MAGENTA),
-    dict(num="02", title="Her Psalm 23 moment", color=BLUE),
-    dict(num="03", title="More than functioning", color=DARK_ORANGE),
-    dict(num="04", title="Common isn't normal", color=ROSE),
-    dict(num="05", title="Start with one thing", color=DARK_TEAL),
-    dict(num="06", title="Start at night", color=SLATE),
-    dict(num="07", title="Water first", color=DEEP_MAGENTA),
+    dict(num="01", title="Meet Erica", color=MAGENTA),
+    dict(num="02", title="Design is biology", color=BLUE),
+    dict(num="03", title="Your taste stays", color=DARK_ORANGE),
+    dict(num="04", title="More than five senses", color=ROSE),
+    dict(num="05", title="Conversation zones", color=DARK_TEAL),
+    dict(num="06", title="Okay to step away", color=SLATE),
+    dict(num="07", title="Honor yourself", color=DEEP_MAGENTA),
 ]
 INK = {0: MAGENTA, 1: BLUE, 2: "#B9500F", 3: "#C13D66", 4: "#237A93", 5: SLATE, 6: DEEP_MAGENTA}
-FIXES = {}  # nothing to correct in this transcript's captions
+FIXES = {"McClain": "McLain"}  # the name, as the ASR spells it -> as it is written
 
 
 def cfg_for(offs):
@@ -56,8 +57,9 @@ def cfg_for(offs):
     return segs, chapters, offs[-1][1]
 
 
-TEXT_FIXES = {(9, "But"): "That's", (2, "he"): "He"}  # (segment, heard word) -> what she said
-MOVE_BACK = {(12, "for,")}  # a word stamped just after the cut that is really the last word of the previous segment
+TEXT_FIXES = {(1, "Every"): "Because every"}  # (segment, heard word) -> what was said (the ASR dropped "Because")
+DROP = {(3, "like", 0), (7, "right", 0)}  # (segment, heard word, n-th occurrence): words the ASR heard that were not said (a filler, a breath before "So")
+MOVE_BACK = set()  # a word stamped just after the cut that is really the last word of the previous segment
 
 
 def map_words(segs):
@@ -70,6 +72,7 @@ def map_words(segs):
     """
     mont = json.load(open(os.path.join(ROOT, "transcripts", "montage.json")))
     out = []
+    seen = {}
     for si, s in enumerate(segs):
         m0 = s["m0"] - STING
         m_next = segs[si + 1]["m0"] - STING if si + 1 < len(segs) else 1e9
@@ -77,6 +80,10 @@ def map_words(segs):
             if m0 - 0.1 <= w["start"] < m_next - 0.1:
                 t = w["text"]
                 base = t.strip(".,?!")
+                nth = seen.get((si, base), 0)
+                seen[(si, base)] = nth + 1
+                if (si, base, nth) in DROP:
+                    continue
                 fix = TEXT_FIXES.get((si, base)) or FIXES.get(base)
                 if fix:
                     t = fix + t[len(base):]
@@ -115,70 +122,70 @@ def main():
     sfx = Sfx()
     b = Beats(dur, sfx)
     ch = chapters
-    S = segs  # S[0] intro, S[1..2] stove / psalm, S[3..4] flourish / pushing, S[5] common, S[6..7] one thing / seven days,
-    #           S[8..9] calm morning / psalm 4:8, S[10] Cheryl's question, S[11..12] water
+    S = segs  # S[0] intro, S[1] design is biology, S[2] your taste, S[3] senses, S[4..5] conversation zones / tablecloth,
+    #           S[6..7] step away (Erica, Andrea), S[8..10] honor yourself
 
-    # ---- 01 Meet Michelle: welcome sticker, then her credentials pop in as Cheryl says them
+    # ---- 01 Meet Erica: welcome sticker, then her credentials pop in as Andrea says them
     t0 = ch[0]["t0"]
-    b.sticker(t0 + 0.4, t0 + 4.6, "👋🏾", "Welcome, <em>Michelle McCoy</em>", MAGENTA, w=960, size=38)
-    b.confetti(at(words, "Wellness.", 0) - 0.1, 540, 1000, n=30, spread=380, seed=5, dur=1.5, gain=0.2)
-    t_bc, t_hc, t_fs = at(words, "board-certified", 0), at(words, "health", 0), at(words, "high-functioning", 0)
-    b.chips(t_bc - 0.35, ch[0]["t1"] - 0.1, "She is a…", [(t_bc, "Board-certified"), (t_hc, "Health coach"), (t_fs, "Fatigue strategist")],
+    b.sticker(t0 + 0.4, t0 + 4.4, "👋🏾", "Welcome, <em>Erica McLain</em>", MAGENTA, w=960, size=38)
+    t_ol, t_st, t_fb = at(words, "Olympian,", 0), at(words, "Stanford,", 0), at(words, "Facebook", 0)
+    b.confetti(t_ol - 0.1, 540, 1000, n=30, spread=380, seed=5, dur=1.5, gain=0.2)
+    b.chips(t_ol - 0.45, ch[0]["t1"] - 0.1, "She is a…", [(t_ol, "Former Olympian"), (t_st, "Stanford + Berkeley trained"), (t_fb, "Facebook + Google product leader")],
             MAGENTA, INK[0])
 
-    # ---- 02 her Psalm 23 moment
+    # ---- 02 design is biology
     t1 = ch[1]["t0"]
-    b.sticker(t1 + 0.6, t1 + 4.8, "🍳", "One night, <em>at the stove</em>", BLUE, w=860, size=40)
-    t_ps = at(words, "Psalm", 2)
-    b.quote(t_ps - 3.0, ch[1]["t1"] - 0.1, "My own <em>Psalm 23</em> moment.", "Michelle McCoy", BLUE, INK[1], size=58)
+    t_dec = at(words, "decor,", 1)
+    b.sticker(t1 + 0.25, t_dec - 0.05, "🧠", "Rooms change how we <em>feel, focus, sleep</em>", BLUE, w=980, size=34)
+    b.quote(t_dec - 0.45, t_dec + 3.9, "Design is not decor, <em>it's biology.</em>", "Erica McLain", BLUE, INK[1], size=56)
+    t_ch = at(words, "chemically.", 1)
+    b.sticker(t_ch - 1.6, ch[1]["t1"] - 0.1, "🧪", "Every room is affecting you <em>chemically</em>", BLUE, w=980, size=34)
 
-    # ---- 03 more than functioning
+    # ---- 03 your taste stays
     t2 = ch[2]["t0"]
-    b.sticker(t2 + 0.3, S[3]["m1"] - 0.05, "🌴", "Functioning ≠ <em>flourishing</em>", DARK_ORANGE, w=940, size=40)
-    t_lead, t_sus, t_dep = at(words, "leadership.", 4), at(words, "sustainable.", 4), at(words, "depletion", 4)
-    b.chips(at(words, "pushing", 4) - 0.35, ch[2]["t1"] - 0.1, "Pushing through is…",
-            [(t_lead - 0.3, "Not leadership"), (t_sus - 0.3, "Not sustainable"), (t_dep, "Depletion with a badge of honor")],
-            DARK_ORANGE, INK[2])
+    t_de, t_ta, t_sy = at(words, "design", 2), at(words, "taste,", 2), at(words, "style", 2)
+    b.sticker(t2 + 0.3, t_de - 0.1, "🎨", "Science meets <em>style</em>", DARK_ORANGE, w=900, size=40)
+    b.chips(t_de - 0.4, ch[2]["t1"] - 0.1, "Nothing to change:", [(t_de, "The design"), (t_ta, "Your taste"), (t_sy, "Your style")], DARK_ORANGE, INK[2])
+    b.confetti(ch[2]["t1"] - 1.7, 540, 1000, n=24, spread=380, seed=6, dur=1.4, gain=0.16)
 
-    # ---- 04 common isn't normal
+    # ---- 04 more than five senses
     t3 = ch[3]["t0"]
-    b.sticker(t3 + 0.35, t3 + 4.9, "🩺", "Common doesn't mean <em>normal</em>", ROSE, w=960, size=38)
-    t_labs = at(words, "labs", 5)
-    b.quote(t_labs - 0.8, ch[3]["t1"] - 0.1, "Just because your labs look fine <em>doesn't mean you are fine.</em>", "Michelle McCoy", ROSE, INK[3], size=46)
-    b.confetti(ch[3]["t1"] - 1.9, 540, 1000, n=26, spread=380, seed=7, dur=1.4, gain=0.18)
+    b.sticker(t3 + 0.35, at(words, "Depending", 3) - 0.1, "👂", "Five senses? <em>Not quite.</em>", ROSE, w=900, size=40)
+    t_eight = at(words, "eight", 3)
+    b.stat(t_eight - 1.1, ch[3]["t1"] - 0.05, "🌈", "8", "primary senses, not five", ROSE, INK[3], t_big=t_eight - 0.5)
 
-    # ---- 05 start with one thing
+    # ---- 05 conversation zones
     t4 = ch[4]["t0"]
-    b.sticker(t4 + 0.7, S[6]["m1"] + 0.6, "📝", "Pick <em>one thing</em> to notice", DARK_TEAL, w=900, size=40)
-    t_seven = at(words, "seven", 7)
-    b.stat(t_seven - 1.0, ch[4]["t1"] - 0.05, "📅", "7 days", "Write it down, every day", DARK_TEAL, INK[4], t_big=t_seven - 0.75)
+    t_cz = at(words, "conversation", 4)
+    b.sticker(t4 + 0.3, S[4]["m1"] - 0.05, "🪑", "Create <em>conversation zones</em>", DARK_TEAL, w=960, size=38)
+    b.sticker(S[5]["m0"] + 0.25, S[5]["m1"] - 0.05, "🧺", "A tablecloth <em>dampens noise</em>", DARK_TEAL, w=960, size=38)
+    b.confetti(t_cz + 0.4, 540, 1000, n=22, spread=360, seed=8, dur=1.3, gain=0.16)
 
-    # ---- 06 start at night
+    # ---- 06 okay to step away
     t5 = ch[5]["t0"]
-    b.sticker(S[8]["m0"] + 0.5, S[8]["m1"] - 0.05, "🌙", "Calm morning? <em>Start at night</em>", SLATE, w=960, size=36)
-    b.quote(at(words, "peace", 9) - 0.6, ch[5]["t1"] - 0.1, "In peace I will <em>lie down and sleep.</em>", "Psalm 4:8", SLATE, INK[5], size=54)
+    b.sticker(t5 + 0.4, S[6]["m1"] - 0.05, "🚗", "Feeling tense? <em>Step out for a moment</em>", SLATE, w=980, size=34)
+    b.quote(S[7]["m0"] + 0.25, ch[5]["t1"] - 0.1, "If you feel that way, <em>step away.</em>", "Andrea Harrison", SLATE, INK[5], size=54)
 
-    # ---- 07 water first
+    # ---- 07 honor yourself
     t6 = ch[6]["t0"]
-    b.sticker(S[10]["m0"] + 0.5, S[10]["m1"] - 0.1, "🗓️", "One <em>manageable action</em> this week", DEEP_MAGENTA, w=960, size=36)
-    t_w = at(words, "water", 11)
-    b.sticker(t_w - 0.15, S[11]["m1"] - 0.05, "💧", "Water <em>before coffee</em>", DEEP_MAGENTA, w=860, size=42)
-    b.sticker(S[12]["m0"] + 0.2, S[12]["m1"] - 0.05, "☀️", "First thing, <em>every morning</em>", DEEP_MAGENTA, w=900, size=40)
+    b.sticker(t6 + 0.4, S[8]["m1"] - 0.05, "💛", "Honor <em>yourself</em>", DEEP_MAGENTA, w=860, size=42)
+    b.quote(S[9]["m0"] + 0.2, S[9]["m1"] - 0.05, "There's literally <em>a science</em> behind how you're feeling.", "Erica McLain", DEEP_MAGENTA, INK[6], size=46)
+    b.sticker(S[10]["m0"] + 0.2, S[10]["m1"] - 0.05, "🤍", "There's nothing <em>wrong with you</em>", DEEP_MAGENTA, w=960, size=36)
     b.confetti(ch[6]["t1"] - 2.0, 540, 1000, n=32, spread=380, seed=9, dur=1.5, gain=0.2)
 
-    heroes = [find_in(words, "high-functioning fatigue strategist.", 0),
-              find_in(words, "God really got a hold of me.", 2),
-              find_in(words, "Lie down.", 2),
-              find_in(words, "functioning and flourishing.", 3),
-              find_in(words, "not leadership.", 4),
-              find_in(words, "badge of honor title,", 4),
-              find_in(words, "common doesn't mean it's normal.", 5),
-              find_in(words, "doesn't mean you are fine.", 5),
-              find_in(words, "every day for seven days.", 7),
-              find_in(words, "start at night.", 8),
-              find_in(words, "lie down and sleep.", 9),
-              find_in(words, "water before coffee,", 11),
-              find_in(words, "when you wake up.", 12)]
+    heroes = [find_in(words, "former Olympian,", 0),
+              find_in(words, "design is not decor,", 1),
+              find_in(words, "it's biology.", 1),
+              find_in(words, "It measurably is", 1),
+              find_in(words, "needs to change at all.", 2),
+              find_in(words, "eight primary ones,", 3),
+              find_in(words, "conversation zones.", 4),
+              find_in(words, "noise-dampening.", 5),
+              find_in(words, "and that's okay,", 6),
+              find_in(words, "step away.", 7),
+              find_in(words, "honoring yourself.", 8),
+              find_in(words, "literally a science", 9),
+              find_in(words, "honor yourself.", 10)]
     heroes = sorted(set(heroes))
     groups = build_groups(words, heroes)
     for g in groups:
@@ -210,7 +217,7 @@ def main():
     write_index(cfg, out)
     for name in ("hyperframes.json", "AGENTS.md", "CLAUDE.md", "package.json"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, name))
-    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E4 recap reel"}))
+    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E5 recap reel"}))
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     for name in ("gsap.min.js", "logo.png"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, "assets", name))

@@ -1,4 +1,4 @@
-"""The S4E4 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
+"""The S4E5 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
 
 Framing: solo = host alone, full frame (the stream starts and ends with the host alone); host / guest = that person's tile
 in the side-by-side layout.
@@ -21,19 +21,17 @@ ROOT = os.path.dirname(HERE)
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 
 CUTS = [
-    (83.00, 96.62, "solo", 0),       # Cheryl: "And our guest today is Michelle McCoy ... high-functioning fatigue strategist."
-    (209.90, 218.52, "guest", 1),    # "I remember when I was standing at the stove one night cooking dinner ... go lay down."
-    (239.50, 248.78, "guest", 1),    # "But that night, God really got a hold of me ... my own Psalm 23 moment ... He made me lie down."
-    (750.82, 754.60, "guest", 2),    # "There's a very big difference between functioning and flourishing."
-    (849.40, 863.82, "guest", 2),    # "I learned this that pushing through is not leadership ... depletion with a badge of honor title, right?"
-    (886.85, 897.00, "guest", 3),    # "just because something is common doesn't mean it's normal ... your labs look fine doesn't mean you are fine."
-    (1112.08, 1119.00, "guest", 4),  # "And so start with one thing: what is one thing that you want to notate about yourself?"
-    (1166.85, 1171.20, "guest", 4),  # "It's data, it's information. And then you do that every day for seven days."
-    (1405.52, 1409.70, "guest", 5),  # "I always say: if you want a calm morning, start at night."
-    (1737.97, 1746.12, "guest", 5),  # "in peace I will lie down and sleep. For you alone, Lord, make me dwell in safety. That's Psalm 4:8."
-    (1859.38, 1867.84, "host", 6),   # Cheryl: "And what's one manageable action a listener can take away for this week?"
-    (2002.82, 2008.40, "guest", 6),  # "water before coffee, water before whatever it is that morning drink that you reach for."
-    (2027.40, 2030.55, "guest", 6),  # "Water, first thing in the morning when you wake up."
+    (28.00, 41.80, "solo", 0),        # Andrea: "Joining me is my guest, Erica McLain. She is a former Olympian ... former Facebook and Google product leader."
+    (2129.08, 2145.84, "guest", 1),   # "that's why I say design is not decor, it's biology. Because every sensory thing ... affecting you chemically. It measurably is."
+    (656.12, 666.70, "guest", 2),     # "when you understand the real scientific impact of design ... nothing about ... your taste, your style needs to change at all."
+    (1990.36, 2001.66, "guest", 3),   # "in grade school they taught you we have five senses ... Really, we have eight primary ones."
+    (2499.10, 2511.52, "guest", 4),   # "what I like to just call conversation zones. So maybe you have a pair of chairs ... a table of maybe four chairs around it."
+    (2527.52, 2531.80, "guest", 4),   # "That's where putting a tablecloth down can help because it's noise dampening."
+    (2630.70, 2638.24, "guest", 5),   # "just kind of look out for those cues ... or even go back out in your car and just sit for a moment, and that's okay."
+    (2812.90, 2818.17, "host", 5),    # Andrea: "So here, there's one tip, right? If you feel that way, step away."
+    (2930.36, 2936.15, "guest", 6),   # "what I want everyone to feel comfortable and safe doing is honoring yourself."
+    (2952.10, 2957.45, "guest", 6),   # "There's literally a science behind how you're feeling. And then there are steps you can take."
+    (2967.66, 2970.80, "guest", 6),   # "There's nothing wrong with you. So honor yourself."
 ]
 
 

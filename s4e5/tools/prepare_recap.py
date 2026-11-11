@@ -58,7 +58,7 @@ def build(segments, out_dir):
             x, y, w, h = crop
             vf += f"crop={w}:{h}:{x}:{y},scale=1280:720:flags=lanczos,unsharp=5:5:0.6,"
         vf += "setsar=1,format=yuv420p"
-        gain = max(-8.0, min(12.0, TARGET_LUFS - loudness(ep, g0, g1)))
+        gain = max(-8.0, min(18.0, TARGET_LUFS - loudness(ep, g0, g1)))
         parts.append(f"[{i}:v]{vf}[v{i}]")
         parts.append(f"[{i}:a]volume={gain:.2f}dB,afade=t=in:st=0:d=0.03,afade=t=out:st={d - 0.03:.3f}:d=0.03[a{i}]")
         pins += f"[v{i}][a{i}]"
