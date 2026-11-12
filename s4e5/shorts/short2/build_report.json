@@ -1,0 +1,63 @@
+{
+ "dur": 43.07,
+ "groups": 62,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 4.2,
+   "name": "relieved",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.88,
+   "name": "musical_note",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 13.88,
+   "name": "door",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 16.88,
+   "name": "weary",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 24.16,
+   "name": "see_no_evil",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 27.2,
+   "name": "house",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 32.88,
+   "name": "tada",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 37.44,
+   "name": "sleeping",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 39.58,
+   "name": "yellow_heart",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 28,
+ "missing": []
+}

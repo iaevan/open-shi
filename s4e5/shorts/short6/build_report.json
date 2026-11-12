@@ -1,0 +1,69 @@
+{
+ "dur": 30.695,
+ "groups": 33,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 0.6,
+   "name": "see_no_evil",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 2.44,
+   "name": "grimacing",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 4.52,
+   "name": "memo",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 6.84,
+   "name": "crown",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 8.2,
+   "name": "traffic_light",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 11.16,
+   "name": "baby",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 17.32,
+   "name": "house",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 18.84,
+   "name": "joy",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 23.64,
+   "name": "sweat_smile",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.36,
+   "name": "raised_hands",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 31,
+ "missing": []
+}

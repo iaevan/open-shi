@@ -1,0 +1,572 @@
+[
+ {
+  "id": "w0",
+  "text": "And",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "id": "w1",
+  "text": "that's",
+  "start": 0.24,
+  "end": 0.48
+ },
+ {
+  "id": "w2",
+  "text": "why",
+  "start": 0.48,
+  "end": 0.64
+ },
+ {
+  "id": "w3",
+  "text": "I",
+  "start": 0.64,
+  "end": 0.72
+ },
+ {
+  "id": "w4",
+  "text": "say",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "id": "w5",
+  "text": "design",
+  "start": 1.04,
+  "end": 1.52
+ },
+ {
+  "id": "w6",
+  "text": "is",
+  "start": 1.52,
+  "end": 1.68
+ },
+ {
+  "id": "w7",
+  "text": "not",
+  "start": 1.68,
+  "end": 1.92
+ },
+ {
+  "id": "w8",
+  "text": "decor,",
+  "start": 1.92,
+  "end": 2.64
+ },
+ {
+  "id": "w9",
+  "text": "it's",
+  "start": 2.72,
+  "end": 3.12
+ },
+ {
+  "id": "w10",
+  "text": "biology.",
+  "start": 3.04,
+  "end": 4.4
+ },
+ {
+  "id": "w11",
+  "text": "Because",
+  "start": 4.4,
+  "end": 4.64
+ },
+ {
+  "id": "w12",
+  "text": "every",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "id": "w13",
+  "text": "sensory",
+  "start": 5.76,
+  "end": 6.64
+ },
+ {
+  "id": "w14",
+  "text": "thing",
+  "start": 6.64,
+  "end": 6.96
+ },
+ {
+  "id": "w15",
+  "text": "you",
+  "start": 6.96,
+  "end": 7.2
+ },
+ {
+  "id": "w16",
+  "text": "are",
+  "start": 7.2,
+  "end": 7.44
+ },
+ {
+  "id": "w17",
+  "text": "experiencing",
+  "start": 7.44,
+  "end": 8.4
+ },
+ {
+  "id": "w18",
+  "text": "on",
+  "start": 8.4,
+  "end": 8.64
+ },
+ {
+  "id": "w19",
+  "text": "a",
+  "start": 8.64,
+  "end": 8.8
+ },
+ {
+  "id": "w20",
+  "text": "day-to-day",
+  "start": 8.8,
+  "end": 9.44
+ },
+ {
+  "id": "w21",
+  "text": "basis",
+  "start": 9.44,
+  "end": 9.84
+ },
+ {
+  "id": "w22",
+  "text": "and",
+  "start": 10.0,
+  "end": 10.16
+ },
+ {
+  "id": "w23",
+  "text": "a",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "id": "w24",
+  "text": "moment-by-moment,",
+  "start": 10.24,
+  "end": 10.96
+ },
+ {
+  "id": "w25",
+  "text": "room-by-room",
+  "start": 10.96,
+  "end": 11.6
+ },
+ {
+  "id": "w26",
+  "text": "basis,",
+  "start": 11.76,
+  "end": 12.8
+ },
+ {
+  "id": "w27",
+  "text": "is",
+  "start": 12.8,
+  "end": 13.04
+ },
+ {
+  "id": "w28",
+  "text": "affecting",
+  "start": 13.04,
+  "end": 13.6
+ },
+ {
+  "id": "w29",
+  "text": "you",
+  "start": 13.6,
+  "end": 13.76
+ },
+ {
+  "id": "w30",
+  "text": "chemically.",
+  "start": 13.76,
+  "end": 14.64
+ },
+ {
+  "id": "w31",
+  "text": "It",
+  "start": 14.64,
+  "end": 14.88
+ },
+ {
+  "id": "w32",
+  "text": "measurably",
+  "start": 15.44,
+  "end": 16.24
+ },
+ {
+  "id": "w33",
+  "text": "is.",
+  "start": 16.4,
+  "end": 16.88
+ },
+ {
+  "id": "w34",
+  "text": "And",
+  "start": 16.88,
+  "end": 17.04
+ },
+ {
+  "id": "w35",
+  "text": "biomarkers,",
+  "start": 17.04,
+  "end": 18.0
+ },
+ {
+  "id": "w36",
+  "text": "sensors.",
+  "start": 18.0,
+  "end": 18.56
+ },
+ {
+  "id": "w37",
+  "text": "Show",
+  "start": 19.06,
+  "end": 19.38
+ },
+ {
+  "id": "w38",
+  "text": "it,",
+  "start": 19.38,
+  "end": 19.86
+ },
+ {
+  "id": "w39",
+  "text": "like",
+  "start": 19.86,
+  "end": 20.02
+ },
+ {
+  "id": "w40",
+  "text": "your",
+  "start": 20.1,
+  "end": 20.26
+ },
+ {
+  "id": "w41",
+  "text": "heart",
+  "start": 20.26,
+  "end": 20.58
+ },
+ {
+  "id": "w42",
+  "text": "rate",
+  "start": 20.58,
+  "end": 20.9
+ },
+ {
+  "id": "w43",
+  "text": "can",
+  "start": 20.9,
+  "end": 21.06
+ },
+ {
+  "id": "w44",
+  "text": "spike.",
+  "start": 21.06,
+  "end": 21.86
+ },
+ {
+  "id": "w45",
+  "text": "So,",
+  "start": 21.86,
+  "end": 22.18
+ },
+ {
+  "id": "w46",
+  "text": "if",
+  "start": 22.18,
+  "end": 22.42
+ },
+ {
+  "id": "w47",
+  "text": "you",
+  "start": 22.42,
+  "end": 22.74
+ },
+ {
+  "id": "w48",
+  "text": "go",
+  "start": 22.74,
+  "end": 23.06
+ },
+ {
+  "id": "w49",
+  "text": "into",
+  "start": 23.06,
+  "end": 23.38
+ },
+ {
+  "id": "w50",
+  "text": "a",
+  "start": 23.38,
+  "end": 23.62
+ },
+ {
+  "id": "w51",
+  "text": "room",
+  "start": 23.62,
+  "end": 24.1
+ },
+ {
+  "id": "w52",
+  "text": "and",
+  "start": 24.1,
+  "end": 24.34
+ },
+ {
+  "id": "w53",
+  "text": "you're",
+  "start": 24.34,
+  "end": 24.74
+ },
+ {
+  "id": "w54",
+  "text": "intended",
+  "start": 24.66,
+  "end": 25.46
+ },
+ {
+  "id": "w55",
+  "text": "to",
+  "start": 25.46,
+  "end": 25.78
+ },
+ {
+  "id": "w56",
+  "text": "sleep,",
+  "start": 25.78,
+  "end": 26.82
+ },
+ {
+  "id": "w57",
+  "text": "well,",
+  "start": 26.82,
+  "end": 27.06
+ },
+ {
+  "id": "w58",
+  "text": "you",
+  "start": 27.06,
+  "end": 27.22
+ },
+ {
+  "id": "w59",
+  "text": "need",
+  "start": 27.22,
+  "end": 27.38
+ },
+ {
+  "id": "w60",
+  "text": "a",
+  "start": 27.38,
+  "end": 27.62
+ },
+ {
+  "id": "w61",
+  "text": "different",
+  "start": 27.62,
+  "end": 27.86
+ },
+ {
+  "id": "w62",
+  "text": "balance",
+  "start": 27.86,
+  "end": 28.34
+ },
+ {
+  "id": "w63",
+  "text": "of",
+  "start": 28.34,
+  "end": 28.5
+ },
+ {
+  "id": "w64",
+  "text": "design.",
+  "start": 28.5,
+  "end": 29.06
+ },
+ {
+  "id": "w65",
+  "text": "You",
+  "start": 29.06,
+  "end": 29.3
+ },
+ {
+  "id": "w66",
+  "text": "need",
+  "start": 29.3,
+  "end": 29.54
+ },
+ {
+  "id": "w67",
+  "text": "a",
+  "start": 29.54,
+  "end": 29.86
+ },
+ {
+  "id": "w68",
+  "text": "different",
+  "start": 29.86,
+  "end": 30.1
+ },
+ {
+  "id": "w69",
+  "text": "lighting",
+  "start": 30.1,
+  "end": 30.66
+ },
+ {
+  "id": "w70",
+  "text": "temperature,",
+  "start": 30.66,
+  "end": 31.46
+ },
+ {
+  "id": "w71",
+  "text": "different",
+  "start": 31.54,
+  "end": 31.86
+ },
+ {
+  "id": "w72",
+  "text": "level",
+  "start": 31.86,
+  "end": 32.26
+ },
+ {
+  "id": "w73",
+  "text": "of",
+  "start": 32.26,
+  "end": 32.58
+ },
+ {
+  "id": "w74",
+  "text": "sound,",
+  "start": 32.58,
+  "end": 33.54
+ },
+ {
+  "id": "w75",
+  "text": "different",
+  "start": 33.94,
+  "end": 34.26
+ },
+ {
+  "id": "w76",
+  "text": "balance",
+  "start": 34.26,
+  "end": 34.82
+ },
+ {
+  "id": "w77",
+  "text": "of",
+  "start": 34.82,
+  "end": 34.98
+ },
+ {
+  "id": "w78",
+  "text": "materials",
+  "start": 34.98,
+  "end": 35.7
+ },
+ {
+  "id": "w79",
+  "text": "than,",
+  "start": 35.86,
+  "end": 36.34
+ },
+ {
+  "id": "w80",
+  "text": "say,",
+  "start": 36.34,
+  "end": 36.74
+ },
+ {
+  "id": "w81",
+  "text": "in",
+  "start": 36.74,
+  "end": 36.9
+ },
+ {
+  "id": "w82",
+  "text": "your",
+  "start": 36.9,
+  "end": 37.06
+ },
+ {
+  "id": "w83",
+  "text": "home",
+  "start": 37.06,
+  "end": 37.38
+ },
+ {
+  "id": "w84",
+  "text": "office",
+  "start": 37.38,
+  "end": 37.7
+ },
+ {
+  "id": "w85",
+  "text": "where",
+  "start": 37.78,
+  "end": 38.02
+ },
+ {
+  "id": "w86",
+  "text": "you",
+  "start": 38.02,
+  "end": 38.18
+ },
+ {
+  "id": "w87",
+  "text": "need",
+  "start": 38.18,
+  "end": 38.42
+ },
+ {
+  "id": "w88",
+  "text": "to",
+  "start": 38.42,
+  "end": 38.66
+ },
+ {
+  "id": "w89",
+  "text": "be",
+  "start": 38.66,
+  "end": 38.9
+ },
+ {
+  "id": "w90",
+  "text": "alert",
+  "start": 38.9,
+  "end": 39.38
+ },
+ {
+  "id": "w91",
+  "text": "and",
+  "start": 39.46,
+  "end": 39.7
+ },
+ {
+  "id": "w92",
+  "text": "productive",
+  "start": 39.7,
+  "end": 40.26
+ },
+ {
+  "id": "w93",
+  "text": "and",
+  "start": 40.34,
+  "end": 40.58
+ },
+ {
+  "id": "w94",
+  "text": "focused.",
+  "start": 40.58,
+  "end": 41.54
+ }
+]
