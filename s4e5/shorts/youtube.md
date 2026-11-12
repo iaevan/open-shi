@@ -4,7 +4,7 @@ Titles, descriptions and pinned comments for the six Shorts (host Andrea Harriso
 
 | # | File | Title | Characters |
 |---|---|---|---|
-| 1 | `S4E5-short1-design-is-not-decor.mp4` | Design Is Not Decor, It's Biology 🧠 | Neurodesign Explained | 59 |
+| 1 | `S4E5-short1-design-is-not-decor.mp4` | Design Is Not Decor, It's Biology 🧠 \| Neurodesign Explained | 59 |
 | 2 | `S4E5-short2-why-some-rooms-stress-you-out.mp4` | Why Beautiful Rooms Can Stress You Out 😰 | 40 |
 | 3 | `S4E5-short3-overstimulated-at-the-family-table.mp4` | Overstimulated at the Family Table? Do This 🎄 | 45 |
 | 4 | `S4E5-short4-make-a-loud-house-quieter.mp4` | Holiday Dinner Too Loud? Fix It With This 🔊 | 43 |
