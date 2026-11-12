@@ -19,9 +19,22 @@ Six vertical Shorts (1080×1920, 30 fps, 31–46 s) cut from **The Art of Gather
 - **Length:** 31–46 s, so completion rate stays high.
 - Left out on purpose: Erica's personal passages (her neurodivergence, social anxiety, wedding), the product plugs, and the Yanni story (charming, but it does not carry a search).
 
-## What changed from S4E4
+## Layout and safe zone
 
-Same engine, new episode: the Season 4 · Episode 5 brand row, the two name chips (ERICA McLAIN · GUEST, ANDREA HARRISON · HOST), 29 more Apple emoji (house, door, DNA, car, speaker, chair…), a tile crop that leaves Erica's hair room at the top, the hook headline capped at 98 px so three lines never reach the first tile, and per-Short bed (80–96 bpm, its own chords and groove).
+Same "Duet Sandwich" idea as S4E4 (both Zoom tiles stacked, the captions between the faces), but fitted to the Reels / Shorts safe zone: **x 64-950** (the right 130 px belong to the like / comment / share buttons) and **y 250-1520** (the top 250 px and the bottom 400 px belong to the app's header, caption and audio bar). Nothing is drawn outside that box except the background.
+
+```
+y  250        progress bar
+y  272-334    brand row (HOPE Chat Live + Season 4 · Episode 5); for the last 3.4 s the "Full episode · link below" pill covers it
+y  350-600    hook headline (3 lines, on screen from frame 0)
+y  616-956    guest tile (Erica)   886 x 340
+y  964-1164   captions + Apple emoji stickers
+y 1172-1512   host tile (Andrea)   886 x 340
+```
+
+The tile crops show **the whole head with room above the hair and below the chin** (the first version cropped Andrea's chin and Erica's hair): host crop y 58-288 and guest crop y 14-244 of the 600 x 338 Zoom tile, full width, both above the Zoom name label, scaled only 1.48x (the S4E4 crops were 1.85x). The push-in on the speaker is 5 % (it was 7.5 %), centred, so it never takes the hair or the chin back out of frame. The name chips (ERICA McLAIN · GUEST, ANDREA HARRISON · HOST) sit at the top right of each tile so the emoji stickers never cover them.
+
+Other changes from S4E4: 29 more Apple emoji (house, door, DNA, car, speaker, chair…), the hook headline capped at 80 px, captions 84 px (hero lines 104 px), and a per-Short bed (80-96 bpm, its own chords and groove).
 
 A few cut points were set by hand where the automatic pause search leaked a syllable (Short 1 started on "…the main thing", Short 3 leaked a "So" and "control for that?"); they are in `tools/defs.py` (`OVERRIDES`, `SKIP_LEAD`). Every finished cut was transcribed again and compared with the transcript (`tools/verify.py`): no leaks, no loss on any first or last word. Caption slips fixed in `tools/words_align.py` ("You can want" → "walk", "intraception" → "interoception").
 

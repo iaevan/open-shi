@@ -20,8 +20,8 @@ import defs  # noqa: E402
 
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 TILE = {"host": (26, 191), "guest": (653, 191)}     # top-left of each Zoom tile in the 1280x720 stream (tiles are 600x338)
-# crop inside the tile (x, y, w, h), 540x227 = the 1000x420 box at 1.85x: tight on the face, above the Zoom name label (starts at y=289)
-CROP = {"host": (65, 37, 540, 227), "guest": (60, 48, 540, 227)}
+# crop inside the tile (x, y, w, h), 600x230 = the 886x340 box at 1.48x: the whole head with room above the hair and below the chin, above the Zoom name label (starts at y~291)
+CROP = {"host": (0, 58, 600, 230), "guest": (0, 14, 600, 230)}
 TARGET_LUFS = -19.0
 VOICE_CHAIN = ("highpass=f=85,afftdn=nr=16:nf=-44:tn=1,"
                "agate=threshold=0.008:ratio=2:range=0.5:attack=15:release=260:knee=4,"
@@ -56,7 +56,7 @@ def prepare(short, overrides=None):
         for name in ("guest", "host"):
             tx, ty = TILE[name]
             cx, cy, cw, ch = CROP[name]
-            vparts.append(f"[{i}:v]fps=30,crop={cw}:{ch}:{tx + cx}:{ty + cy},scale=1000:420:flags=lanczos,unsharp=5:5:0.8,setsar=1,format=yuv420p[{name[0]}{i}]")
+            vparts.append(f"[{i}:v]fps=30,crop={cw}:{ch}:{tx + cx}:{ty + cy},scale=886:340:flags=lanczos,unsharp=5:5:0.8,setsar=1,format=yuv420p[{name[0]}{i}]")
         gain = max(-8.0, min(12.0, TARGET_LUFS - loudness(t["g0"], t["g1"])))
         aparts.append(f"[{i}:a]volume={gain:.2f}dB,afade=t=in:st=0:d=0.03,afade=t=out:st={d - 0.03:.3f}:d=0.03[a{i}]")
         pins_g += f"[g{i}]"

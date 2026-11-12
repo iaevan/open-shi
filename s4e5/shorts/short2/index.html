@@ -7,15 +7,15 @@
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2E0A29; }
-      .tile { position: absolute; left: 40px; width: 1000px; height: 400px; border-radius: 40px; background: #1b0c18; z-index: 2; box-shadow: 0 22px 50px rgba(10, 0, 8, 0.55); transform-origin: 50% 50%; }
+      .tile { position: absolute; left: 64px; width: 886px; height: 340px; border-radius: 40px; background: #1b0c18; z-index: 2; box-shadow: 0 22px 50px rgba(10, 0, 8, 0.55); transform-origin: 50% 50%; }
       .whip { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; }
-      .cam { position: absolute; inset: 0; transform-origin: 50% 42%; }
-      .cam video { position: absolute; left: 0; top: -10px; width: 1000px; height: 420px; object-fit: cover; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam video { position: absolute; left: 0; top: 0; width: 886px; height: 340px; object-fit: cover; }
       .dim { position: absolute; inset: 0; border-radius: 40px; background: rgba(46, 10, 41, 1); opacity: 0; pointer-events: none; }
       .ring { position: absolute; inset: -6px; border-radius: 46px; border: 6px solid #F6F3E9; box-shadow: 0 0 0 4px #B9378D, 0 0 40px 8px rgba(255, 255, 255, 0.35); opacity: 0; pointer-events: none; }
-      .tag { position: absolute; left: 22px; bottom: 20px; height: 48px; padding: 0 20px; border-radius: 24px; background: rgba(46, 10, 41, 0.88); color: #F6F3E9; display: flex; align-items: center;
-             font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.04em; white-space: nowrap; }
-      #bar { position: absolute; left: 40px; top: 52px; width: 1000px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
+      .tag { position: absolute; right: 18px; top: 16px; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(46, 10, 41, 0.88); color: #F6F3E9; display: flex; align-items: center;
+             font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; white-space: nowrap; }
+      #bar { position: absolute; left: 64px; top: 250px; width: 886px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
       #bar-fill { position: absolute; inset: 0; border-radius: 5px; background: #ffffff; transform-origin: 0 50%; transform: scaleX(0); }
       #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 7; pointer-events: none; }
     </style>
@@ -24,7 +24,7 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="43.070" data-width="1080" data-height="1920">
       <div id="backdrop" data-composition-id="backdrop" data-composition-src="compositions/backdrop.html" data-start="0.000" data-duration="43.070" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 0"></div>
       <div id="bar" data-layout-ignore><div id="bar-fill"></div></div>
-      <div id="tG" class="tile" style="top:540px">
+      <div id="tG" class="tile" style="top:616px">
         <div id="whipG" class="whip"><div id="camG" class="cam">
           <video id="v-guest" class="clip" src="assets/guest.mp4" muted playsinline data-start="0" data-duration="43.070" data-track-index="1"></video>
         </div></div>
@@ -32,7 +32,7 @@
         <div id="ringG" class="ring"></div>
         <div class="tag">ERICA McLAIN &middot; GUEST</div>
       </div>
-      <div id="tH" class="tile" style="top:1245px">
+      <div id="tH" class="tile" style="top:1172px">
         <div id="whipH" class="whip"><div id="camH" class="cam">
           <video id="v-host" class="clip" src="assets/host.mp4" muted playsinline data-start="0" data-duration="43.070" data-track-index="5"></video>
         </div></div>
@@ -53,16 +53,16 @@
       const tl = gsap.timeline({ paused: true });
       tl.to("#dimH", { opacity: 0.45, duration: 0.01 }, 0); tl.to("#ringG", { opacity: 1, duration: 0.01 }, 0);
       tl.set("#tH", { scale: 0.965 }, 0);
-      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.075, duration: 12.710, ease: "none", immediateRender: true }, 0.000);
-      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.03, duration: 12.710, ease: "none", immediateRender: true }, 0.000);
-      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.075, duration: 12.260, ease: "none", immediateRender: false }, 12.710);
+      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.05, duration: 12.710, ease: "none", immediateRender: true }, 0.000);
+      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.025, duration: 12.710, ease: "none", immediateRender: true }, 0.000);
+      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.05, duration: 12.260, ease: "none", immediateRender: false }, 12.710);
       tl.fromTo("#whipG", { x: -34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 12.710);
-      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.03, duration: 12.260, ease: "none", immediateRender: false }, 12.710);
+      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.025, duration: 12.260, ease: "none", immediateRender: false }, 12.710);
       tl.fromTo("#whipH", { x: -34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 12.710);
       tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 12.710);
-      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.075, duration: 17.650, ease: "none", immediateRender: false }, 24.970);
+      tl.fromTo("#camG", { scale: 1.0 }, { scale: 1.05, duration: 17.650, ease: "none", immediateRender: false }, 24.970);
       tl.fromTo("#whipG", { x: 34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 24.970);
-      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.03, duration: 17.650, ease: "none", immediateRender: false }, 24.970);
+      tl.fromTo("#camH", { scale: 1.0 }, { scale: 1.025, duration: 17.650, ease: "none", immediateRender: false }, 24.970);
       tl.fromTo("#whipH", { x: 34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 24.970);
       tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 24.970);
       tl.fromTo("#whipG", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 3.320);

@@ -2,9 +2,9 @@
   <style>
     #root { position: absolute; inset: 0; }
     #cap-layer { position: absolute; inset: 0; }
-    .cg { position: absolute; left: 0; width: 1080px; top: 967px; height: 252px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+    .cg { position: absolute; left: 64px; width: 886px; top: 964px; height: 200px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
     .cs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
-    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 1040px; }
+    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 886px; }
     .cw { position: relative; display: inline-block; margin: 0 9px; padding: 0 16px 4px; border-radius: 20px; font-family: "Montserrat", sans-serif; font-weight: 900;
           line-height: 1.12; text-transform: uppercase; letter-spacing: 0.005em; color: #ffffff; text-shadow: 0 4px 16px rgba(30, 0, 26, 0.6); background: rgba(0,0,0,0); }
     .hero .cw { color: #FFAE82; text-shadow: 0 6px 24px rgba(30, 0, 26, 0.7); }
@@ -27,9 +27,9 @@
         el.id = "cg-" + gi;
         var ws = T.slice(g.s, g.e + 1);
         var text = ws.map(function (w) { return w.text; }).join(" ");
-        var base = g.hero ? 124 : 100;
+        var base = g.hero ? 104 : 84;
         var rows = [ws];
-        if (fit(text, base, 1010) < (g.hero ? 92 : 78) && ws.length > 1) {   // too long for one big line: balance two lines
+        if (fit(text, base, 880) < (g.hero ? 78 : 66) && ws.length > 1) {   // too long for one big line: balance two lines
           var best = 1, bestd = 1e9;
           for (var c = 1; c < ws.length; c++) {
             var l1 = ws.slice(0, c).map(function (w) { return w.text; }).join(" "), l2 = ws.slice(c).map(function (w) { return w.text; }).join(" ");
@@ -38,7 +38,7 @@
           }
           rows = [ws.slice(0, best), ws.slice(best)];
         }
-        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 1010); }));
+        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 880); }));
         var holder = document.createElement("div");
         holder.className = "cs";
         holder.id = "cl-" + gi;

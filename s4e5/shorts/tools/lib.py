@@ -1,9 +1,13 @@
 """HyperFrames scenes for the S4E5 Shorts (1080x1920): the "Duet Sandwich" layout.
 
-    guest tile (Michelle)          y  540-940   the speaker lights up, the listener dims
-    caption block                  y  955-1230  karaoke words, hero lines, Apple emoji stickers
-    host tile (Cheryl)             y 1245-1645
-    hook headline                  y  205-520   on screen from frame 0 (frame 0 is the cover)
+    brand row                      y  272-334   (the end pill covers it for the last 3.4 s)
+    hook headline                  y  350-600   on screen from frame 0 (frame 0 is the cover)
+    guest tile (Erica)             y  616-956   the speaker lights up, the listener dims
+    caption block                  y  964-1164  karaoke words, hero lines, Apple emoji stickers
+    host tile (Andrea)             y 1172-1512
+
+Everything sits inside the Reels / Shorts safe zone: x 64-950 (the right 130 px belong to the like / comment / share buttons), y 250-1520
+(the top 250 px and the bottom 400 px belong to the app's own header, caption and audio bar).
 
 Why this layout: the Zoom footage is two 16:9 tiles. Stacking them uses every pixel of the vertical frame, keeps the conversation
 visible (the listener's reactions are content), and puts the captions between the faces, at the centre of attention. The older Shorts
@@ -24,10 +28,11 @@ PEACH = "#FFAE82"
 GOLD = "#C39540"
 AQUA = "#59BFD8"
 
-TILE_X, TILE_W, TILE_H = 40, 1000, 400
-GUEST_Y, HOST_Y = 540, 1245
-CAP_Y, CAP_H = 955, 275
-HOOK_Y = 205
+TILE_X, TILE_W, TILE_H = 64, 886, 340
+GUEST_Y, HOST_Y = 616, 1172
+CAP_Y, CAP_H = 964, 200
+HOOK_Y = 350
+BRAND_Y = 272
 
 
 def tpl(s, **kw):
@@ -104,14 +109,14 @@ def write_hook(cfg, out):
     page = tpl("""<template>
   <style>
     #root { position: absolute; inset: 0; }
-    #brand { position: absolute; left: 40px; top: 116px; width: 1000px; height: 84px; display: flex; align-items: center; gap: 16px; }
-    #pill { width: 292px; height: 84px; border-radius: 22px; background: __CREAM__; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
-    #pill img { width: 262px; height: auto; }
-    #ep { flex: 1; height: 84px; border-radius: 22px; background: rgba(91, 19, 78, 0.9); padding: 0 24px; display: flex; flex-direction: column; justify-content: center;
+    #brand { position: absolute; left: 64px; top: 272px; width: 886px; height: 62px; display: flex; align-items: center; gap: 14px; }
+    #pill { width: 232px; height: 62px; border-radius: 18px; background: __CREAM__; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #pill img { width: 206px; height: auto; }
+    #ep { flex: 1; height: 62px; border-radius: 18px; background: rgba(91, 19, 78, 0.9); padding: 0 20px; display: flex; flex-direction: column; justify-content: center;
           font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
-    #ep .l1 { font-size: 28px; color: __CREAM__; }
-    #ep .l2 { font-size: 28px; color: __PEACH__; }
-    #hook { position: absolute; left: 40px; top: __HY__px; width: 1000px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    #ep .l1 { font-size: 22px; line-height: 1.15; color: __CREAM__; }
+    #ep .l2 { font-size: 22px; line-height: 1.15; color: __PEACH__; }
+    #hook { position: absolute; left: 64px; top: __HY__px; width: 886px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
     .hrow { display: flex; align-items: center; gap: 0 22px; white-space: nowrap; }
     .hw { font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.005em; line-height: 1.04; display: inline-block;
           text-shadow: 0 6px 22px rgba(30, 0, 26, 0.55); }
@@ -135,10 +140,10 @@ def write_hook(cfg, out):
       // Montserrat 900 capitals average ~0.80 em, a space ~0.30 em (an estimate, so it does not depend on the font having loaded)
       function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp); }
       var LINES = __LINES_JSON__;
-      var size = 98;
+      var size = 80;
       LINES.forEach(function (words) {
-        var s = 98;
-        for (; s > 60; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 980) break; }
+        var s = 80;
+        for (; s > 60; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 870) break; }
         size = Math.min(size, s);
       });
       document.querySelectorAll(".hw").forEach(function (el) { el.style.fontSize = size + "px"; });
@@ -205,9 +210,9 @@ def write_captions(cfg, out):
   <style>
     #root { position: absolute; inset: 0; }
     #cap-layer { position: absolute; inset: 0; }
-    .cg { position: absolute; left: 0; width: 1080px; top: __TOP__px; height: __HGT__px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+    .cg { position: absolute; left: 64px; width: 886px; top: __TOP__px; height: __HGT__px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
     .cs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
-    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 1040px; }
+    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 886px; }
     .cw { position: relative; display: inline-block; margin: 0 9px; padding: 0 16px 4px; border-radius: 20px; font-family: "Montserrat", sans-serif; font-weight: 900;
           line-height: 1.12; text-transform: uppercase; letter-spacing: 0.005em; color: #ffffff; text-shadow: 0 4px 16px rgba(30, 0, 26, 0.6); background: rgba(0,0,0,0); }
     .hero .cw { color: __ACCENT__; text-shadow: 0 6px 24px rgba(30, 0, 26, 0.7); }
@@ -230,9 +235,9 @@ def write_captions(cfg, out):
         el.id = "cg-" + gi;
         var ws = T.slice(g.s, g.e + 1);
         var text = ws.map(function (w) { return w.text; }).join(" ");
-        var base = g.hero ? 124 : 100;
+        var base = g.hero ? 104 : 84;
         var rows = [ws];
-        if (fit(text, base, 1010) < (g.hero ? 92 : 78) && ws.length > 1) {   // too long for one big line: balance two lines
+        if (fit(text, base, 880) < (g.hero ? 78 : 66) && ws.length > 1) {   // too long for one big line: balance two lines
           var best = 1, bestd = 1e9;
           for (var c = 1; c < ws.length; c++) {
             var l1 = ws.slice(0, c).map(function (w) { return w.text; }).join(" "), l2 = ws.slice(c).map(function (w) { return w.text; }).join(" ");
@@ -241,7 +246,7 @@ def write_captions(cfg, out):
           }
           rows = [ws.slice(0, best), ws.slice(best)];
         }
-        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 1010); }));
+        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 880); }));
         var holder = document.createElement("div");
         holder.className = "cs";
         holder.id = "cl-" + gi;
@@ -285,14 +290,14 @@ def write_captions(cfg, out):
     })();
   </script>
 </template>
-""", TOP=CAP_Y + 12, HGT=252, ACCENT=cfg["accent"], COLOR=cfg["color"], TRANSCRIPT=transcript, GROUPS=groups_js)
+""", TOP=CAP_Y, HGT=CAP_H, ACCENT=cfg["accent"], COLOR=cfg["color"], TRANSCRIPT=transcript, GROUPS=groups_js)
     open(os.path.join(out, "compositions", "captions.html"), "w").write(page)
 
 
 # ------------------------------------------------------------------------------------------------------------------ emoji stickers
 SLOTS = {   # centre x, y: they straddle the caption block's edges so they overlap the tiles a little, like stickers on a call
-    "tl": (130, CAP_Y - 14), "tr": (950, CAP_Y - 14), "bl": (130, CAP_Y + CAP_H + 14), "br": (950, CAP_Y + CAP_H + 14),
-    "cl": (95, CAP_Y + 138), "cr": (985, CAP_Y + 138),
+    "tl": (136, CAP_Y - 6), "tr": (878, CAP_Y - 6), "bl": (136, CAP_Y + CAP_H + 6), "br": (878, CAP_Y + CAP_H + 6),
+    "cl": (110, CAP_Y + CAP_H // 2), "cr": (904, CAP_Y + CAP_H // 2),
 }
 
 
@@ -337,9 +342,9 @@ def write_cta(cfg, out):
     page = tpl("""<template>
   <style>
     #root { position: absolute; inset: 0; }
-    #cta { position: absolute; left: 90px; top: 1672px; width: 900px; height: 96px; border-radius: 48px; background: __CREAM__; display: flex; align-items: center; justify-content: center; gap: 16px;
-           font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 0.03em; color: __PLUM__; text-transform: uppercase; box-shadow: 0 14px 34px rgba(0,0,0,0.4); opacity: 0; }
-    #cta img { height: 52px; width: auto; }
+    #cta { position: absolute; left: 64px; top: 272px; width: 886px; height: 62px; border-radius: 18px; background: __CREAM__; display: flex; align-items: center; justify-content: center; gap: 16px;
+           font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 25px; letter-spacing: 0.03em; color: __PLUM__; text-transform: uppercase; box-shadow: 0 14px 34px rgba(0,0,0,0.4); opacity: 0; }
+    #cta img { height: 38px; width: auto; }
     #cta b { color: __COLOR__; }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
@@ -347,7 +352,7 @@ def write_cta(cfg, out):
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#cta", { opacity: 0, y: 90, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, __T0__);
+    tl.fromTo("#cta", { opacity: 0, y: -40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, __T0__);
     tl.to("#cta", { scale: 1.04, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, __T1__);
     window.__timelines["cta"] = tl;
   </script>
@@ -376,7 +381,7 @@ def write_index(cfg, out):
             js.append(f'tl.to("#t{act}", {{ scale: 1, duration: 0.3, ease: "back.out(2)" }}, {m0:.3f}); tl.to("#t{ina}", {{ scale: 0.965, duration: 0.3, ease: "power2.out" }}, {m0:.3f});')
         prev_who = who
         for tile in ("G", "H"):
-            js.append(f'tl.fromTo("#cam{tile}", {{ scale: 1.0 }}, {{ scale: {1.075 if tile == act else 1.03}, duration: {m1 - m0:.3f}, ease: "none", immediateRender: {"true" if i == 0 else "false"} }}, {m0:.3f});')
+            js.append(f'tl.fromTo("#cam{tile}", {{ scale: 1.0 }}, {{ scale: {1.05 if tile == act else 1.025}, duration: {m1 - m0:.3f}, ease: "none", immediateRender: {"true" if i == 0 else "false"} }}, {m0:.3f});')
             if i:
                 js.append(f'tl.fromTo("#whip{tile}", {{ x: {-34 if i % 2 else 34}, scale: 1.09 }}, {{ x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }}, {m0:.3f});')
         if i:
@@ -413,13 +418,13 @@ def write_index(cfg, out):
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: __DEEP__; }
       .tile { position: absolute; left: __TX__px; width: __TW__px; height: __TH__px; border-radius: 40px; background: #1b0c18; z-index: 2; box-shadow: 0 22px 50px rgba(10, 0, 8, 0.55); transform-origin: 50% 50%; }
       .whip { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; }
-      .cam { position: absolute; inset: 0; transform-origin: 50% 42%; }
-      .cam video { position: absolute; left: 0; top: -10px; width: __TW__px; height: 420px; object-fit: cover; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .cam video { position: absolute; left: 0; top: 0; width: __TW__px; height: __TH__px; object-fit: cover; }
       .dim { position: absolute; inset: 0; border-radius: 40px; background: rgba(46, 10, 41, 1); opacity: 0; pointer-events: none; }
       .ring { position: absolute; inset: -6px; border-radius: 46px; border: 6px solid __CREAM__; box-shadow: 0 0 0 4px __COLOR__, 0 0 40px 8px rgba(255, 255, 255, 0.35); opacity: 0; pointer-events: none; }
-      .tag { position: absolute; left: 22px; bottom: 20px; height: 48px; padding: 0 20px; border-radius: 24px; background: rgba(46, 10, 41, 0.88); color: __CREAM__; display: flex; align-items: center;
-             font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.04em; white-space: nowrap; }
-      #bar { position: absolute; left: 40px; top: 52px; width: 1000px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
+      .tag { position: absolute; right: 18px; top: 16px; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(46, 10, 41, 0.88); color: __CREAM__; display: flex; align-items: center;
+             font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; white-space: nowrap; }
+      #bar { position: absolute; left: 64px; top: 250px; width: 886px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
       #bar-fill { position: absolute; inset: 0; border-radius: 5px; background: #ffffff; transform-origin: 0 50%; transform: scaleX(0); }
       #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 7; pointer-events: none; }
     </style>

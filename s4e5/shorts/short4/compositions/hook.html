@@ -1,14 +1,14 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #brand { position: absolute; left: 40px; top: 116px; width: 1000px; height: 84px; display: flex; align-items: center; gap: 16px; }
-    #pill { width: 292px; height: 84px; border-radius: 22px; background: #F6F3E9; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
-    #pill img { width: 262px; height: auto; }
-    #ep { flex: 1; height: 84px; border-radius: 22px; background: rgba(91, 19, 78, 0.9); padding: 0 24px; display: flex; flex-direction: column; justify-content: center;
+    #brand { position: absolute; left: 64px; top: 272px; width: 886px; height: 62px; display: flex; align-items: center; gap: 14px; }
+    #pill { width: 232px; height: 62px; border-radius: 18px; background: #F6F3E9; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #pill img { width: 206px; height: auto; }
+    #ep { flex: 1; height: 62px; border-radius: 18px; background: rgba(91, 19, 78, 0.9); padding: 0 20px; display: flex; flex-direction: column; justify-content: center;
           font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
-    #ep .l1 { font-size: 28px; color: #F6F3E9; }
-    #ep .l2 { font-size: 28px; color: #FFAE82; }
-    #hook { position: absolute; left: 40px; top: 205px; width: 1000px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    #ep .l1 { font-size: 22px; line-height: 1.15; color: #F6F3E9; }
+    #ep .l2 { font-size: 22px; line-height: 1.15; color: #FFAE82; }
+    #hook { position: absolute; left: 64px; top: 350px; width: 886px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
     .hrow { display: flex; align-items: center; gap: 0 22px; white-space: nowrap; }
     .hw { font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.005em; line-height: 1.04; display: inline-block;
           text-shadow: 0 6px 22px rgba(30, 0, 26, 0.55); }
@@ -34,10 +34,10 @@
       // Montserrat 900 capitals average ~0.80 em, a space ~0.30 em (an estimate, so it does not depend on the font having loaded)
       function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp); }
       var LINES = [["HOLIDAY DINNER"], ["TOO LOUD?"], ["DO THIS", "WW"]];
-      var size = 98;
+      var size = 80;
       LINES.forEach(function (words) {
-        var s = 98;
-        for (; s > 60; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 980) break; }
+        var s = 80;
+        for (; s > 60; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 870) break; }
         size = Math.min(size, s);
       });
       document.querySelectorAll(".hw").forEach(function (el) { el.style.fontSize = size + "px"; });
