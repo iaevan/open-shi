@@ -21,6 +21,8 @@ ffmpeg -v error -y -i "$EP/parts/A.mp4" -i "$EP/mix_A.wav" -map 0:v -map 1:a -c:
 ffmpeg -v error -y -i "$EP/video_B.mp4" -i "$EP/mix_B.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest "$EP/partB.mp4"
 # the series stings, exactly as delivered in the Drive 'Intro and Outro' folder, re-encoded to match the parts so the four can be joined without re-encoding the episode
 for s in intro outro; do ffmpeg -v error -y -i "$EP/sting_drive/ICONIC_HerStory_${s}_16x9.mp4" $ENC -c:a aac -b:a 256k -ar 48000 -ac 2 "$EP/sting_$s.mp4"; done
-printf "file '%s'\n" "$EP/partA.mp4" "$EP/sting_intro.mp4" "$EP/partB.mp4" "$EP/sting_outro.mp4" > "$EP/parts/final.txt"
+# ICONIC_ORDER=intro_first (default): intro sting, cold open, chapters+credits, outro sting.  ICONIC_ORDER=cold_open_first: cold open, intro sting, chapters, outro
+if [ "${ICONIC_ORDER:-intro_first}" = "cold_open_first" ]; then L=("$EP/partA.mp4" "$EP/sting_intro.mp4" "$EP/partB.mp4" "$EP/sting_outro.mp4"); else L=("$EP/sting_intro.mp4" "$EP/partA.mp4" "$EP/partB.mp4" "$EP/sting_outro.mp4"); fi
+printf "file '%s'\n" "${L[@]}" > "$EP/parts/final.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$EP/parts/final.txt" -c copy -movflags +faststart "$OUT/$NAME.mp4"
 echo "done -> $OUT/$NAME.mp4"

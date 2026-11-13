@@ -31,3 +31,9 @@ class Words:
         """end time of the last word of `phrase` (start of the following word, or +0.35 s)"""
         t, i = self.find(phrase, skip, peek=True); n = len([x for x in phrase.split() if norm(x)]); j = i + n
         return self.w[j][0] if j < len(self.w) else self.w[-1][0] + .35
+
+# order of the finished film: "intro_first" = intro sting, cold open, chapters, credits, outro sting (default);  "cold_open_first" = cold open, intro sting, chapters, credits, outro
+ORDER = os.environ.get("ICONIC_ORDER", "intro_first")
+def film_starts(a_dur, i_dur):
+    """(film time where part A starts, where part B starts)"""
+    return (i_dur, i_dur + a_dur) if ORDER == "intro_first" else (0.0, a_dur + i_dur)

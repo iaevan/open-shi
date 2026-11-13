@@ -4,7 +4,7 @@ The words are machine-transcribed (Parakeet) and then corrected with the list be
 and must be proof-read against the script before upload. The sting parts (intro/outro) carry no speech, so they have no cues."""
 import json, os, re, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from e2common import EP, LEAD, norm
+from e2common import EP, LEAD, norm, film_starts
 
 BRK = "|"      # forced cue break after this token
 # normalized phrase -> replacement text (tokens after the first are consumed; trailing punctuation of the last consumed word is kept)
@@ -123,7 +123,7 @@ def main():
     for k, v in zip(sys.argv, sys.argv[1:]):
         if k == "--a-dur": a_dur = float(v)
         if k == "--intro-dur": i_dur = float(v)
-    offA = LEAD["A"]; offB = a_dur + i_dur + LEAD["B"]
+    a0, b0 = film_starts(a_dur, i_dur); offA = a0 + LEAD["A"]; offB = b0 + LEAD["B"]
     allc = []
     for part, off in (("intro", offA), ("full", offB)):
         d = json.load(open(f"{EP}/asr_{part}.json")); words = [(t, x) for s in d["segments"] for t, x in s["words"] if norm(x)]
@@ -131,7 +131,7 @@ def main():
     srt = "".join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(allc, 1))
     vtt = "WEBVTT\n\n" + "".join(f"{ts(a, True)} --> {ts(b, True)}\n{t}\n\n" for a, b, t in allc)
     open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.srt", "w").write(srt); open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.vtt", "w").write(vtt)
-    base = a_dur + i_dur; ch = [(0.0, "Why Viola Davis")]          # (the 8 s intro sting stays inside the first chapter: YouTube chapters must be >= 10 s)
+    base = b0; ch = [(0.0, "Why Viola Davis")]          # (the 8 s intro sting stays inside the first chapter: YouTube chapters must be >= 10 s)
     for s in TB["shots"]:
         if s.get("k") == "chap": ch.append((base + s["t0"], s["title"]))
         if s.get("k") == "credits": ch.append((base + s["t0"], "Credits"))

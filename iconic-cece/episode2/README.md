@@ -12,8 +12,8 @@
 
 | Time | Section |
 |---|---|
-| 0:00 | **Cold open**: Cheryl's intro recording ("What does it mean to be seen?…"), ending on "…the story of Viola Davis" |
-| 2:31 | **Series intro sting** (from the Drive folder; the vocal version of the theme) |
+| 0:00 | **Series intro sting** (the 16:9 file from the Drive *Intro and Outro* folder, unchanged; the vocal version of the theme) |
+| 0:09 | **Cold open**: Cheryl's intro recording ("What does it mean to be seen?…"), ending on "…the story of Viola Davis" |
 | 2:39 | **A Dream Beyond Circumstance**: born August 11, 1965, in St. Matthews, South Carolina; Central Falls; *Finding Me* |
 | 4:53 | **Discovering Her Gift**: Rhode Island College, Juilliard, August Wilson, two Tonys |
 | 7:04 | **Becoming Unforgettable**: *Antwone Fisher*, *Doubt*, *The Help* |
@@ -32,7 +32,7 @@ The two recordings are used exactly as Cheryl delivered them. **Her recording is
 * **Voice:** `Viola_Davis_Intro.mp3` (cold open, 2:29) and `Viola_Davis_Full.mp3` (the eight chapters, 18:12), cleaned with a high-pass, EQ, compressor and limiter and levelled to −20.5 dB active RMS. Nothing is synthesised and no ElevenLabs/Higgsfield credits were used.
 * **Words drive the picture:** every recording was transcribed with speech recognition (`tools/asr_long.py`, Parakeet) to get a start time for every word. Every shot, chapter card, lower-third, quote and word-stack in `tools/story.py` is anchored to a phrase of the narration (`Words.find`), so cuts land on the spoken word instead of on fixed timestamps. `tools/plan2.py` resolves the anchors into `timeline_A/B.json`.
 * **Picture:** `tools/render2.py` composites each frame: contain-over-blurred-plum or full-bleed photo, a slow Ken Burns move toward a hand-set face focus, dissolves, filmic grade, vignette and grain, plus HOPE-branded cards and overlays. Small archival photos are denoised before they are enlarged and their zoom is capped; any photo that would stay on screen longer than ~10 s is split at a pause and cut to a companion photo. The ICONIC | HER STORY logo sits quietly in the bottom-right corner of every photo shot. Rendered in four parallel parts.
-* **Stings:** the intro and outro are the 16:9 MP4s from the Drive folder (byte-identical to `renders/stings/`), re-encoded once so that the four parts can be joined without re-encoding the episode. Order: cold open → intro sting → chapters → credits card → outro sting. HOPE appears in both stings ("Presented by HOPE"), on the credits card and on the thumbnail.
+* **Stings:** the intro and outro are the 16:9 MP4s from the Drive folder (byte-identical to `renders/stings/`), re-encoded once so that the four parts can be joined without re-encoding the episode. Order: intro sting → cold open → chapters → credits card → outro sting (set `ICONIC_ORDER=cold_open_first` when rebuilding to play the cold open before the intro instead). HOPE appears in both stings ("Presented by HOPE"), on the credits card and on the thumbnail.
 * **Score:** the official series track *She Is Unapologetically Iconic*. The vocal version plays in the intro sting, the instrumental version underneath the narration (looped with 3 s equal-power crossfades, −17.5 dB under speech, −6 dB when free) and ends on the song's own ending (eased down 3 dB over the credits so the closing chord stays under 0 dBTP after AAC encoding); the outro sting carries its own instrumental. A few quiet synthesised whooshes, hits and chimes mark the chapter and award cards. Two-pass loudness normalisation to −14 LUFS.
 * **No generated imagery.** Every picture is one of the 36 supplied photographs; all type, cards and graphics are drawn in code from the HOPE brand kit.
 
