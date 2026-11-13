@@ -6,7 +6,7 @@
 **Final file:** `renders/ICONIC-Her-Story-E02-Viola-Davis.mp4` (620 MB, H.264 ≈ 3.9 Mbps, AAC 256 kbps, **−14.0 LUFS**, LRA 3.4 LU, true peak −1.3 dBTP)
 **Also here:** `episode2/captions/*.srt|vtt` (auto-generated, see below), `renders/ep2_thumbnail_A.jpg` (1280×720; B and C are alternates), `episode2/youtube.md` (title, description, chapters), `episode2/storyboard.md` (every shot and overlay with its anchor word).
 
-> Videos are git-ignored in this repo (they live on Google Drive), so the MP4 is delivered from the session, not committed.
+> Videos are git-ignored in this repo, so the MP4 is delivered from the session, not committed. The thumbnails, captions and `youtube.md` are also in the private Drive folder *ICONIC - Her Story · Episode 2 (Viola Davis) · Renders* (next to the brand kit). The Drive connector refuses uploads over 10 MB, so the 1080p master has to be moved to Drive by hand.
 
 ## The film
 
