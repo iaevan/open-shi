@@ -1,0 +1,33 @@
+"""Shared paths, helpers and word-timing lookup for the Episode Two (Viola Davis) builder."""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+from common import *            # palette, fonts (PF/PFI/MS/MM/MB), draw_tracked, text_w, W/H/FPS  (Episode One's helpers)
+EP = f"{WORK}/ep2"             # downloaded assets + outputs live under $ICONIC_WORK/ep2
+PH = f"{EP}/ph"                # photos: RGB PNGs, screenshot margins cropped
+AUD_A, AUD_B = f"{EP}/audio/Viola_Davis_Intro.mp3", f"{EP}/audio/Viola_Davis_Full.mp3"
+LEAD = dict(A=0.6, B=0.8)      # seconds of picture + music before the first spoken word
+TAIL = dict(A=1.2, B=2.4)      # and after the last one
+
+def pid(p): return f"IMG_54{p}" if p[0] == "0" else f"IMG_53{p}"      # ids in story.py: 67..99 = IMG_5367..5399,  00..03 = IMG_5400..5403
+
+def norm(w): return re.sub(r"[^a-z0-9']+", "", w.lower().replace("’", "'"))
+class Words:
+    """ASR words of one narration file; anchors are resolved in reading order (a moving cursor) so repeated phrases stay unambiguous."""
+    def __init__(self, path):
+        d = json.load(open(path)); self.dur = d["duration"]
+        self.w = [(t, norm(x)) for s in d["segments"] for t, x in s["words"] if norm(x)]; self.cur = 0
+    def find(self, phrase, skip=0, peek=False):
+        p = [norm(x) for x in phrase.split() if norm(x)]; n = len(p); hits = 0
+        for i in range(self.cur, len(self.w) - n + 1):
+            if [self.w[i + j][1] for j in range(n)] == p:
+                if hits == skip:
+                    if not peek: self.cur = i
+                    return self.w[i][0], i
+                hits += 1
+        raise KeyError(f"anchor not found after word {self.cur}: {phrase!r}")
+    def t(self, phrase, skip=0, peek=False): return self.find(phrase, skip, peek)[0]
+    def end(self, phrase, skip=0):
+        """end time of the last word of `phrase` (start of the following word, or +0.35 s)"""
+        t, i = self.find(phrase, skip, peek=True); n = len([x for x in phrase.split() if norm(x)]); j = i + n
+        return self.w[j][0] if j < len(self.w) else self.w[-1][0] + .35

@@ -1,0 +1,143 @@
+"""Episode Two captions (SRT + WebVTT) and YouTube chapter list, from the ASR word timings of Cheryl's two recordings.
+usage: python3 make_captions.py <out_dir> [--a-dur S --intro-dur S]      (offsets default to the values in the timelines / stings)
+The words are machine-transcribed (Parakeet) and then corrected with the list below (names, titles, numbers); they are AUTO-GENERATED
+and must be proof-read against the script before upload. The sting parts (intro/outro) carry no speech, so they have no cues."""
+import json, os, re, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from e2common import EP, LEAD, norm
+
+BRK = "|"      # forced cue break after this token
+# normalized phrase -> replacement text (tokens after the first are consumed; trailing punctuation of the last consumed word is kept)
+PH = {
+    "the power of being seen": "The Power of Being Seen" + BRK, "a dream beyond circumstance": "A Dream Beyond Circumstance" + BRK,
+    "discovering her gift": "Discovering Her Gift" + BRK, "becoming unforgetable": "Becoming Unforgettable" + BRK,
+    "a woman who changed the room": "A Woman Who Changed the Room" + BRK, "building her own table": "Building Her Own Table" + BRK,
+    "the woman beyond the awards": "The Woman Beyond the Awards" + BRK,
+    "saint matthews": "St. Matthews", "sou carolina": "South Carolina", "august eleventh": "August 11",
+    "nineteen sixty five": "1965", "two thousand two": "2002", "two thousand eight": "2008", "twenty eleven": "2011",
+    "twenty fourteen": "2014", "twenty sixteen": "2016", "twenty twenty two": "2022", "headley the so": "Hedley II",
+    "ruby d": "Ruby Dee", "antoine fisher": "Antwone Fisher", "story telling": "storytelling", "to day": "today",
+    "self acceptance": "self-acceptance", "finding me viola": ("Finding Me,", "Viola"), "this is iconic her story": "This is ICONIC: Her Story", "finding me in": ("Finding Me." + BRK, "In"),
+}
+WORD = {"antoine": "Antwone Fisher", "tenin": "Tennon", "tennin": "Tennon", "tenan": "Tennon", "abeline": "Aibileen", "naniska": "Nanisca", "maxon": "Maxson",
+        "juvie": "JuVee", "misses": "Mrs.", "doubt": "Doubt", "fences": "Fences", "viola": "Viola", "seen": "seen", "august": "August",
+        "sixty": "sixty", "black": "Black", "unforgetable": "Unforgettable", "juilliard": "Juilliard",
+        "oscar": "Oscar", "emmy": "Emmy", "grammy": "Grammy", "tony": "Tony", "egot": "EGOT", "hollywood": "Hollywood", "meryl": "Meryl"}
+# title-cased phrases where the lower-case ASR needs the capitals back (only where the narration is naming the work)
+TITLES = [("how to get away with murder", "How to Get Away with Murder"), ("the woman king", "The Woman King"), ("the help", "The Help"),
+          ("finding me", "Finding Me"), ("king hedley ii", "King Hedley II"), ("in doubt", "in Doubt"), ("for fences", "for Fences")]
+
+def split_punct(tok):
+    m = re.match(r"^(.*?)([.,?!;:]*)$", tok); return m.group(1), m.group(2)
+
+def fix_words(words):
+    """words: [(t, token)] -> [(t, text)] with names/numbers/titles corrected"""
+    out = []; i = 0; n = len(words)
+    keys = sorted(PH, key=lambda k: -len(k.split()))
+    while i < n:
+        hit = False
+        for k in keys:
+            kt = k.split(); m = len(kt)
+            if i + m <= n and [norm(words[i + j][1]) for j in range(m)] == [norm(x) for x in kt]:
+                last = words[i + m - 1][1]; _, punct = split_punct(last); rep = PH[k]
+                if isinstance(rep, tuple):                                   # several output tokens, shared start time
+                    for r in rep: out.append((words[i][0], r))
+                else:
+                    force = rep.endswith(BRK); rep = rep.rstrip(BRK) + (punct if punct else ("." if force else ""))
+                    out.append((words[i][0], (BRK if force else "") + rep + (BRK if force else "")))        # headings break the cue before and after
+                i += m; hit = True; break
+        if hit: continue
+        t, w = words[i]; base, punct = split_punct(w); nb = norm(base)
+        if nb == "antoine" and i + 1 < n and norm(words[i + 1][1]) == "there" and not punct: punct = "."      # the ASR drops 'Fisher' + the full stop here
+        if nb in WORD and w.lower() != WORD[nb].lower(): base = WORD[nb]
+        elif nb in ("viola", "davis", "meryl", "streep", "cicely", "tyson", "juilliard", "rhode", "island", "central", "falls", "carolina", "new", "york", "city",
+                    "academy", "award", "primetime", "emmy", "lilac", "annalise", "keating", "rose", "eva", "may", "fisher", "miller", "clark", "wilson", "julius",
+                    "august", "wilson's", "viola's", "davis's", "hollywood", "tony", "tonys", "oscar", "grammy", "iconic", "hope", "rhode") and base[:1].islower():
+            base = base[:1].upper() + base[1:]
+        out.append((t, base + punct)); i += 1
+    # title capitalisation passes on the joined text are cheap and safe because a replacement is applied token-wise afterwards
+    return out
+
+def tidy(text):
+    text = re.sub(r"\bBlack\b", "Black", text)
+    for a, b in TITLES: text = re.sub(r"\b" + re.escape(a) + r"\b", b, text, flags=re.I) if a in text.lower() else text
+    text = re.sub(r"\bblack\b", "Black", text)                                   # 'Black' capitalised (women, actresses, ...)
+    text = re.sub(r"\bAcademy award\b", "Academy Award", text); text = re.sub(r"\bTony award\b", "Tony Award", text)
+    text = re.sub(r"\bPrimetime emmy award\b", "Primetime Emmy Award", text, flags=re.I)
+    text = re.sub(r"\bmemoir, Finding Me\b", "memoir, Finding Me", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+def cues(words, off, maxc=76, maxd=5.2, tail=.5):
+    """greedy cue builder: break at sentence end / long pause / forced break / length; prefer clause breaks near the limit"""
+    toks = fix_words(words); out = []; cur = []
+    def end_of(i):  # end time of token i
+        return min(toks[i + 1][0], toks[i][0] + tail) if i + 1 < len(toks) else toks[i][0] + tail
+    def flush(a, b):
+        seg = toks[a:b]
+        if not seg: return
+        txt = " ".join(x[1].strip(BRK) for x in seg); txt = tidy(txt)
+        t0 = seg[0][0]; t1 = end_of(b - 1)
+        out.append([t0 + off, t1 + off, txt])
+    start = 0; i = 0
+    while i < len(toks):
+        if toks[i][1].startswith(BRK) and i > start: flush(start, i); start = i
+        t, w = toks[i]; txt_len = len(" ".join(x[1] for x in toks[start:i + 1])); dur = end_of(i) - toks[start][0]
+        nxt_gap = (toks[i + 1][0] - end_of(i)) if i + 1 < len(toks) else 9
+        endsent = bool(re.search(r"[.?!]$", w.strip(BRK))) or w.endswith(BRK)
+        if (endsent and txt_len > 8) or w.endswith(BRK) or nxt_gap > .3 and txt_len > 22 or txt_len > maxc or dur > maxd:
+            if (txt_len > maxc or dur > maxd) and i > start:           # too long: back up to the last clause break
+                j = i
+                while j > start and not re.search(r"[,;:]$", toks[j - 1][1]): j -= 1
+                if j - start >= 3: i = j - 1
+                elif i > start: i -= 1
+            flush(start, i + 1); start = i + 1
+        i += 1
+    flush(start, len(toks))
+    # break each cue into <=2 balanced lines of ~42 characters
+    for c in out:
+        t = c[2]
+        if len(t) > 42:
+            words_ = t.split(" "); best = None
+            for k in range(1, len(words_)):
+                a, b = " ".join(words_[:k]), " ".join(words_[k:]); sc = abs(len(a) - len(b)) + (0 if re.search(r"[,;:.]$", a) else 6)
+                if best is None or sc < best[0]: best = (sc, a, b)
+            c[2] = best[1] + "\n" + best[2]
+    # no gaps shorter than 80 ms between consecutive cues, min duration 0.9 s
+    for k, c in enumerate(out):
+        if c[1] - c[0] < .9: c[1] = c[0] + .9
+        if k + 1 < len(out) and out[k + 1][0] < c[1]: c[1] = max(c[0] + .5, out[k + 1][0] - .04)
+    return out
+
+def ts(t, vtt=False):
+    ms = round(t * 1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d}{'.' if vtt else ','}{ms:03d}"
+
+def dur(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip())
+
+def main():
+    outd = sys.argv[1]; os.makedirs(outd, exist_ok=True)
+    TA = json.load(open(f"{EP}/timeline_A.json")); TB = json.load(open(f"{EP}/timeline_B.json"))
+    pa = f"{EP}/partA.mp4"; si = f"{EP}/sting_intro.mp4"
+    a_dur = dur(pa) if os.path.exists(pa) else TA["duration"]; i_dur = dur(si) if os.path.exists(si) else 8.4
+    for k, v in zip(sys.argv, sys.argv[1:]):
+        if k == "--a-dur": a_dur = float(v)
+        if k == "--intro-dur": i_dur = float(v)
+    offA = LEAD["A"]; offB = a_dur + i_dur + LEAD["B"]
+    allc = []
+    for part, off in (("intro", offA), ("full", offB)):
+        d = json.load(open(f"{EP}/asr_{part}.json")); words = [(t, x) for s in d["segments"] for t, x in s["words"] if norm(x)]
+        allc += cues(words, off)
+    srt = "".join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(allc, 1))
+    vtt = "WEBVTT\n\n" + "".join(f"{ts(a, True)} --> {ts(b, True)}\n{t}\n\n" for a, b, t in allc)
+    open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.srt", "w").write(srt); open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.vtt", "w").write(vtt)
+    base = a_dur + i_dur; ch = [(0.0, "Why Viola Davis"), (a_dur, "ICONIC: Her Story")]
+    for s in TB["shots"]:
+        if s.get("k") == "chap": ch.append((base + s["t0"], s["title"]))
+    lines = []
+    for t, name in ch:
+        t = int(round(t)); lines.append(f"{t // 60}:{t % 60:02d} {name}" if t < 3600 else f"{t // 3600}:{(t % 3600) // 60:02d}:{t % 60:02d} {name}")
+    open(f"{outd}/chapters.txt", "w").write("\n".join(lines) + "\n")
+    print(f"{len(allc)} cues; offsets A={offA:.2f}  B={offB:.2f}; chapters:"); print("\n".join(lines))
+
+if __name__ == "__main__": main()
