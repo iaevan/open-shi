@@ -7,7 +7,7 @@ EP = f"{WORK}/ep2"             # downloaded assets + outputs live under $ICONIC_
 PH = f"{EP}/ph"                # photos: RGB PNGs, screenshot margins cropped
 AUD_A, AUD_B = f"{EP}/audio/Viola_Davis_Intro.mp3", f"{EP}/audio/Viola_Davis_Full.mp3"
 LEAD = dict(A=0.6, B=0.8)      # seconds of picture + music before the first spoken word
-TAIL = dict(A=1.2, B=2.4)      # and after the last one
+TAIL = dict(A=1.2, B=9.5)      # and after the last one (B: room for the closing credits card while the song plays out)
 
 def pid(p): return f"IMG_54{p}" if p[0] == "0" else f"IMG_53{p}"      # ids in story.py: 67..99 = IMG_5367..5399,  00..03 = IMG_5400..5403
 

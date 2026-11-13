@@ -38,7 +38,7 @@
 | 2:18.56 | ph | IMG_5369 (anchor: and an extraordinary gift) |
 | 2:22.24 | ph | IMG_5367 (anchor: this is iconic) |
 
-## Part B: Chapters (Viola_Davis_Full.mp3)  -  18.25 min, 174 shots, 48 overlays
+## Part B: Chapters (Viola_Davis_Full.mp3)  -  18.37 min, 175 shots, 48 overlays
 
 | time | shot | detail |
 |---|---|---|
@@ -215,4 +215,5 @@
 | 17:54.58 | ph | IMG_5375 (anchor: still room for your dreams) |
 | 17:57.40 | ph | IMG_5378 (anchor: still room for the woman) |
 | 18:00.68 | ph | IMG_5372 (anchor: because being seen) |
-| 18:08.68 | ph | IMG_5374 (anchor: because being seen (+)) |
+| 18:06.36 | ph | IMG_5374 (anchor: because being seen (+)) |
+| 18:14.11 | credits |  (anchor: credits) |

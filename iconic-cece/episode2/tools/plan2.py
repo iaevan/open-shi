@@ -9,7 +9,10 @@ def resolve(part):
     Wd = Words(AUD_A.replace(".mp3", ".json") if False else f"{EP}/asr_{'intro' if part == 'A' else 'full'}.json"); L = LEAD[part]; dur = L + Wd.dur + TAIL[part]
     shots = []
     for i, s in enumerate(SH):
-        s = dict(s); t_word = Wd.t(s["a"]); s["t_word"] = t_word + L
+        s = dict(s)
+        if s["k"] == "credits":                                       # closing credits card: after the last spoken word + the closing quote's fade
+            s["t_word"] = s["t0"] = round(L + Wd.dur + 1.5, 2); shots.append(s); continue
+        t_word = Wd.t(s["a"]); s["t_word"] = t_word + L
         s["t0"] = 0.0 if i == 0 else round(t_word + L + s.get("off", -0.1), 2)
         if s["k"] == "title0":
             Wd.cur = 0; seen = [Wd.t("the power of being seen", peek=True)]

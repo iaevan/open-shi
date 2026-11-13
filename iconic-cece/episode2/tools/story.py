@@ -12,6 +12,7 @@ def ch(a, title, bg, **kw): return dict(k="chap", a=a, title=title, bg=bg, **kw)
 def film(a, title, kick, sub, p, **kw): return dict(k="film", a=a, title=title, kick=kick, sub=sub, p=p, **kw)
 def names(a, kick, lines, bg, **kw): return dict(k="names", a=a, kick=kick, lines=lines, bg=bg, **kw)
 def egot(a, **kw): return dict(k="egot", a=a, **kw)
+def credits(**kw): return dict(k="credits", a="credits", **kw)
 def txt(a, kind, **kw): return dict(k=kind, a=a, **kw)
 # overlays -------------------------------------------------------------------------------------------------
 def tag(a, kicker=None, title=None, sub=None, a2=None, d=4.6, **kw): return dict(k="tag", a=a, a2=a2, d=d, kicker=kicker, title=title, sub=sub, **kw)
@@ -210,6 +211,8 @@ B_SHOTS = [
     ph("still room for your dreams", "75", z="in", fx=.46, fy=.4, z0=1.0, z1=1.25),
     ph("still room for the woman", "78", z="in", fx=.45, fy=.17, z0=1.0, z1=1.25),
     ph("because being seen", "72", z="in", fx=.5, fy=.285, z0=1.0, z1=1.7),
+    # closing credits (Drive production notes): Executive Producers Angelia Stone and Cheryl Pullins, presented by HOPE Media Group
+    credits(),
 ]
 B_OVER = [
     # chapter 1

@@ -131,9 +131,10 @@ def main():
     srt = "".join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(allc, 1))
     vtt = "WEBVTT\n\n" + "".join(f"{ts(a, True)} --> {ts(b, True)}\n{t}\n\n" for a, b, t in allc)
     open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.srt", "w").write(srt); open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.vtt", "w").write(vtt)
-    base = a_dur + i_dur; ch = [(0.0, "Why Viola Davis"), (a_dur, "ICONIC: Her Story")]
+    base = a_dur + i_dur; ch = [(0.0, "Why Viola Davis")]          # (the 8 s intro sting stays inside the first chapter: YouTube chapters must be >= 10 s)
     for s in TB["shots"]:
         if s.get("k") == "chap": ch.append((base + s["t0"], s["title"]))
+        if s.get("k") == "credits": ch.append((base + s["t0"], "Credits"))
     lines = []
     for t, name in ch:
         t = int(round(t)); lines.append(f"{t // 60}:{t % 60:02d} {name}" if t < 3600 else f"{t // 3600}:{(t % 3600) // 60:02d}:{t % 60:02d} {name}")

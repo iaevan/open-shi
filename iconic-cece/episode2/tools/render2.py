@@ -178,6 +178,14 @@ class CardShot:
             for i, (tx, col, fnt) in enumerate(rows):
                 def dd(d, tx=tx, col=col, fnt=fnt, i=i): draw_tracked(d, (W / 2, 420 + i * 125 + (30 if i == 3 else 0)), tx, fnt, col + (255,), anchor="m")
                 L[f"r{i}"] = layer(dd)
+        elif k == "credits":
+            lg = Image.open(os.path.join(HERE, "..", "..", "brand", "kit", "logos-png", "ICONIC_logo_horizontal_for-dark-bg.png")).convert("RGBA"); lw = 640; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+            canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0)); canvas.alpha_composite(lg, ((W - lw) // 2, 170)); L["logo"] = np.array(canvas)
+            rows = [("EXECUTIVE PRODUCERS", "Angelia Stone  &  Cheryl Pullins"), ("NARRATED BY", "Cheryl Pullins"), ("PRESENTED BY", "HOPE Media Group")]
+            for i, (kk, vv) in enumerate(rows):
+                def dd(d, kk=kk, vv=vv, i=i):
+                    y = 410 + i * 190; draw_tracked(d, (W / 2, y), kk, MS(25), GOLD + (255,), tracking=10, anchor="m"); draw_tracked(d, (W / 2, y + 48), vv, PF(60), CREAM + (255,), anchor="m")
+                L[f"r{i}"] = layer(dd)
         elif k == "egot":
             tiles = [("E", "EMMY", "2015", "How to Get Away with Murder"), ("G", "GRAMMY", "2023", "Finding Me  ·  audiobook"), ("O", "OSCAR", "2017", "Fences"), ("T", "TONY", "2001  ·  2010", "King Hedley II  ·  Fences")]
             def d0(d): draw_tracked(d, (W / 2, 120), "AN EGOT WINNER", MS(34), GOLD + (255,), tracking=16, anchor="m")
@@ -223,6 +231,10 @@ class CardShot:
             f = dust_over(self.bg, self.dust, lt, .9); T = sh["times"]
             f = blend_layer(f, L["a"], ramp(t, T[0] - .1, T[0] + .7) * fade_out)
             for i in range(4): f = blend_layer(f, L[f"r{i}"], ramp(t, T[i + 1] - .1, T[i + 1] + .55) * fade_out)
+            return f
+        if k == "credits":
+            f = dust_over(self.bg, self.dust, lt, .6); f = blend_layer(f, L["logo"], ramp(lt, .3, 1.2) * fade_out)
+            for i in range(3): f = blend_layer(f, L[f"r{i}"], ramp(lt, 1.1 + .7 * i, 1.8 + .7 * i) * fade_out)
             return f
         if k == "egot":
             f = dust_over(self.bg, self.dust, lt, .8); f = blend_layer(f, L["head"], ramp(lt, .2, .9) * fade_out)

@@ -61,7 +61,7 @@ if fade_out: music[:, int((DUR - fade_out) * SR):int(DUR * SR)] *= np.linspace(1
 # ducking: -6 dB when nobody speaks, -17.5 dB under the narration (a touch higher for the emotional closing lines)
 target_db = -6.0 - 11.5 * vad
 if part == "B":                                      # lift the music into the last chapter's closing lines, then let the finale ring
-    t_arr = (np.arange(nfr) + .5) * hop / SR; target_db += 3.5 * np.clip((t_arr - (L + 1070.4)) / 8.0, 0, 1) * vad + 12 * np.clip((t_arr - (L + 1092.0)) / 1.0, 0, 1) * (1 - vad)
+    t_arr = (np.arange(nfr) + .5) * hop / SR; target_db += 3.5 * np.clip((t_arr - (L + 1070.4)) / 8.0, 0, 1) * vad + 9.5 * np.clip((t_arr - (L + 1092.0)) / 1.0, 0, 1) * (1 - vad)
 def smooth_db(t, up=1.3, down=.30):
     out = np.empty_like(t); y = t[0]; ku, kd = 1 - np.exp(-1 / (20 * up)), 1 - np.exp(-1 / (20 * down))
     for i, v in enumerate(t): y += (ku if v > y else kd) * (v - y); out[i] = y
@@ -96,5 +96,6 @@ raw = f"{EP}/mix_{part}_raw.wav"; wavfile.write(raw, SR, (np.clip(mix.T, -1, 1) 
 m = subprocess.run(["ffmpeg", "-v", "info", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 j = json.loads(m[m.rindex("{"):m.rindex("}") + 1]); print("measured:", {k_: j[k_] for k_ in ("input_i", "input_tp", "input_lra")})
 af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+if part == "B": af += f",volume='1-0.3*min(1,max(0,(t-{DUR - 11.2:.2f})))':eval=frame"      # the song's closing hit lands near 0 dBTP after AAC encoding: ease the last ~11 s down 3 dB
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", f"{EP}/mix_{part}.wav"], check=True)
 chk = subprocess.run(["ffmpeg", "-v", "info", "-i", f"{EP}/mix_{part}.wav", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; print(chk[chk.rindex("Summary:"):])
