@@ -4,7 +4,7 @@ The words are machine-transcribed (Parakeet) and then corrected with the list be
 and must be proof-read against the script before upload. The sting parts (intro/outro) carry no speech, so they have no cues."""
 import json, os, re, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from e2common import EP, LEAD, norm, film_starts
+from e2common import EP, WORK, LEAD, norm, film_starts
 
 BRK = "|"      # forced cue break after this token
 # normalized phrase -> replacement text (tokens after the first are consumed; trailing punctuation of the last consumed word is kept)
@@ -124,10 +124,16 @@ def main():
         if k == "--a-dur": a_dur = float(v)
         if k == "--intro-dur": i_dur = float(v)
     a0, b0 = film_starts(a_dur, i_dur); offA = a0 + LEAD["A"]; offB = b0 + LEAD["B"]
-    allc = []
+    allc = []; gaps = TB.get("gaps", []); PAD = 0.5; MAN = json.load(open(f"{EP}/lib_manifest.json"))["clips"]
     for part, off in (("intro", offA), ("full", offB)):
         d = json.load(open(f"{EP}/asr_{part}.json")); words = [(t, x) for s in d["segments"] for t, x in s["words"] if norm(x)]
+        if part == "full": words = [(t + sum(g["dur"] for g in gaps if g["raw"] <= t), x) for t, x in words]          # narration after an interview insert is shifted by its length
         allc += cues(words, off)
+    for g in gaps:                                                           # Viola's own words in the interview inserts (from the ASR of the source video)
+        c = MAN[g["clip"]]; stem = os.path.splitext(c["src"])[0]; d = json.load(open(f"{WORK}/lib2/asr/{stem}.json"))
+        w = [(t - c["t0"], x) for s in d["segments"] for t, x in s["words"] if norm(x) and c["t0"] - .05 <= t <= c["t0"] + c["dur"]]
+        allc += cues(w, b0 + g["t0"] + PAD)
+    allc.sort(key=lambda c: c[0])
     srt = "".join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(allc, 1))
     vtt = "WEBVTT\n\n" + "".join(f"{ts(a, True)} --> {ts(b, True)}\n{t}\n\n" for a, b, t in allc)
     open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.srt", "w").write(srt); open(f"{outd}/ICONIC-Her-Story-E02-Viola-Davis.en.vtt", "w").write(vtt)

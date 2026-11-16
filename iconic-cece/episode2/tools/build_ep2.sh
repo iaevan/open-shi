@@ -1,13 +1,14 @@
 #!/bin/bash
 # ICONIC: HER STORY - Episode Two (Viola Davis): rebuild from the Drive assets.
+#   v2: also needs the new Drive library prepared by tools/lib_prep.py (ep2/ph/L_*.png stills, ep2/clips/*.mp4 + IV*.wav, ep2/lib_manifest.json); SKIP_MIX=1 re-uses the existing mixes
 #   assets under $ICONIC_WORK/ep2 : audio/Viola_Davis_{Intro,Full}.mp3, ph/ (photos, RGB PNG), asr_{intro,full}.json (tools/asr_long.py), sting_drive/ (intro + outro mp4 from the Drive 'Intro and Outro' folder)
 #   fonts under $ICONIC_WORK/fonts
 set -euo pipefail
 cd "$(dirname "$0")"
 WORK="${ICONIC_WORK:-/tmp/claude-0/-home-user-open-shi/5b6bd6d3-d203-5f70-b220-72b16dc165ce/scratchpad}"; export ICONIC_WORK="$WORK"; EP="$WORK/ep2"; mkdir -p "$EP/parts"
 OUT="$(cd ../.. && pwd)/renders"; mkdir -p "$OUT"; NAME="ICONIC-Her-Story-E02-Viola-Davis"
-python3 plan2.py
-python3 mix2.py A; python3 mix2.py B
+python3 plan3.py
+[ -n "${SKIP_MIX:-}" ] || { python3 mix3.py A; python3 mix3.py B; }
 render() { part=$1; a=$2; b=$3; out=$4; python3 render2.py --part "$part" --frames "$a" "$b" --out "$out" > "${out%.mp4}.log" 2>&1; }
 FA=$(python3 -c "import json;print(int(json.load(open('$EP/timeline_A.json'))['duration']*30))"); FB=$(python3 -c "import json;print(int(json.load(open('$EP/timeline_B.json'))['duration']*30))")
 Q=$(( (FB + 3) / 4 ))

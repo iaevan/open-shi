@@ -13,8 +13,10 @@ print(f"final {total:.2f} s  =  A {a_dur:.2f} + intro {i_dur:.2f} + B {b_dur:.2f
 def words(p): d = json.load(open(p)); return [(t, norm(x)) for s in d["segments"] for t, x in s["words"] if norm(x)]
 fin = words(asr); stats = []
 a0, b0 = film_starts(a_dur, i_dur)
+GAPS = json.load(open(f"{EP}/timeline_B.json")).get("gaps", [])
 for part, off in (("intro", a0 + LEAD["A"]), ("full", b0 + LEAD["B"])):
     ref = words(f"{EP}/asr_{part}.json"); lo, hi = (a0, a0 + a_dur) if part == "intro" else (b0, b0 + b_dur)
+    if part == "full": ref = [(t + sum(g["dur"] for g in GAPS if g["raw"] <= t), w) for t, w in ref]            # v2: the narration is shifted by every interview insert before it
     sub = [(t, w) for t, w in fin if lo - 1 <= t <= hi + 1]
     sm = difflib.SequenceMatcher(a=[w for _, w in ref], b=[w for _, w in sub], autojunk=False); d = []; lost = []; extra = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():

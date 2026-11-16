@@ -1,0 +1,29 @@
+"""Version 2 of the edit decision list for Episode Two - ICONIC: HER STORY - Viola Davis - "The Power of Being Seen".
+v2 = the same narration and overlays as v1 (story.py), but picture from the 36 original photos PLUS the new Drive library (44 more stills, 57 film/interview clips),
+no still or clip used twice, and two interview inserts of Viola's own voice (GAPS).
+
+Two parts, each cut to its own narration file (Cheryl Pullins' recording):
+  A  cold open   <- Viola_Davis_Intro.mp3  (2:29, ends "...And this is the story of Viola Davis.")  -> then the series intro sting
+  B  chapters    <- Viola_Davis_Full.mp3   (18:12: eight spoken chapter headings + closing)       -> then the series outro sting
+Every shot / overlay is anchored to a WORD of the narration (ASR word timings), never to a hard-coded time.
+Stills: ids "67".."03" = the 36 originals (IMG_53xx / IMG_54xx); "L_*" = curated stills from the new library (tools/lib_prep.py).
+"""
+def ph(a, p, **kw): return dict(k="ph", a=a, p=p, **kw)
+def pair(a, p1, p2, **kw): return dict(k="pair", a=a, p=[p1, p2], **kw)
+def ch(a, title, bg, **kw): return dict(k="chap", a=a, title=title, bg=bg, **kw)
+def film(a, title, kick, sub, p, **kw): return dict(k="film", a=a, title=title, kick=kick, sub=sub, p=p, **kw)
+def names(a, kick, lines, bg, **kw): return dict(k="names", a=a, kick=kick, lines=lines, bg=bg, **kw)
+def egot(a, **kw): return dict(k="egot", a=a, **kw)
+def credits(**kw): return dict(k="credits", a="credits", **kw)
+def txt(a, kind, **kw): return dict(k=kind, a=a, **kw)
+def scene(a, b, items, **kw): return dict(k="scene", a=a, b=b, items=items, **kw)      # a run of stills / clips spread over the narration from phrase a to phrase b
+def P(p, **kw): return dict(kind="p", id=p, **kw)                                       # a still
+def V(c, **kw): return dict(kind="v", id=c, **kw)                                       # a silent clip (b-roll)
+def gap(a, clip, kicker=None, title=None, sub=None, **kw): return dict(a=a, clip=clip, kicker=kicker, title=title, sub=sub, **kw)   # interview insert before the phrase a
+# overlays -------------------------------------------------------------------------------------------------
+def tag(a, kicker=None, title=None, sub=None, a2=None, d=4.6, **kw): return dict(k="tag", a=a, a2=a2, d=d, kicker=kicker, title=title, sub=sub, **kw)
+def words(items, a2=None, d=2.5, **kw): return dict(k="words", items=items, a2=a2, d=d, **kw)          # items: [(anchor, text, gold)]
+def stack(items, a2=None, d=2.5, **kw): return dict(k="stack", items=items, a2=a2, d=d, **kw)          # big words, one under the other (right half)
+def quote(a, a2, text, **kw): return dict(k="quote", a=a, a2=a2, text=text, **kw)                      # kinetic text, words appear as spoken
+def big(a, text, small, sub=None, a2=None, d=5.0, **kw): return dict(k="big", a=a, a2=a2, d=d, big=text, small=small, sub=sub, **kw)
+

@@ -70,6 +70,10 @@ FOCUS = {"67": (.5, .17), "68": (.5, .5), "69": (.45, .14), "71": (.55, .2), "72
          "87": (.52, .25), "88": (.47, .28), "90": (.5, .13), "91": (.55, .3), "92": (.4, .35), "93": (.5, .4), "94": (.4, .35), "95": (.7, .25), "96": (.5, .3),
          "97": (.5, .3), "98": (.5, .2), "99": (.5, .45), "00": (.45, .35), "01": (.45, .2), "02": (.45, .5), "03": (.5, .3)}
 
+try:                                                                  # focus points of the new library stills (tools/lib_prep.py)
+    FOCUS.update({k: (v["fx"], v["fy"]) for k, v in json.load(open(f"{EP}/lib_manifest.json"))["images"].items()})
+except FileNotFoundError: pass
+
 # ------------------------------------------------------------------------------------------------ shots
 class PhotoShot:
     """One photo with a Ken-Burns move: 'fit' (whole photo over a blurred fill) or 'fill' (full bleed)."""
@@ -110,6 +114,50 @@ class PhotoShot:
         return f
     def close(self):
         if self.ready: self.U = None; self.bg = None; self.ready = False
+
+class VideoShot:
+    """A cut-out of a film / interview video ($EP/clips/<clip>.mp4), played silent as b-roll ('vid') or with its own sound as an interview insert ('int').
+    'fill' = full bleed (16:9 sources), 'fit' = framed picture over a blurred fill (wide 2.39:1 film frames, or when an overlay needs room)."""
+    def __init__(self, sh): self.sh = sh; self.ready = False; self.cap = None; self.last = -9
+    def prep(self):
+        sh = self.sh; self.cap = cv2.VideoCapture(f"{EP}/clips/{sh['clip']}.mp4"); cap = self.cap
+        self.fps = cap.get(cv2.CAP_PROP_FPS) or 24.0; self.n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); w, h = int(cap.get(3)), int(cap.get(4)); self.w, self.h = w, h
+        ok, fr0 = cap.read(); assert ok, sh["clip"]; self.cur = 0; self.fr = fr0; self.last = 0
+        mode = sh.get("mode") or ("fit" if w / h > 1.95 else "fill"); self.mode = mode; fx, fy = sh.get("fx"), sh.get("fy"); fx = .5 if fx is None else fx; fy = .42 if fy is None else fy
+        z0, z1 = sh.get("z0"), sh.get("z1")
+        if z0 is None: z0, z1 = (1.0, 1.06) if sh.get("z", "in") == "in" else (1.06, 1.0)
+        self.z0, self.z1 = z0, z1; self.t_start = sh.get("vstart", sh["t0"]) + sh.get("cs", 0.0)
+        if mode == "fit":
+            self.cx = W * sh.get("cx", .5); room = sh.get("room"); fh_frac = .86 if not room else (.66 if room == "words" else .74); self.cy = H * (.5 if not room else (.37 if room == "words" else .385))
+            sf = min(fh_frac * H / h, (.43 if sh.get("stackside") else .92) * W / w, 2.2); self.sf = sf; fw, fhh = int(w * sf), int(h * sf)
+            bg = blurred_bg(fr0); self.bg = drop_shadow(bg, self.cx, self.cy, fw, fhh)
+        else:
+            self.cover = max(W / w, H / h); self.fx, self.fy = fx, fy
+        self.ready = True
+    def get(self, t):
+        i = int(round((t - self.t_start) * self.fps)); i = min(max(i, int(round((self.sh.get("fmin") or 0) * self.fps)), 0), self.n - 1)
+        if i == self.last: return self.fr
+        if i != self.last + 1: self.cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+        ok, fr = self.cap.read()
+        if ok: self.fr = fr
+        self.last = i; return self.fr
+    def render(self, t):
+        if not self.ready: self.prep()
+        sh = self.sh; u = min(1, max(0, (t - sh["t0"]) / max(.5, sh["t1"] - sh["t0"]))); fr = self.get(t); z = self.z0 + (self.z1 - self.z0) * u
+        if self.mode == "fill":
+            sc = self.cover * z; px, py = self.fx * self.w * sc, self.fy * self.h * sc
+            tx = min(0, max(W - self.w * sc, W / 2 - px)); ty = min(0, max(H - self.h * sc, H * .45 - py)); M = np.array([[sc, 0, tx], [0, sc, ty]], np.float32)
+            f = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        else:
+            k = 1 + (z - 1) * .5; fw, fhh = int(self.w * self.sf * k), int(self.h * self.sf * k); im = cv2.resize(fr, (fw, fhh), interpolation=cv2.INTER_AREA if self.sf < 1 else cv2.INTER_CUBIC)
+            b = max(3, fw // 160); im = cv2.copyMakeBorder(im, b, b, b, b, cv2.BORDER_CONSTANT, value=BGR(CREAM)); f = self.bg.copy()
+            x0, y0 = int(self.cx - im.shape[1] / 2), int(self.cy - im.shape[0] / 2); xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + im.shape[1]), min(H, y0 + im.shape[0])
+            f[ya:yb, xa:xb] = im[ya - y0:yb - y0, xa - x0:xb - x0]
+        if sh.get("dark"): f = (f.astype(np.float32) * (1 - .55 * sh["dark"])).astype(np.uint8)
+        return f
+    def close(self):
+        if self.cap is not None: self.cap.release(); self.cap = None
+        self.ready = False; self.fr = None; self.bg = None
 
 class PairShot:
     def __init__(self, sh): self.sh = sh; self.ready = False
@@ -353,7 +401,7 @@ class Engine:
         self.TL = json.load(open(f"{EP}/timeline_{part}.json")); self.part = part; self.shots = []
         for s in self.TL["shots"]:
             k = s["k"]
-            self.shots.append(PhotoShot(s) if k == "ph" else PairShot(s) if k == "pair" else CardShot(s))
+            self.shots.append(PhotoShot(s) if k == "ph" else PairShot(s) if k == "pair" else VideoShot(s) if k in ("vid", "int") else CardShot(s))
         self.t0s = [s.sh["t0"] for s in self.shots]; self.over = [Overlay(o) for o in self.TL["overlays"]]
         bug = cv2.imread(os.path.join(HERE, "..", "..", "brand", "kit", "logos-png", "ICONIC_logo_horizontal_for-dark-bg.png"), cv2.IMREAD_UNCHANGED); bw = 250; bug = cv2.resize(bug, (bw, int(bug.shape[0] * bw / bug.shape[1])), interpolation=cv2.INTER_AREA)
         self.bug_a = bug[..., 3:4].astype(np.float32) / 255; self.bug_rgb = bug[..., :3].astype(np.float32) * self.bug_a; self.bug_xy = (W - bw - 54, H - bug.shape[0] - 46)
@@ -382,7 +430,7 @@ class Engine:
         f = cv2.LUT(f, self.lut); f = cv2.multiply(f, self.vig, scale=1 / 255); gp, gn = self.grain[n % 6]; f = cv2.subtract(cv2.add(f, gp), gn)
         for o in self.over:
             if o.o["t0"] - 0.6 <= t <= o.o["t1"] + 1.0: f = o.apply(f, t)
-        kind = lambda sh_: sh_.sh["k"] in ("ph", "pair"); vis = 1.0 if kind(sh) else 0.0
+        kind = lambda sh_: sh_.sh["k"] in ("ph", "pair", "vid"); vis = 1.0 if kind(sh) else 0.0
         if k > 0 and a < 1: vis = (1 - a) * (1.0 if kind(self.shots[k - 1]) else 0.0) + a * vis
         for o in self.over:
             if o.o["k"] == "words": vis *= 1 - env(t, o.o["t0"], o.o["t1"], .4, .4)

@@ -1,6 +1,6 @@
 # ICONIC: HER STORY · Episode Two · Viola Davis
 
-**"The Power of Being Seen."** The second episode of HOPE Media Group's documentary series *ICONIC: Her Story* (Executive Producers Angelia Stone and Cheryl Pullins), built entirely in code (Python + OpenCV + ffmpeg) from the Drive folder *02 — Viola Davis*: Cheryl Pullins's two voiceover recordings, 36 photographs, and the series intro and outro stings from folder *06 — Intro and Outro*.
+**"The Power of Being Seen."** The second episode of HOPE Media Group's documentary series *ICONIC: Her Story* (Executive Producers Angelia Stone and Cheryl Pullins), built entirely in code (Python + OpenCV + ffmpeg) from the Drive folder *02 — Viola Davis* (Cheryl Pullins's two voiceover recordings and 36 photographs), the series intro and outro stings from folder *06 — Intro and Outro*, and, **since version 2**, the research library *Viola Davis: Media Library* (113 more stills of Viola, 15 videos): 76 distinct stills, 94 distinct film and interview clips, two interview inserts in Viola's own voice.
 1920×1080, 30 fps, ****21:14** (1273.9 s)**.
 
 **Final file:** `renders/ICONIC-Her-Story-E02-Viola-Davis.mp4` (620 MB, H.264 ≈ 3.9 Mbps, AAC 256 kbps, **−14.0 LUFS**, LRA 3.4 LU, true peak −1.3 dBTP)
