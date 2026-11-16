@@ -1,0 +1,57 @@
+"""Thumbnail (1280x720) for the 30-second Episode Two TRAILER on YouTube, built in code from a real photo (supplied research library) + the brand kit + the HOPE logo. No generated imagery.
+The hook is the question the trailer opens with: "What does it mean to be Seen?".   usage: python3 make_thumb_trailer.py <variant: A|B> <out.jpg>          (photos from $ICONIC_WORK/ep2/ph; needs node + playwright for the type)"""
+import json, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from e2common import *
+variant, out = sys.argv[1], sys.argv[2]; Wc, Hc = 1280, 720
+VAR = {"A": dict(p="L_pt_pink", s=.58, face=(.50, .37), at=(930, 330)),        # teal backdrop, magenta top: the HOPE accent colour
+       "B": dict(p="L_pt_studio", s=.43, face=(.52, .36), at=(930, 330))}      # graphite backdrop, white and black blouse
+v = VAR[variant]; rng = np.random.default_rng(5)
+im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB"); w, h = im.size; s = v["s"]
+im = im.resize((round(w * s), round(h * s)), Image.LANCZOS); im = ImageEnhance.Contrast(im).enhance(1.04).filter(ImageFilter.UnsharpMask(1.0, 45, 2))
+a = np.asarray(im).astype(np.float32); ih, iw = a.shape[:2]
+dx = round(v["at"][0] - v["face"][0] * iw); dy = round(v["at"][1] - v["face"][1] * ih)          # top-left of the photo on the canvas
+canvas = np.zeros((Hc, Wc, 3), np.float32); canvas[:] = a[:6].mean((0, 1))
+def edge(col):                                     # smoothed edge colour of the backdrop, per row/column
+    return np.asarray(Image.fromarray(col.astype(np.uint8)).filter(ImageFilter.GaussianBlur(10))).astype(np.float32)
+x0, y0 = max(0, dx), max(0, dy); sx0, sy0 = max(0, -dx), max(0, -dy); cw, ch = min(Wc - x0, iw - sx0), min(Hc - y0, ih - sy0)
+if dx > 0:                                          # extend the backdrop to the left
+    left = edge(np.repeat(a[:, :10].mean(1)[:, None, :], 8, 1))[:, 0, :]
+    for yy in range(max(0, dy), min(Hc, dy + ih)): canvas[yy, :dx] = left[yy - dy]
+    canvas[:max(0, dy), :dx] = left[0]; canvas[min(Hc, dy + ih):, :dx] = left[-1]
+if dx + iw < Wc:                                    # extend the backdrop to the right
+    right = a[:, -10:].mean(1)
+    for yy in range(max(0, dy), min(Hc, dy + ih)): canvas[yy, dx + iw:] = right[yy - dy]
+    canvas[:max(0, dy), dx + iw:] = right[0]; canvas[min(Hc, dy + ih):, dx + iw:] = right[-1]
+if dy > 0: canvas[:dy, x0:x0 + cw] = edge(np.repeat(a[:6].mean(0)[None, :, :], 8, 0))[0][sx0:sx0 + cw]
+canvas += rng.normal(0, 1.4, canvas.shape).astype(np.float32)
+wx = np.clip(np.arange(cw) / 28.0, 0, 1)[None, :, None] if dx > 0 else np.ones((1, cw, 1)); wy = np.clip(np.arange(ch) / 28.0, 0, 1)[:, None, None] if dy > 0 else np.ones((ch, 1, 1)); wg = wx * wy
+reg = canvas[y0:y0 + ch, x0:x0 + cw]; canvas[y0:y0 + ch, x0:x0 + cw] = reg * (1 - wg) + a[sy0:sy0 + ch, sx0:sx0 + cw] * wg
+work = f"{EP}/thumb_trailer"; os.makedirs(work, exist_ok=True); photo_png = f"{work}/photo_{variant}.png"; Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(photo_png)
+KIT = os.path.abspath(os.path.join(HERE, "..", "..", "brand", "kit")); HOPE = json.load(open(os.path.join(HERE, "..", "..", "brand", "hope_wordmark.json")))
+HB = HOPE["bbox"]; HVB = f"{HB[0]} {HB[1]} {HB[2] - HB[0]} {HOPE['tag_bbox'][3] - HB[1]}"; HOPE_W = 244; HOPE_H = round(HOPE_W * (HOPE["tag_bbox"][3] - HB[1]) / (HB[2] - HB[0])); MAG = "#9F2278"
+css = f"""@font-face{{font-family:PF;src:url('file://{FONTS}/PlayfairDisplay_700Bold.ttf');font-weight:700}}
+@font-face{{font-family:PFI;src:url('file://{FONTS}/PlayfairDisplay_500Medium_Italic.ttf')}}
+@font-face{{font-family:MS;src:url('file://{FONTS}/Montserrat_600SemiBold.ttf');font-weight:600}}
+html,body{{margin:0;padding:0}} body{{position:relative;overflow:hidden;width:{Wc}px;height:{Hc}px;background:#2c1230}} .abs{{position:absolute}}
+.kick{{font-family:MS;font-weight:600;color:#D6B060;white-space:nowrap;letter-spacing:8px;font-size:30px}}
+.chip{{font-family:MS;font-weight:600;color:#FAEED6;background:#9F2278;font-size:22px;letter-spacing:5px;padding:12px 20px 11px 24px;white-space:nowrap;border-radius:2px}}
+.head{{font-family:PF;font-weight:700;color:#FAEED6;font-size:80px;line-height:88px;white-space:nowrap;text-shadow:0 2px 20px rgba(20,10,22,.55)}}
+.seen{{font-family:PFI;color:#D6B060;font-size:158px;line-height:128px;display:block;margin-top:4px;text-shadow:0 2px 20px rgba(20,10,22,.5)}}"""
+y_k = 36 + HOPE_H + 38
+body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{Wc}px;height:{Hc}px">
+<img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">
+<svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="{HOPE_H}" viewBox="{HVB}"><g fill="#FAEED6"><path d="{HOPE['word']}"/><path d="{HOPE['tag']}"/></g></svg>
+<div class="abs" style="left:60px;top:{36 + HOPE_H + 14}px;width:{HOPE_W}px;height:4px;background:{MAG}"></div>
+<div class="abs kick" style="left:60px;top:{y_k}px">VIOLA DAVIS</div>
+<div class="abs head" style="left:58px;top:{y_k + 46}px">What does<br>it mean to be<span class="seen">Seen?</span></div>
+<div class="abs chip" style="left:60px;top:556px">TRAILER</div>
+<div class="abs kick" style="left:268px;top:561px;font-size:24px;letter-spacing:7px">EPISODE TWO</div>
+<img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:60px;top:618px;width:340px">
+<div class="abs" style="left:0;bottom:0;width:{Wc}px;height:10px;background:{MAG}"></div>"""
+html = f"{work}/thumb_{variant}.html"; open(html, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>")
+json.dump([dict(src=html, out=out, w=Wc, h=Hc, type="html", format="jpeg", quality=92)], open(f"{work}/jobs_{variant}.json", "w"))
+env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
+subprocess.run(["node", os.path.join(HERE, "..", "..", "brand", "raster.js"), f"{work}/jobs_{variant}.json"], check=True, env=env); print("wrote", out)
