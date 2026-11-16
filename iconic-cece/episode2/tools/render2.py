@@ -333,12 +333,14 @@ class Overlay:
                 def d(dr, w=w, x=x): draw_tracked(dr, (x, 70), w["text"], fnt, (GOLD if w.get("gold") else CREAM) + (255,), tracking=6)
                 self.add(shadowed(d, (W, hh), blur=8), 0, H - hh, w["t"], t1, fin=.45, fout=.5); x += wd + gap
         elif k == "stack":
-            ws = o["items"]; fnt = PF(104); hs = []
-            for w in ws: hs.append(len(w["text"].split("\n")) * 118)
+            ws = o["items"]; allines = [ln for w in ws for ln in w["text"].split("\n")]; fs = 104                      # v2: shrink the type until the longest line fits the right half of the frame
+            while fs > 56 and max(text_w(PF(fs), ln, 2) for ln in allines) > W - 1010 - 50: fs -= 4
+            fnt = PF(fs); lh = int(fs * 1.135); hs = []
+            for w in ws: hs.append(len(w["text"].split("\n")) * lh)
             y = (H - (sum(hs) + 24 * (len(ws) - 1))) / 2 - 10; self.grad(0, 0, H, W, .0, .0, t0, t1)
             for w, hh in zip(ws, hs):
                 def d(dr, w=w, y=y):
-                    for j, ln in enumerate(w["text"].split("\n")): draw_tracked(dr, (1010, y + j * 118), ln, fnt, (GOLD if w.get("gold") else CREAM) + (255,), tracking=2)
+                    for j, ln in enumerate(w["text"].split("\n")): draw_tracked(dr, (1010, y + j * lh), ln, fnt, (GOLD if w.get("gold") else CREAM) + (255,), tracking=2)
                 self.add(shadowed(d, (W, H), blur=9), 0, 0, w["t"], t1, fin=.55, fout=.5); y += hh + 24
         elif k == "quote":
             self.build_quote()

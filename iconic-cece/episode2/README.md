@@ -61,4 +61,4 @@ python3 episode2/tools/make_thumb2.py A renders/ep2_thumbnail.jpg      # thumbna
 PARAKEET_DIR=… python3 episode2/tools/qa_final2.py renders/ICONIC-Her-Story-E02-Viola-Davis.mp4
 ```
 
-`tools/story2.py` holds the whole v2 edit (scenes, cards, tags, quotes, interview inserts, anchors) as data if you want to re-cut anything; `tools/story.py`, `plan2.py` and `mix2.py` are the photo-only first cut.
+`tools/splice_render.py` re-renders a handful of frames of a rendered part and splices them in without re-encoding the rest (used for last-minute fixes). `tools/story2.py` holds the whole v2 edit (scenes, cards, tags, quotes, interview inserts, anchors) as data if you want to re-cut anything; `tools/story.py`, `plan2.py` and `mix2.py` are the photo-only first cut.
