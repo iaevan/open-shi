@@ -8,6 +8,8 @@
 
 > Videos are git-ignored in this repo, so the MP4 is delivered from the session, not committed. The thumbnails, captions and `youtube.md` are also in the private Drive folder *ICONIC - Her Story · Episode 2 (Viola Davis) · Renders* (next to the brand kit). The Drive connector refuses uploads over 10 MB, so the 1080p master has to be moved to Drive by hand.
 
+**Trailer:** a 30-second social sizzle (16:9, 9:16, 1:1; official theme music) and its YouTube thumbnails are documented in `trailer/README.md`.
+
 ## The film
 
 | Time | Section |
