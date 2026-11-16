@@ -59,7 +59,7 @@ def fix_words(words):
     return out
 
 def tidy(text):
-    text = re.sub(r"\bBlack\b", "Black", text)
+    text = re.sub(r"\bBlack\b", "Black", text); text = re.sub(r"([,;]) Your\b", r"\1 your", text)
     for a, b in TITLES: text = re.sub(r"\b" + re.escape(a) + r"\b", b, text, flags=re.I) if a in text.lower() else text
     text = re.sub(r"\bblack\b", "Black", text)                                   # 'Black' capitalised (women, actresses, ...)
     text = re.sub(r"\bAcademy award\b", "Academy Award", text); text = re.sub(r"\bTony award\b", "Tony Award", text)

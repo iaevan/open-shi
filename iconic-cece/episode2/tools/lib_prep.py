@@ -228,11 +228,11 @@ CLIPS = {
 }
 # the two interview bites (picture + sound).  Window = first to last word of the sentence(s), from the ASR word times.
 BITES = {
- "IV1": ("goalcast_compilation", 165.30, 13.45, "950:534:140:50", "Viola Davis, interview (via the Goalcast compilation; Yahoo News interview): 'you are invisible. Nobody sees you.'"),
+ "IV1": ("goalcast_compilation", 165.30, 13.45, "delogo=x=1005:y=4:w=265:h=72,crop=950:534:140:50", "Viola Davis, interview (via the Goalcast compilation; Yahoo News interview): 'you are invisible. Nobody sees you.'"),
  "IV2": ("cbs-sunday-morning", 488.80, 12.10, None, "Viola Davis, CBS Sunday Morning: 'the value in a human being is being seen'"),
 }
 def cut(name, sub, t0, dur, crop, audio):
-    src = find(sub); out = f"{CL}/{name}.mp4"; vf = [f"crop={crop}"] if crop else []
+    src = find(sub); out = f"{CL}/{name}.mp4"; vf = ([crop] if "delogo" in crop else [f"crop={crop}"]) if crop else []     # a bare "w:h:x:y" is a crop; a full filter chain (delogo,...) is used as is
     cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-i", src, "-t", f"{dur:.3f}"] + (["-vf", ",".join(vf)] if vf else []) + ["-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p"]
     cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"] if audio else ["-an"]
     subprocess.run(cmd + [out], check=True)

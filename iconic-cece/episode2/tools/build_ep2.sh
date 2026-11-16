@@ -25,5 +25,6 @@ for s in intro outro; do ffmpeg -v error -y -i "$EP/sting_drive/ICONIC_HerStory_
 # ICONIC_ORDER=intro_first (default): intro sting, cold open, chapters+credits, outro sting.  ICONIC_ORDER=cold_open_first: cold open, intro sting, chapters, outro
 if [ "${ICONIC_ORDER:-intro_first}" = "cold_open_first" ]; then L=("$EP/partA.mp4" "$EP/sting_intro.mp4" "$EP/partB.mp4" "$EP/sting_outro.mp4"); else L=("$EP/sting_intro.mp4" "$EP/partA.mp4" "$EP/partB.mp4" "$EP/sting_outro.mp4"); fi
 printf "file '%s'\n" "${L[@]}" > "$EP/parts/final.txt"
-ffmpeg -v error -y -f concat -safe 0 -i "$EP/parts/final.txt" -c copy -movflags +faststart "$OUT/$NAME.mp4"
+# video is copied, the audio is decoded and encoded ONCE across the four pieces (no AAC joins), with a -1 dBFS sample ceiling
+ffmpeg -v error -y -f concat -safe 0 -i "$EP/parts/final.txt" -c:v copy -af "alimiter=limit=0.89:attack=3:release=60:level=disabled" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$OUT/$NAME.mp4"
 echo "done -> $OUT/$NAME.mp4"
