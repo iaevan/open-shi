@@ -1,9 +1,9 @@
 # YouTube: the 30-second Episode Two trailer
 
-**Title** (69 characters)
+**Title** (73 characters; YouTube allows 100, and search results show about the first 60)
 
 ```text
-ICONIC: Her Story, Ep. 2 | Viola Davis: The Power of Being Seen | Trailer
+Viola Davis: The Power of Being Seen | ICONIC: Her Story, Ep. 2 (Trailer)
 ```
 
 **Description**
