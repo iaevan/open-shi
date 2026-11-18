@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cap-layer { position: absolute; inset: 0; }
+    .cg { position: absolute; left: 64px; width: 886px; top: 1190px; height: 290px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+    .cs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 886px; }
+    .cw { position: relative; display: inline-block; margin: 0 9px; padding: 0 16px 4px; border-radius: 20px; font-family: "Montserrat", sans-serif; font-weight: 900;
+          line-height: 1.12; text-transform: uppercase; letter-spacing: 0.005em; color: #ffffff; text-shadow: 0 4px 16px rgba(30, 0, 26, 0.6); background: rgba(0,0,0,0); }
+    .hero .cw { color: #FFC9E8; text-shadow: 0 6px 24px rgba(30, 0, 26, 0.7); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-layer"></div>
+  </div>
+  <script>
+    (function () {
+      var T = [{"text": "What's", "start": 0.16, "end": 0.48}, {"text": "one", "start": 0.48, "end": 0.72}, {"text": "thing", "start": 0.72, "end": 0.96}, {"text": "when", "start": 1.12, "end": 1.28}, {"text": "they're", "start": 1.28, "end": 1.68}, {"text": "finished", "start": 1.68, "end": 2.48}, {"text": "something", "start": 2.48, "end": 2.72}, {"text": "that", "start": 2.88, "end": 3.12}, {"text": "they", "start": 3.12, "end": 3.44}, {"text": "could", "start": 3.44, "end": 3.76}, {"text": "do?", "start": 3.76, "end": 4.4}, {"text": "The", "start": 4.72, "end": 4.96}, {"text": "one", "start": 4.96, "end": 5.2}, {"text": "thing", "start": 5.2, "end": 5.44}, {"text": "that", "start": 5.44, "end": 5.68}, {"text": "they", "start": 5.68, "end": 5.92}, {"text": "could", "start": 5.92, "end": 6.16}, {"text": "do", "start": 6.16, "end": 6.48}, {"text": "is", "start": 6.48, "end": 6.72}, {"text": "stop", "start": 6.72, "end": 7.2}, {"text": "putting", "start": 7.2, "end": 7.52}, {"text": "a", "start": 7.52, "end": 7.68}, {"text": "pause", "start": 7.68, "end": 8.08}, {"text": "on", "start": 8.08, "end": 8.24}, {"text": "the", "start": 8.24, "end": 8.4}, {"text": "thing", "start": 8.4, "end": 8.64}, {"text": "that", "start": 8.64, "end": 8.8}, {"text": "they've", "start": 8.8, "end": 9.12}, {"text": "been", "start": 9.04, "end": 9.2}, {"text": "putting", "start": 9.36, "end": 9.68}, {"text": "putting", "start": 9.92, "end": 10.16}, {"text": "a", "start": 10.16, "end": 10.24}, {"text": "pause", "start": 10.24, "end": 10.64}, {"text": "on", "start": 10.64, "end": 11.2}, {"text": "So", "start": 11.2, "end": 11.36}, {"text": "the", "start": 11.44, "end": 11.6}, {"text": "thing", "start": 11.6, "end": 11.76}, {"text": "that", "start": 11.76, "end": 11.92}, {"text": "they're", "start": 11.92, "end": 12.16}, {"text": "waiting", "start": 12.08, "end": 12.4}, {"text": "to", "start": 12.4, "end": 12.56}, {"text": "do", "start": 12.56, "end": 12.8}, {"text": "whether", "start": 12.8, "end": 13.04}, {"text": "it's", "start": 13.04, "end": 13.44}, {"text": "to", "start": 13.44, "end": 13.76}, {"text": "get", "start": 14.4, "end": 14.64}, {"text": "on", "start": 14.64, "end": 14.8}, {"text": "a", "start": 14.8, "end": 14.96}, {"text": "podcast", "start": 14.96, "end": 15.68}, {"text": "like", "start": 15.68, "end": 15.84}, {"text": "this", "start": 15.84, "end": 16.08}, {"text": "whether", "start": 16.24, "end": 16.48}, {"text": "it's", "start": 16.48, "end": 16.8}, {"text": "to", "start": 16.8, "end": 17.04}, {"text": "Be", "start": 18.1, "end": 18.26}, {"text": "able", "start": 18.26, "end": 18.5}, {"text": "to", "start": 18.5, "end": 18.66}, {"text": "speak", "start": 18.66, "end": 19.22}, {"text": "in", "start": 19.7, "end": 19.86}, {"text": "a", "start": 19.86, "end": 20.02}, {"text": "boardroom", "start": 20.02, "end": 20.74}, {"text": "in", "start": 20.98, "end": 21.14}, {"text": "a", "start": 21.14, "end": 21.22}, {"text": "high-six", "start": 21.22, "end": 22.02}, {"text": "conversation", "start": 22.02, "end": 22.82}, {"text": "Because", "start": 22.82, "end": 23.14}, {"text": "like", "start": 23.14, "end": 23.3}, {"text": "I", "start": 23.3, "end": 23.46}, {"text": "said", "start": 23.46, "end": 24.02}, {"text": "we", "start": 24.02, "end": 24.34}, {"text": "get", "start": 24.34, "end": 24.66}, {"text": "so", "start": 24.66, "end": 24.98}, {"text": "here", "start": 25.46, "end": 25.7}, {"text": "in", "start": 25.94, "end": 26.18}, {"text": "our", "start": 26.18, "end": 26.42}, {"text": "head", "start": 26.42, "end": 26.82}, {"text": "around", "start": 26.82, "end": 27.14}, {"text": "things", "start": 27.14, "end": 27.54}, {"text": "We", "start": 27.54, "end": 27.7}, {"text": "create", "start": 27.7, "end": 28.1}, {"text": "stories", "start": 28.1, "end": 28.58}, {"text": "that", "start": 28.58, "end": 28.82}, {"text": "haven't", "start": 28.82, "end": 29.3}, {"text": "even", "start": 29.22, "end": 29.46}, {"text": "happened", "start": 29.46, "end": 29.78}, {"text": "yet", "start": 29.78, "end": 30.34}, {"text": "So", "start": 30.34, "end": 30.5}, {"text": "just", "start": 30.58, "end": 30.82}, {"text": "do", "start": 30.82, "end": 30.98}, {"text": "the", "start": 30.98, "end": 31.22}, {"text": "thing", "start": 31.22, "end": 31.38}, {"text": "that", "start": 31.38, "end": 31.54}, {"text": "you've", "start": 31.54, "end": 31.86}, {"text": "been", "start": 31.78, "end": 31.94}, {"text": "putting", "start": 31.94, "end": 32.26}, {"text": "on", "start": 32.26, "end": 32.42}, {"text": "pause", "start": 32.42, "end": 33.06}, {"text": "What's", "start": 33.06, "end": 33.38}, {"text": "the", "start": 33.3, "end": 33.46}, {"text": "first", "start": 33.46, "end": 33.7}, {"text": "step", "start": 33.7, "end": 34.02}, {"text": "to", "start": 34.02, "end": 34.26}, {"text": "make", "start": 34.26, "end": 34.42}, {"text": "it", "start": 34.42, "end": 34.58}, {"text": "happen?", "start": 34.58, "end": 34.98}, {"text": "And", "start": 34.98, "end": 35.22}, {"text": "stop", "start": 35.22, "end": 35.54}, {"text": "putting", "start": 35.54, "end": 35.86}, {"text": "it", "start": 35.86, "end": 36.02}, {"text": "on", "start": 36.02, "end": 36.18}, {"text": "pause", "start": 36.18, "end": 36.82}];
+      var G = [{"s": 0, "e": 2, "start": 0.12, "end": 1.09, "hero": false}, {"s": 3, "e": 5, "start": 1.08, "end": 2.45, "hero": false}, {"s": 6, "e": 8, "start": 2.44, "end": 3.41, "hero": false}, {"s": 9, "e": 10, "start": 3.4, "end": 4.69, "hero": false}, {"s": 11, "e": 13, "start": 4.68, "end": 5.41, "hero": false}, {"s": 14, "e": 16, "start": 5.4, "end": 6.13, "hero": false}, {"s": 17, "e": 18, "start": 6.12, "end": 6.69, "hero": false}, {"s": 19, "e": 22, "start": 6.68, "end": 8.05, "hero": true}, {"s": 23, "e": 25, "start": 8.04, "end": 8.61, "hero": false}, {"s": 26, "e": 28, "start": 8.6, "end": 9.33, "hero": false}, {"s": 29, "e": 31, "start": 9.32, "end": 10.21, "hero": false}, {"s": 32, "e": 33, "start": 10.2, "end": 11.17, "hero": false}, {"s": 34, "e": 36, "start": 11.16, "end": 11.73, "hero": false}, {"s": 37, "e": 39, "start": 11.72, "end": 12.37, "hero": false}, {"s": 40, "e": 41, "start": 12.36, "end": 12.77, "hero": false}, {"s": 42, "e": 44, "start": 12.76, "end": 14.16, "hero": false}, {"s": 45, "e": 50, "start": 14.36, "end": 16.21, "hero": true}, {"s": 51, "e": 53, "start": 16.2, "end": 17.44, "hero": false}, {"s": 54, "e": 56, "start": 18.06, "end": 18.63, "hero": false}, {"s": 57, "e": 57, "start": 18.62, "end": 19.62, "hero": false}, {"s": 58, "e": 60, "start": 19.66, "end": 20.95, "hero": false}, {"s": 61, "e": 63, "start": 20.94, "end": 21.99, "hero": false}, {"s": 64, "e": 64, "start": 21.98, "end": 22.79, "hero": false}, {"s": 65, "e": 65, "start": 22.78, "end": 23.11, "hero": false}, {"s": 66, "e": 68, "start": 23.1, "end": 23.99, "hero": false}, {"s": 69, "e": 71, "start": 23.98, "end": 25.38, "hero": false}, {"s": 72, "e": 74, "start": 25.42, "end": 26.39, "hero": false}, {"s": 75, "e": 77, "start": 26.38, "end": 27.51, "hero": false}, {"s": 78, "e": 79, "start": 27.5, "end": 28.07, "hero": false}, {"s": 80, "e": 85, "start": 28.06, "end": 30.31, "hero": true}, {"s": 86, "e": 87, "start": 30.3, "end": 30.79, "hero": false}, {"s": 88, "e": 90, "start": 30.78, "end": 31.35, "hero": true}, {"s": 91, "e": 93, "start": 31.34, "end": 31.91, "hero": false}, {"s": 94, "e": 96, "start": 31.9, "end": 33.03, "hero": false}, {"s": 97, "e": 98, "start": 33.02, "end": 33.43, "hero": false}, {"s": 99, "e": 100, "start": 33.42, "end": 33.99, "hero": true}, {"s": 101, "e": 103, "start": 33.98, "end": 34.55, "hero": false}, {"s": 104, "e": 104, "start": 34.54, "end": 34.95, "hero": false}, {"s": 105, "e": 107, "start": 34.94, "end": 35.83, "hero": false}, {"s": 108, "e": 110, "start": 35.82, "end": 37.22, "hero": false}];
+      var HOT = "#8E2A6F";
+      function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp) + 44 * (sp + 1); }
+      function fit(text, base, maxw) { for (var s = base; s > 40; s -= 2) { if (est(text.toUpperCase(), s) <= maxw) return s; } return 40; }
+      var layer = document.getElementById("cap-layer");
+      var tl = gsap.timeline({ paused: true });
+      G.forEach(function (g, gi) {
+        var el = document.createElement("div");
+        el.className = "cg" + (g.hero ? " hero" : "");
+        el.id = "cg-" + gi;
+        var ws = T.slice(g.s, g.e + 1);
+        var text = ws.map(function (w) { return w.text; }).join(" ");
+        var base = g.hero ? 120 : 96;
+        var rows = [ws];
+        if (fit(text, base, 880) < (g.hero ? 88 : 72) && ws.length > 1) {   // too long for one big line: balance two lines
+          var best = 1, bestd = 1e9;
+          for (var c = 1; c < ws.length; c++) {
+            var l1 = ws.slice(0, c).map(function (w) { return w.text; }).join(" "), l2 = ws.slice(c).map(function (w) { return w.text; }).join(" ");
+            var d = Math.abs(l1.length - l2.length);
+            if (d < bestd) { bestd = d; best = c; }
+          }
+          rows = [ws.slice(0, best), ws.slice(best)];
+        }
+        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 880); }));
+        var holder = document.createElement("div");
+        holder.className = "cs";
+        holder.id = "cl-" + gi;
+        el.appendChild(holder);
+        var line = holder;
+        var wi0 = g.s;
+        rows.forEach(function (r) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "cl";
+          r.forEach(function (w) {
+            var sp = document.createElement("span");
+            sp.className = "cw";
+            sp.id = "cw-" + wi0;
+            sp.style.fontSize = size + "px";
+            sp.textContent = w.text;
+            rowEl.appendChild(sp);
+            wi0++;
+          });
+          holder.appendChild(rowEl);
+        });
+        layer.appendChild(el);
+        tl.set(el, { visibility: "visible" }, g.start);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power1.out" }, g.start);
+        if (g.hero) {
+          tl.fromTo(line, { scale: 1.45, rotation: -3 }, { scale: 1, rotation: -1.2, duration: 0.42, ease: "back.out(2.2)" }, g.start);
+        } else {
+          tl.fromTo(line, { y: 22, scale: 0.9 }, { y: 0, scale: 1, duration: 0.2, ease: "back.out(2.2)" }, g.start);
+        }
+        // the spoken word lights up: a box jumps in behind it, the word pops
+        ws.forEach(function (w, k) {
+          var id = "#cw-" + (g.s + k);
+          var on = g.hero ? "rgba(0,0,0,0)" : HOT;
+          tl.fromTo(id, { backgroundColor: "rgba(0,0,0,0)", scale: 1 }, { backgroundColor: on, scale: g.hero ? 1.06 : 1.1, duration: 0.07, ease: "power2.out" }, w.start);
+          var off = Math.max(w.end - 0.02, w.start + 0.12);
+          tl.to(id, { backgroundColor: "rgba(0,0,0,0)", scale: 1, duration: 0.1, ease: "power1.in" }, off);
+        });
+        tl.to(el, { opacity: 0, duration: 0.08, ease: "power1.in" }, g.end - 0.08);
+        tl.set(el, { opacity: 0, visibility: "hidden" }, g.end);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

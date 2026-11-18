@@ -1,0 +1,57 @@
+{
+ "dur": 42.662,
+ "groups": 54,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 1.16,
+   "name": "no_entry_sign",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 4.36,
+   "name": "thinking_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 10.12,
+   "name": "money_with_wings",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 16.84,
+   "name": "warning",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 19.88,
+   "name": "shield",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 25.46,
+   "name": "x",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 33.54,
+   "name": "lock",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 38.34,
+   "name": "pray",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 37,
+ "missing": []
+}

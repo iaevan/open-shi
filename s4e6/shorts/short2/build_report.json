@@ -1,0 +1,63 @@
+{
+ "dur": 37.564,
+ "groups": 41,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 1.24,
+   "name": "mega",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 5.24,
+   "name": "sob",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 10.84,
+   "name": "speaking_head_in_silhouette",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 12.52,
+   "name": "thinking_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 18.32,
+   "name": "ear",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 20.0,
+   "name": "100",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 29.2,
+   "name": "microphone",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 33.36,
+   "name": "shield",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 36.0,
+   "name": "sparkles",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 32,
+ "missing": []
+}

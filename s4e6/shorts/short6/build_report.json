@@ -1,0 +1,57 @@
+{
+ "dur": 37.11,
+ "groups": 40,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 0.36,
+   "name": "dart",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.08,
+   "name": "double_vertical_bar",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 14.84,
+   "name": "microphone",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 19.9,
+   "name": "briefcase",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 25.82,
+   "name": "brain",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.7,
+   "name": "thought_balloon",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 30.7,
+   "name": "white_check_mark",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 32.94,
+   "name": "key",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 36,
+ "missing": []
+}

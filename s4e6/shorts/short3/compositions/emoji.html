@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .em { position: absolute; visibility: hidden; filter: drop-shadow(0 10px 18px rgba(20, 0, 18, 0.5)); transform-origin: 50% 60%; }
+  </style>
+  <div id="root" data-composition-id="emoji" data-width="1080" data-height="1920">
+    <img id="em0" class="em" src="assets/emoji/star-struck.png" alt="" style="left:70px;top:1112px;width:140px;height:140px" />
+    <img id="em1" class="em" src="assets/emoji/clipboard.png" alt="" style="left:808px;top:1418px;width:140px;height:140px" />
+    <img id="em2" class="em" src="assets/emoji/lock.png" alt="" style="left:70px;top:1112px;width:140px;height:140px" />
+    <img id="em3" class="em" src="assets/emoji/mega.png" alt="" style="left:808px;top:1418px;width:140px;height:140px" />
+    <img id="em4" class="em" src="assets/emoji/brain.png" alt="" style="left:70px;top:1112px;width:140px;height:140px" />
+    <img id="em5" class="em" src="assets/emoji/speech_balloon.png" alt="" style="left:808px;top:1418px;width:140px;height:140px" />
+    <img id="em6" class="em" src="assets/emoji/zap.png" alt="" style="left:808px;top:1418px;width:140px;height:140px" />
+    <img id="em7" class="em" src="assets/emoji/handshake.png" alt="" style="left:70px;top:1112px;width:140px;height:140px" />
+    <img id="em8" class="em" src="assets/emoji/crown.png" alt="" style="left:808px;top:1418px;width:140px;height:140px" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#em0", { visibility: "visible" }, 4.200);
+    tl.fromTo("#em0", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 4.200);
+    tl.to("#em0", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 4.460);
+    tl.to("#em0", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 4.600);
+    tl.to("#em0", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 6.200);
+    tl.set("#em0", { visibility: "hidden" }, 6.400);
+    tl.set("#em1", { visibility: "visible" }, 8.680);
+    tl.fromTo("#em1", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 8.680);
+    tl.to("#em1", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 8.940);
+    tl.to("#em1", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 9.080);
+    tl.to("#em1", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 10.680);
+    tl.set("#em1", { visibility: "hidden" }, 10.880);
+    tl.set("#em2", { visibility: "visible" }, 14.440);
+    tl.fromTo("#em2", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 14.440);
+    tl.to("#em2", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 14.700);
+    tl.to("#em2", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 14.840);
+    tl.to("#em2", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 16.440);
+    tl.set("#em2", { visibility: "hidden" }, 16.640);
+    tl.set("#em3", { visibility: "visible" }, 16.520);
+    tl.fromTo("#em3", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 16.520);
+    tl.to("#em3", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 16.780);
+    tl.to("#em3", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 16.920);
+    tl.to("#em3", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 18.520);
+    tl.set("#em3", { visibility: "hidden" }, 18.720);
+    tl.set("#em4", { visibility: "visible" }, 20.200);
+    tl.fromTo("#em4", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 20.200);
+    tl.to("#em4", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 20.460);
+    tl.to("#em4", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 20.600);
+    tl.to("#em4", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 22.200);
+    tl.set("#em4", { visibility: "hidden" }, 22.400);
+    tl.set("#em5", { visibility: "visible" }, 22.860);
+    tl.fromTo("#em5", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 22.860);
+    tl.to("#em5", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 23.120);
+    tl.to("#em5", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 23.260);
+    tl.to("#em5", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 24.860);
+    tl.set("#em5", { visibility: "hidden" }, 25.060);
+    tl.set("#em6", { visibility: "visible" }, 27.100);
+    tl.fromTo("#em6", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 27.100);
+    tl.to("#em6", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 27.360);
+    tl.to("#em6", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 27.500);
+    tl.to("#em6", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 29.100);
+    tl.set("#em6", { visibility: "hidden" }, 29.300);
+    tl.set("#em7", { visibility: "visible" }, 32.380);
+    tl.fromTo("#em7", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 32.380);
+    tl.to("#em7", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 32.640);
+    tl.to("#em7", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 32.780);
+    tl.to("#em7", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 34.380);
+    tl.set("#em7", { visibility: "hidden" }, 34.580);
+    tl.set("#em8", { visibility: "visible" }, 45.100);
+    tl.fromTo("#em8", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 45.100);
+    tl.to("#em8", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 45.360);
+    tl.to("#em8", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 45.500);
+    tl.to("#em8", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 47.100);
+    tl.set("#em8", { visibility: "hidden" }, 47.300);
+    window.__timelines["emoji"] = tl;
+  </script>
+</template>

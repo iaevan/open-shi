@@ -1,0 +1,54 @@
+{
+ "dur": 45.539,
+ "groups": 51,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 6.12,
+   "name": "zipper_mouth_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 11.16,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 15.24,
+   "name": "seedling",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 30.84,
+   "name": "mute",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 33.4,
+   "name": "repeat",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 35.36,
+   "name": "bulb",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 44.08,
+   "name": "100",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 33,
+ "missing": [
+  "justify every decision",
+  "soften every boundary."
+ ]
+}

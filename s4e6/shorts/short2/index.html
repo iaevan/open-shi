@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2E0A29; }
+      #big { position: absolute; left: 64px; top: 640px; width: 886px; height: 430px; border-radius: 36px; background: #1b0c18; z-index: 2; box-shadow: 0 22px 50px rgba(10, 0, 8, 0.55); }
+      #whip { position: absolute; inset: 0; border-radius: 36px; overflow: hidden; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      #cam video { position: absolute; left: 0; top: 0; width: 886px; height: 430px; object-fit: cover; opacity: 0; }
+      #ringBig { position: absolute; inset: -6px; border-radius: 42px; border: 6px solid #F6F3E9; box-shadow: 0 0 0 4px #4B5FA8, 0 0 40px 8px rgba(255, 255, 255, 0.35); pointer-events: none; }
+      .tag { position: absolute; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(46, 10, 41, 0.88); color: #F6F3E9; display: flex; align-items: center;
+             font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; white-space: nowrap; opacity: 0; }
+      #bigtags .tag { left: 20px; top: 18px; }
+      #bub { position: absolute; left: 701px; top: 955px; width: 230px; height: 230px; border-radius: 50%; z-index: 4; background: #1b0c18; box-shadow: 0 16px 40px rgba(10, 0, 8, 0.6); }
+      #bubcam { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+      #bubcam video { position: absolute; left: 0; top: 0; width: 230px; height: 230px; object-fit: cover; opacity: 0; }
+      #bubdim { position: absolute; inset: 0; border-radius: 50%; background: rgba(46, 10, 41, 0.28); pointer-events: none; }
+      #bubring { position: absolute; inset: -5px; border-radius: 50%; border: 5px solid #FFAE82; pointer-events: none; }
+      #bubtags .tag { left: 50%; bottom: -16px; transform: translateX(-50%); height: 36px; font-size: 19px; padding: 0 14px; }
+      #bar { position: absolute; left: 64px; top: 250px; width: 886px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
+      #bar-fill { position: absolute; inset: 0; border-radius: 4px; background: #ffffff; transform-origin: 0 50%; transform: scaleX(0); }
+      #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 7; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.564" data-width="1080" data-height="1920">
+      <div id="backdrop" data-composition-id="backdrop" data-composition-src="compositions/backdrop.html" data-start="0.000" data-duration="37.564" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 0"></div>
+      <div id="bar" data-layout-ignore><div id="bar-fill"></div></div>
+      <div id="big">
+        <div id="whip"><div id="cam">
+          <video id="vBG" class="clip" src="assets/guest_big.mp4" muted playsinline data-start="0" data-duration="37.564" data-track-index="1"></video>
+          <video id="vBH" class="clip" src="assets/host_big.mp4" muted playsinline data-start="0" data-duration="37.564" data-track-index="5"></video>
+        </div></div>
+        <div id="ringBig"></div>
+        <div id="bigtags">
+          <div id="tagBG" class="tag">FELICIA DAVIS</div>
+          <div id="tagBH" class="tag">CHERYL PULLINS</div>
+        </div>
+      </div>
+      <div id="bub">
+        <div id="bubcam">
+          <video id="vSG" class="clip" src="assets/guest_sq.mp4" muted playsinline data-start="0" data-duration="37.564" data-track-index="6"></video>
+          <video id="vSH" class="clip" src="assets/host_sq.mp4" muted playsinline data-start="0" data-duration="37.564" data-track-index="7"></video>
+        </div>
+        <div id="bubdim"></div>
+        <div id="bubring"></div>
+        <div id="bubtags">
+          <div id="tagSG" class="tag">FELICIA</div>
+          <div id="tagSH" class="tag">CHERYL</div>
+        </div>
+      </div>
+      <div id="flash" data-layout-ignore></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.000" data-duration="37.564" data-track-index="16" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.000" data-duration="37.564" data-track-index="17" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="emoji" data-composition-id="emoji" data-composition-src="compositions/emoji.html" data-start="0.000" data-duration="37.564" data-track-index="18" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="0.000" data-duration="37.564" data-track-index="19" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 9"></div>
+      <audio id="voice" src="assets/voice.m4a" data-start="0" data-duration="37.314" data-volume="1" data-track-index="2"></audio>
+      <audio id="music" src="assets/music.m4a" data-start="0" data-duration="37.564" data-volume="1" data-track-index="3"></audio>
+      <audio id="sfx" src="assets/sfx.m4a" data-start="0" data-duration="37.564" data-volume="0.4" data-track-index="4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vBG", { opacity: 1 }, 0.000); tl.set("#vBH", { opacity: 0 }, 0.000); tl.set("#vSH", { opacity: 1 }, 0.000); tl.set("#vSG", { opacity: 0 }, 0.000);
+      tl.set("#tagBG", { opacity: 1 }, 0.000); tl.set("#tagBH", { opacity: 0 }, 0.000); tl.set("#tagSH", { opacity: 1 }, 0.000); tl.set("#tagSG", { opacity: 0 }, 0.000);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.05, duration: 6.977, ease: "none", immediateRender: true }, 0.000);
+      tl.set("#vBG", { opacity: 1 }, 6.977); tl.set("#vBH", { opacity: 0 }, 6.977); tl.set("#vSH", { opacity: 1 }, 6.977); tl.set("#vSG", { opacity: 0 }, 6.977);
+      tl.set("#tagBG", { opacity: 1 }, 6.977); tl.set("#tagBH", { opacity: 0 }, 6.977); tl.set("#tagSH", { opacity: 1 }, 6.977); tl.set("#tagSG", { opacity: 0 }, 6.977);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.05, duration: 9.710, ease: "none", immediateRender: false }, 6.977);
+      tl.fromTo("#whip", { x: -34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 6.977);
+      tl.fromTo("#bub", { scale: 0.8 }, { scale: 1, duration: 0.34, ease: "back.out(2.4)", immediateRender: false }, 6.977);
+      tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 6.977);
+      tl.set("#vBG", { opacity: 1 }, 16.687); tl.set("#vBH", { opacity: 0 }, 16.687); tl.set("#vSH", { opacity: 1 }, 16.687); tl.set("#vSG", { opacity: 0 }, 16.687);
+      tl.set("#tagBG", { opacity: 1 }, 16.687); tl.set("#tagBH", { opacity: 0 }, 16.687); tl.set("#tagSH", { opacity: 1 }, 16.687); tl.set("#tagSG", { opacity: 0 }, 16.687);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.05, duration: 20.627, ease: "none", immediateRender: false }, 16.687);
+      tl.fromTo("#whip", { x: 34, scale: 1.09 }, { x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 16.687);
+      tl.fromTo("#bub", { scale: 0.8 }, { scale: 1, duration: 0.34, ease: "back.out(2.4)", immediateRender: false }, 16.687);
+      tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 16.687);
+      tl.fromTo("#whip", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 4.520);
+      tl.fromTo("#whip", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 12.600);
+      tl.fromTo("#whip", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 14.600);
+      tl.fromTo("#whip", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 20.080);
+      tl.fromTo("#whip", { y: -9 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, 36.080);
+      tl.fromTo("#bar-fill", { scaleX: 0 }, { scaleX: 1, duration: 37.564, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
