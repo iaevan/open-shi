@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find frozen stretches in the guest's tile of a Zoom-layout episode and report them per Short.
 
-    python3 -I tools/freeze_scan.py [episode.mp4]     # scans (about 2 min, cached in .cache/freeze_*.npy), prints the report
+    python3 -I tools/freeze_scan.py [episode.mp4]     # scans (about 2 min, cached next to the file as freeze_<name>_d?.npy), prints the report
 
 A tile counts as frozen when the picture does not change between frames (mean absolute difference of a 160x90 grey copy
 < 0.05). A talking person is never that still, so a frozen tile while the audio runs is a freeze in the file, not in the cutting.
@@ -17,6 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 EP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, ".cache", "episode.mp4")
 CACHE = os.path.dirname(EP)
+STEM = os.path.splitext(os.path.basename(EP))[0]
+DG, DH = os.path.join(CACHE, f"freeze_{STEM}_dg.npy"), os.path.join(CACHE, f"freeze_{STEM}_dh.npy")
 FPS, THR = 30, 0.05
 HOST, GUEST = (26, 191), (653, 191)      # tile origins in the 1280x720 frame
 
@@ -38,8 +40,8 @@ def scan():
             dh.append(d[:, :w].mean())
             dg.append(d[:, w:].mean())
         prev = a
-    np.save(os.path.join(CACHE, "freeze_dh.npy"), np.array(dh, np.float32))
-    np.save(os.path.join(CACHE, "freeze_dg.npy"), np.array(dg, np.float32))
+    np.save(DH, np.array(dh, np.float32))
+    np.save(DG, np.array(dg, np.float32))
 
 
 def runs(d, min_s):
@@ -59,9 +61,9 @@ def runs(d, min_s):
 
 
 def main():
-    if not os.path.exists(os.path.join(CACHE, "freeze_dg.npy")):
+    if not os.path.exists(DG):
         scan()
-    dg, dh = np.load(os.path.join(CACHE, "freeze_dg.npy")), np.load(os.path.join(CACHE, "freeze_dh.npy"))
+    dg, dh = np.load(DG), np.load(DH)
     rg, rh = runs(dg, 1.0), runs(dh, 1.0)
     print(f"episode {len(dg) / FPS:.0f}s: guest tile still in {100 * (dg < THR).mean():.1f}% of frames, {len(rg)} stretches >= 1 s ({sum(b - a for a, b in rg):.0f} s); "
           f"host tile {100 * (dh < THR).mean():.1f}% of frames, {len(rh)} stretches >= 1 s")
