@@ -17,14 +17,16 @@ The audio of both files lines up to within 0.02 s, so the same moments were cut.
 
 ## Which Shorts are affected (time inside the Short)
 
-| Short | Felicia's picture is a still |
+| Short | Felicia's picture is a still (or refreshes only about once a second) |
 |---|---|
 | 1 One more year, two strokes | 30.1–40.2 s (the last ~10 s) |
-| 2 Her own voice | clean |
-| 3 Why prepared women freeze | clean |
+| 2 Her own voice | 19.3–20.5 s |
+| 3 Why prepared women freeze | 17.7–21.5 s |
 | 4 Are you enforcing your boundaries | 6.1–11.2 s |
-| 5 Stop over-explaining | clean |
+| 5 Stop over-explaining | 2.3–3.8, 4.4–5.7 and 6.3–9.1 s, only in her bubble while Cheryl speaks |
 | 6 Stop putting it on pause | 4.7–22.8 s and 34.6–36.4 s |
+
+(An earlier table here listed Shorts 2, 3 and 5 as clean; that was measured on the YouTube-sourced file with a stricter test. The windows above come from the StreamYard export that the Shorts are now cut from.)
 
 ## What the Shorts do about it
 
