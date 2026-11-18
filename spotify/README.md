@@ -9,6 +9,7 @@ Audio-only versions of each HOPE Chat Live episode for Spotify: the intro and ou
 | S4E3 · The Art of Mentorship with Shawn Cunningham | [`S4E3/`](S4E3/) | Done: 65:19, ready to upload. Start with [`S4E3/episode-details.md`](S4E3/episode-details.md). |
 | S4E4 · The Art of Restoring Your Energy with Michelle McCoy | [`S4E4/`](S4E4/) | Done: 36:55, ready to upload. Start with [`S4E4/episode-details.md`](S4E4/episode-details.md). |
 | S4E5 · The Art of Gathering with Erica McLain | [`S4E5/`](S4E5/) | Done: 52:47, ready to upload. Start with [`S4E5/episode-details.md`](S4E5/episode-details.md). |
+| S4E6 · The Art of Owning Your Brilliance with Felicia Davis | [`S4E6/`](S4E6/) | Done: 29:48, ready to upload. Start with [`S4E6/episode-details.md`](S4E6/episode-details.md). A raw transcript of the original video is in the folder too. |
 
 ## S4E1, what was done
 
@@ -86,18 +87,33 @@ The source is one MP4 (53:29) downloaded from Google Drive into `.cache/s4e5_sou
 - **Checked:** the loudest stretch removed by the pause tightening is -35.5 dBFS (speech is -10 to -25), so no speech was lost; the finished MP3, transcribed again, matches the source transcript at 98% word for word; all four hand-cut joins read cleanly (each candidate cut point was test-joined and transcribed before I picked it, because the recording's transcript times drift here); the chapter times land on the line they name. Not listened to (I cannot play audio here).
 - **Cover:** same art, the new pill reads THE ART OF GATHERING. The host is Andrea Harrison, so the MP3's artist tag is her name.
 
+## S4E6, what was done
+
+The source is one MP4 (32:12) downloaded from Google Drive into `.cache/s4e6_source.mp4` (git-ignored). `S4E6/S4E6_raw_transcript.txt` is the uncorrected transcript of that original video. Same recipe, same tools (`episodes/s4e6.py`).
+
+This stream had several connection drops on the guest's side, so most of the cutting is around them: 8 hand cuts, 185 s.
+
+- **Start** at "Welcome back to Hope Chat Live" (18.8 s in). The first 18 s are "Go live… we're live… hold your breath". "Go" runs straight into "Welcome" with no pause, so I placed the cut by transcribing test joins until no stray "go" was left.
+- **Cut:** the freeze in the stroke story ("Uh-oh… did I go out?… Froze, okay, yeah"), three "we lost you / she's reconnecting" stretches (the guest's restated answer after the second one is dropped, since the point had already been made), "the tech gremlins", "we have your website up on the screen", "Hang on, I'll be backstage with you", and the sponsor read's "link in the chat or the bio" line.
+- **Left in on purpose:** one short stretch around 17:57 to 18:18 where host and guest overlap during a lag (I could not tell the voices apart well enough to cut it cleanly), the sponsor read, and "put those links in the chat".
+- **Tightened** 29 pauses of 0.9 s or more (17 s). Most long gaps in this recording were the dropouts, which are cut.
+- **Tool change:** the click-skipping rule in the pause cutter now also skips a short burst with a decaying tail, not only a bare tick.
+- **Mastered** the same way: -16 LUFS, -2.3 dBTP, MP3 128 kbps CBR.
+- **Checked:** the loudest stretch removed by the pause tightening is -35.1 dBFS (speech is -10 to -25); the finished MP3, transcribed again, matches the source transcript at 98% word for word; every hand-cut join reads cleanly in the transcript of the finished MP3; the chapter times land on the line they name. Not listened to (I cannot play audio here).
+- **Cover:** same art. The pill reads OWNING YOUR BRILLIANCE: the full "THE ART OF OWNING YOUR BRILLIANCE" does not fit in a pill of the same size without getting too small to read.
+
 ## Folder layout
 
 ```
 spotify/
   assets/                  INTRO / OUTRO bumpers you sent, the season art (cover-source-s4.webp)
-  episodes/s4e1-5.py         the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
+  episodes/s4e1-6.py         the edit plans: start/end, hand cuts, pause rule, tags, transcript spelling fixes
   tools/
     build_episode.py       cut, tighten, add bumpers, master, tag, write the MP3
     make_cover.py          season art + episode-name pill
     transcribe.py          word-level transcription (Parakeet TDT via sherpa-onnx)
     make_transcript.py     .txt and .srt from that transcription
-  S4E1/ to S4E5/           the deliverables (MP3, covers, details, transcript, edit list, build report)
+  S4E1/ to S4E6/           the deliverables (MP3, covers, details, transcript, edit list, build report)
   .cache/                  intermediate audio (git-ignored)
 ```
 
@@ -111,4 +127,4 @@ python3 -I spotify/tools/build_episode.py s4e1 --encode-only  # new tags/cover, 
 python3 -I spotify/tools/make_cover.py "The Art of Healing" spotify/S4E1/S4E1_cover
 ```
 
-For another episode: copy `episodes/s4e3.py` to a new file, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). All five Season 4 episodes are done.
+For another episode: copy `episodes/s4e3.py` to a new file, point `chunks` at its files, transcribe it, read the transcript for the real start, retakes and asides, and put those cut points in (place each one from the audio energy, not the transcript times). The cover script takes any episode name (long names shrink to fit; below a readable size it stops and asks for a shorter name). All six Season 4 episodes are done.

@@ -1,0 +1,240 @@
+{
+ "slug": "S4E6",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 18.82,
+   "src_end": 67.001,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 67.389,
+   "src_end": 119.656,
+   "body_start": 48.161
+  },
+  {
+   "src_start": 120.2,
+   "src_end": 173.374,
+   "body_start": 100.408
+  },
+  {
+   "src_start": 173.896,
+   "src_end": 197.692,
+   "body_start": 153.563
+  },
+  {
+   "src_start": 198.089,
+   "src_end": 213.685,
+   "body_start": 177.339
+  },
+  {
+   "src_start": 214.182,
+   "src_end": 269.836,
+   "body_start": 192.916
+  },
+  {
+   "src_start": 297.189,
+   "src_end": 358.568,
+   "body_start": 248.77
+  },
+  {
+   "src_start": 359.1,
+   "src_end": 511.984,
+   "body_start": 310.129
+  },
+  {
+   "src_start": 512.546,
+   "src_end": 550.501,
+   "body_start": 462.994
+  },
+  {
+   "src_start": 550.839,
+   "src_end": 631.252,
+   "body_start": 500.929
+  },
+  {
+   "src_start": 631.734,
+   "src_end": 657.881,
+   "body_start": 581.322
+  },
+  {
+   "src_start": 658.289,
+   "src_end": 680.13,
+   "body_start": 607.449
+  },
+  {
+   "src_start": 680.994,
+   "src_end": 684.79,
+   "body_start": 629.271
+  },
+  {
+   "src_start": 685.275,
+   "src_end": 892.196,
+   "body_start": 633.047
+  },
+  {
+   "src_start": 934.532,
+   "src_end": 1051.437,
+   "body_start": 840.118
+  },
+  {
+   "src_start": 1108.679,
+   "src_end": 1114.272,
+   "body_start": 957.223
+  },
+  {
+   "src_start": 1114.734,
+   "src_end": 1168.088,
+   "body_start": 962.796
+  },
+  {
+   "src_start": 1168.533,
+   "src_end": 1194.173,
+   "body_start": 1016.131
+  },
+  {
+   "src_start": 1195.922,
+   "src_end": 1237.209,
+   "body_start": 1041.751
+  },
+  {
+   "src_start": 1237.679,
+   "src_end": 1248.464,
+   "body_start": 1083.018
+  },
+  {
+   "src_start": 1248.93,
+   "src_end": 1325.052,
+   "body_start": 1093.784
+  },
+  {
+   "src_start": 1325.456,
+   "src_end": 1381.548,
+   "body_start": 1169.886
+  },
+  {
+   "src_start": 1382.057,
+   "src_end": 1399.319,
+   "body_start": 1225.958
+  },
+  {
+   "src_start": 1400.08,
+   "src_end": 1472.336,
+   "body_start": 1243.201
+  },
+  {
+   "src_start": 1501.09,
+   "src_end": 1572.137,
+   "body_start": 1315.657
+  },
+  {
+   "src_start": 1580.011,
+   "src_end": 1581.097,
+   "body_start": 1386.904
+  },
+  {
+   "src_start": 1581.468,
+   "src_end": 1583.112,
+   "body_start": 1387.969
+  },
+  {
+   "src_start": 1583.785,
+   "src_end": 1593.651,
+   "body_start": 1389.594
+  },
+  {
+   "src_start": 1594.244,
+   "src_end": 1604.72,
+   "body_start": 1399.44
+  },
+  {
+   "src_start": 1605.123,
+   "src_end": 1609.027,
+   "body_start": 1409.896
+  },
+  {
+   "src_start": 1609.572,
+   "src_end": 1699.863,
+   "body_start": 1413.781
+  },
+  {
+   "src_start": 1700.31,
+   "src_end": 1728.653,
+   "body_start": 1504.052
+  },
+  {
+   "src_start": 1731.944,
+   "src_end": 1742.226,
+   "body_start": 1532.545
+  },
+  {
+   "src_start": 1743.666,
+   "src_end": 1781.686,
+   "body_start": 1542.807
+  },
+  {
+   "src_start": 1782.229,
+   "src_end": 1795.905,
+   "body_start": 1580.807
+  },
+  {
+   "src_start": 1806.41,
+   "src_end": 1832.475,
+   "body_start": 1594.684
+  },
+  {
+   "src_start": 1832.767,
+   "src_end": 1908.299,
+   "body_start": 1620.729
+  },
+  {
+   "src_start": 1917.564,
+   "src_end": 1928.65,
+   "body_start": 1696.411
+  }
+ ],
+ "cuts": [
+  {
+   "a": 269.836,
+   "b": 297.189,
+   "note": "Guest froze mid-story: drops \"And that, um, uh-oh... Did I go out? Just a little bit... Froze, okay, yeah. So I ended up having two stress and two strokes.\" so it reads \"...two stress-induced strokes. And you know, what was actually kind of sad...\""
+  },
+  {
+   "a": 892.196,
+   "b": 934.532,
+   "note": "Connection drop: drops \"I think we lost you again, Felicia... she is reconnecting... what was the last thing you heard?... Okay, the nervous system regulation\" so \"...at the heart of it. Yeah, so the nervous system regulation piece...\""
+  },
+  {
+   "a": 1051.437,
+   "b": 1108.679,
+   "note": "Second drop: drops the host filling (\"she's having some tech issues... there she is, she's back\") and the guest's restated answer after reconnecting, so \"...can you really be a powerful leader. And so that's what the voice sovereignty framework is about: regulate, communicate, lead.\""
+  },
+  {
+   "a": 1472.336,
+   "b": 1501.09,
+   "note": "Third drop: drops \"You just gotta love technology... we're coming to a close... I'm gonna give a little bit of time for Felicia to come back... There she is.\""
+  },
+  {
+   "a": 1572.137,
+   "b": 1580.011,
+   "note": "Drops \"The tech gremlins that are coming. Yes, child. Yes, the tech gremlins are something else.\""
+  },
+  {
+   "a": 1728.653,
+   "b": 1731.944,
+   "note": "On-screen aside: drops \"We have your website here up on the screen.\""
+  },
+  {
+   "a": 1795.905,
+   "b": 1806.41,
+   "note": "Drops \"You are welcome. It certainly has. Hang on, and I'll be backstage with you in just a second. Awesome.\""
+  },
+  {
+   "a": 1908.299,
+   "b": 1917.564,
+   "note": "Sponsor read: drops \"You can find the book using the link in the chat or the bio, link in bio at Hope Magazine.\""
+  }
+ ],
+ "outro_start_in_final": 1745.496,
+ "final_duration": 1787.977
+}

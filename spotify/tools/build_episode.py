@@ -123,19 +123,26 @@ def snap(a, t, span=0.04):
 
 
 def skip_tick(a, cb, limit):
-    """If an isolated tick (mouth click, key tap: a 3 ms burst above -32 dBFS followed by near-silence) sits right at
-    the start of what we keep, move the cut past it, so the pause cut doesn't leave it next to the speech."""
+    """If a mouth click or key tap (a 3 ms burst above -32 dBFS, with or without a short decaying tail) sits right at
+    the start of what we keep, move the cut past it and its tail, so a pause cut doesn't leave it next to the speech.
+    The cut moves to the first spot where 50 ms of near-silence (below -42 dBFS) follows; nothing moves if that would
+    leave less than 0.15 s before the next speech."""
     w = int(0.003 * SR)
-    i0, i1 = int((cb - 0.01) * SR), int(min(cb + 0.15, limit) * SR)
+    i0, i1 = int((cb - 0.01) * SR), int(min(cb + 0.45, limit) * SR)
     seg = a[i0:i1]
     n = len(seg) // w
     if n < 24:
         return cb
     r = 10 * np.log10((seg[:n * w].astype(np.float64).reshape(n, w) ** 2).mean(1) + 1e-12)
-    for k in range(n - 20):
-        if r[k] > -32 and r[k + 7:k + 20].max() < -42:
-            moved = (i0 + (k + 1) * w) / SR + 0.03
+    loud = np.where(r[:17] > -32)[0]          # a burst within the first ~50 ms of the kept piece
+    if len(loud) == 0:
+        return cb
+    for k in range(int(loud[0]) + 1, n - 17):
+        if r[k:k + 17].max() < -42:
+            moved = (i0 + k * w) / SR
             return moved if moved < limit else cb
+        if r[k] > -22 and k > 17:              # speech has started: the burst was part of it
+            return cb
     return cb
 
 
