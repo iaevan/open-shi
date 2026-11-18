@@ -1,4 +1,8 @@
-"""Backing track and sound effects for the S4E5 recap, both made in code (numpy), same family as the Season 4 film.
+"""Sound effects (made in code, numpy) and the backing track for the recap.
+
+Backing track (S4E6): the ElevenLabs Music instrumental in shorts/music/, laid under the conversation (see write_music). The S4E5 recap's coded bed is kept as write_music_coded.
+
+The coded bed: made in code (numpy), same family as the Season 4 film.
 
 Backing track: warm, hopeful instrumental in C major / A minor at 84 bpm (Rhodes-style electric piano, sub bass, soft pad,
 kalimba-like motif, light swung drums), arranged to the reel: a quiet start, a gentle groove under the stories, a resolved
@@ -48,7 +52,7 @@ def _plan(n_bars):
     return plan
 
 
-def write_music(assets_dir, dur, montage, sting, seed=11):
+def write_music_coded(assets_dir, dur, montage, sting, seed=11):
     # a mono 8 kHz track holding only the conversation, where it sits in the reel (the ducking reference)
     ref = os.path.join(assets_dir, "..", "..", ".cache", "voice_timeline.wav")
     os.makedirs(os.path.dirname(ref), exist_ok=True)
@@ -78,3 +82,54 @@ def write_music(assets_dir, dur, montage, sting, seed=11):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "aac", "-b:a", "192k", os.path.join(assets_dir, "music.m4a")], check=True)
     os.remove(wav)
     print(f"  music: {bars} bars at {bars and dur / bars / 4 and 60 / (dur / bars / 4):.1f} bpm")
+
+
+TRACK = os.environ.get("RECAP_MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shorts", "music", "HOPE-recap-bg-elevenlabs-v2_5.mp3"))
+UNDER_VOICE_LU = 18.0
+DUCK = 0.28
+
+
+def _decode(path, extra=()):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, *extra, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).reshape(-1, 2)
+
+
+def _lufs(arr):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128", "-f", "null", "-"],
+                       input=arr.tobytes(), capture_output=True)
+    t = r.stderr.decode()
+    return float(t[t.rindex("Summary"):].split("I:")[1].split("LUFS")[0])
+
+
+def write_music(assets_dir, dur, montage, sting, seed=11):
+    """The ElevenLabs track under the reel: 18 LU under the conversation, ducked a few dB while someone speaks (and opening up in the
+    pauses and under the call to action), a touch louder while the track is still sparse, a long fade at the end."""
+    import math
+    n = int(dur * SR)
+    voice = _decode(montage)
+    voice = np.pad(voice, ((int(sting * SR), 0), (0, 0)))
+    voice = np.pad(voice, ((0, max(0, n - len(voice))), (0, 0)))[:n]
+    music = _decode(TRACK)
+    music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))[:n]
+    speech = voice[int(sting * SR):]
+    gain = 10 ** ((_lufs(speech) - UNDER_VOICE_LU - _lufs(music[int(sting * SR):])) / 20)
+    tt = np.arange(n) / SR
+    intro = 1 + 0.55 * (1 - np.clip((tt - 9.2) / 1.2, 0, 1))
+    env = np.abs(voice).max(1)
+    k = int(SR * 0.02)
+    env = np.convolve(env, np.ones(k) / k, "same")
+    sm = np.zeros_like(env)
+    a_att, a_rel = math.exp(-1 / (SR * 0.04)), math.exp(-1 / (SR * 0.45))
+    acc, step = 0.0, 48
+    for i in range(0, n, step):
+        x = env[i]
+        acc = x + (acc - x) * (a_att if x > acc else a_rel)
+        sm[i:i + step] = acc
+    duck = 1 - DUCK * np.clip(sm / 0.12, 0, 1)
+    fade = np.clip((dur - tt) / 2.4, 0, 1) ** 1.5
+    bed = music * (gain * intro * duck * fade * np.clip(tt / 0.15, 0, 1))[:, None]
+    wav = os.path.join(assets_dir, "music.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", wav], input=bed.astype(np.float32).tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "aac", "-b:a", "192k", os.path.join(assets_dir, "music.m4a")], check=True)
+    os.remove(wav)
+    print(f"  music: ElevenLabs track, gain {20 * math.log10(gain):+.1f} dB")

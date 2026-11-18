@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build the S4E5 recap reel (9:16, ~105 s) as a HyperFrames project in s4e5/recap/.
+"""Build the S4E6 recap reel (9:16, ~110 s) as a HyperFrames project in s4e6/recap/.
 
     python3 -I tools/segdefs.py           # the cut points (set by hand on the audio)
     python3 -I tools/prepare_recap.py     # cut the montage clip (needs ffmpeg + .cache/episode.mp4)
     python3 -I tools/transcribe.py recap/assets/montage.mp4 transcripts/montage.json   # caption timing, from the cut audio
     python3 -I tools/build_recap.py       # write index.html, compositions/, backing track + sound effects
 
-Episode 5: "The Art of Gathering", host Andrea Harrison, guest Erica McLain (Living Lux Lab).
+Episode 6: "The Art of Owning Your Brilliance", host Cheryl Pullins, guest Felicia Davis (House of Vocal Empowerment).
 SEGMENTS come from tools/segdefs.py. Who speaks in each was checked on the video (the tiles) and by reading the transcript.
+Felicia's picture freezes in stretches of the recording; every segment where she is on screen was chosen outside them (tools/freeze_scan.py).
 """
 import json
 import os
@@ -33,16 +34,16 @@ DARK_TEAL = "#2F8FA8"
 DARK_ORANGE = "#D4601E"
 DEEP_MAGENTA = "#8E2A6F"
 CHAPTERS = [
-    dict(num="01", title="Meet Erica", color=MAGENTA),
-    dict(num="02", title="Design is biology", color=BLUE),
-    dict(num="03", title="Your taste stays", color=DARK_ORANGE),
-    dict(num="04", title="More than five senses", color=ROSE),
-    dict(num="05", title="Conversation zones", color=DARK_TEAL),
-    dict(num="06", title="Okay to step away", color=SLATE),
-    dict(num="07", title="Honor yourself", color=DEEP_MAGENTA),
+    dict(num="01", title="Meet Felicia", color=MAGENTA),
+    dict(num="02", title="One more year", color=DARK_ORANGE),
+    dict(num="03", title="Who is that?", color=BLUE),
+    dict(num="04", title="Every seat has a leader", color=DARK_TEAL),
+    dict(num="05", title="Enforce your boundaries", color=ROSE),
+    dict(num="06", title="Regulate, communicate, lead", color=DEEP_MAGENTA),
+    dict(num="07", title="Stop putting it on pause", color=SLATE),
 ]
-INK = {0: MAGENTA, 1: BLUE, 2: "#B9500F", 3: "#C13D66", 4: "#237A93", 5: SLATE, 6: DEEP_MAGENTA}
-FIXES = {"McClain": "McLain"}  # the name, as the ASR spells it -> as it is written
+INK = {0: MAGENTA, 1: "#B9500F", 2: BLUE, 3: "#237A93", 4: "#C13D66", 5: DEEP_MAGENTA, 6: SLATE}
+FIXES = {}  # nothing to respell: the ASR hears the names right
 
 
 def cfg_for(offs):
@@ -57,8 +58,8 @@ def cfg_for(offs):
     return segs, chapters, offs[-1][1]
 
 
-TEXT_FIXES = {(1, "Every"): "Because every"}  # (segment, heard word) -> what was said (the ASR dropped "Because")
-DROP = {(3, "like", 0), (7, "right", 0)}  # (segment, heard word, n-th occurrence): words the ASR heard that were not said (a filler, a breath before "So")
+TEXT_FIXES = {(2, "when"): "The"}  # (segment, heard word) -> what was said (the ASR hears "when the second one" after the jump cut)
+DROP = set()  # (segment, heard word, n-th occurrence): words the ASR heard that were not said
 MOVE_BACK = set()  # a word stamped just after the cut that is really the last word of the previous segment
 
 
@@ -122,70 +123,70 @@ def main():
     sfx = Sfx()
     b = Beats(dur, sfx)
     ch = chapters
-    S = segs  # S[0] intro, S[1] design is biology, S[2] your taste, S[3] senses, S[4..5] conversation zones / tablecloth,
-    #           S[6..7] step away (Erica, Andrea), S[8..10] honor yourself
+    S = segs  # S[0] Cheryl introduces Felicia, S[1..2] one more year / strokes / walk-talk-write, S[3] "who is that?", S[4] every seat has a leader,
+    #           S[5..6] boundaries, S[7] regulate-communicate-lead, S[8..9] iterate / put it on pause (Felicia), S[10] Cheryl: just one thing
 
-    # ---- 01 Meet Erica: welcome sticker, then her credentials pop in as Andrea says them
+    # ---- 01 Meet Felicia: welcome sticker, then her credentials pop in as Cheryl says them
     t0 = ch[0]["t0"]
-    b.sticker(t0 + 0.4, t0 + 4.4, "👋🏾", "Welcome, <em>Erica McLain</em>", MAGENTA, w=960, size=38)
-    t_ol, t_st, t_fb = at(words, "Olympian,", 0), at(words, "Stanford,", 0), at(words, "Facebook", 0)
-    b.confetti(t_ol - 0.1, 540, 1000, n=30, spread=380, seed=5, dur=1.5, gain=0.2)
-    b.chips(t_ol - 0.45, ch[0]["t1"] - 0.1, "She is a…", [(t_ol, "Former Olympian"), (t_st, "Stanford + Berkeley trained"), (t_fb, "Facebook + Google product leader")],
+    t_fo, t_cr, t_jo = at(words, "founder", 0), at(words, "creator", 0), at(words, "John", 0)
+    b.sticker(t0 + 0.3, t_fo - 0.45, "\U0001F44B\U0001F3FE", "Welcome, <em>Felicia Davis</em>", MAGENTA, w=960, size=38)
+    b.confetti(t_fo - 0.1, 540, 1000, n=28, spread=380, seed=5, dur=1.5, gain=0.2)
+    b.chips(t_fo - 0.45, ch[0]["t1"] - 0.1, "She is\u2026", [(t_fo, "Founder, House of Vocal Empowerment"), (t_cr, "Creator of Voice Sovereignty"), (t_jo, "John Maxwell Certified")],
             MAGENTA, INK[0])
 
-    # ---- 02 design is biology
+    # ---- 02 one more year: the stakes, then the two strokes, then walk / talk / write again
     t1 = ch[1]["t0"]
-    t_dec = at(words, "decor,", 1)
-    b.sticker(t1 + 0.25, t_dec - 0.05, "🧠", "Rooms change how we <em>feel, focus, sleep</em>", BLUE, w=980, size=34)
-    b.quote(t_dec - 0.45, t_dec + 3.9, "Design is not decor, <em>it's biology.</em>", "Erica McLain", BLUE, INK[1], size=56)
-    t_ch = at(words, "chemically.", 1)
-    b.sticker(t_ch - 1.6, ch[1]["t1"] - 0.1, "🧪", "Every room is affecting you <em>chemically</em>", BLUE, w=980, size=34)
+    t_two = at(words, "two", 1)
+    b.sticker(t1 + 0.3, t_two - 1.35, "\U0001F4BC", "Chasing <em>one more year</em>", DARK_ORANGE, w=900, size=40)
+    b.stat(t_two - 1.05, S[1]["m1"] - 0.05, "\U0001F6A8", "2", "stress-induced strokes", DARK_ORANGE, INK[1], t_big=t_two - 0.35)
+    b.sticker(S[2]["m0"] + 0.3, S[2]["m1"] - 0.05, "\U0001F331", "Learning to <em>walk, talk, write</em> again", DARK_ORANGE, w=1000, size=34)
 
-    # ---- 03 your taste stays
+    # ---- 03 who is that?
     t2 = ch[2]["t0"]
-    t_de, t_ta, t_sy = at(words, "design", 2), at(words, "taste,", 2), at(words, "style", 2)
-    b.sticker(t2 + 0.3, t_de - 0.1, "🎨", "Science meets <em>style</em>", DARK_ORANGE, w=900, size=40)
-    b.chips(t_de - 0.4, ch[2]["t1"] - 0.1, "Nothing to change:", [(t_de, "The design"), (t_ta, "Your taste"), (t_sy, "Your style")], DARK_ORANGE, INK[2])
-    b.confetti(ch[2]["t1"] - 1.7, 540, 1000, n=24, spread=380, seed=6, dur=1.4, gain=0.16)
+    t_who = at(words, "Who", 3)
+    b.sticker(t2 + 0.25, t_who - 1.05, "\U0001F399\uFE0F", "Her voice came back <em>different</em>", BLUE, w=980, size=34)
+    b.quote(t_who - 1.0, ch[2]["t1"] - 0.02, "Who <em>is that?</em>", "Felicia Davis", BLUE, INK[2], size=64)
 
-    # ---- 04 more than five senses
+    # ---- 04 every seat has a leader
     t3 = ch[3]["t0"]
-    b.sticker(t3 + 0.35, at(words, "Depending", 3) - 0.1, "👂", "Five senses? <em>Not quite.</em>", ROSE, w=900, size=40)
-    t_eight = at(words, "eight", 3)
-    b.stat(t_eight - 1.1, ch[3]["t1"] - 0.05, "🌈", "8", "primary senses, not five", ROSE, INK[3], t_big=t_eight - 0.5)
+    t_ev = at(words, "every", 4)
+    b.sticker(t3 + 0.3, t_ev - 0.35, "\U0001F4BA", "No matter what <em>title</em> you hold", DARK_TEAL, w=940, size=38)
+    b.quote(t_ev - 0.4, ch[3]["t1"] - 0.1, "Every seat <em>has a leader.</em>", "Felicia Davis", DARK_TEAL, INK[3], size=58)
+    b.confetti(ch[3]["t1"] - 1.8, 540, 1000, n=26, spread=380, seed=6, dur=1.4, gain=0.16)
 
-    # ---- 05 conversation zones
+    # ---- 05 boundaries
     t4 = ch[4]["t0"]
-    t_cz = at(words, "conversation", 4)
-    b.sticker(t4 + 0.3, S[4]["m1"] - 0.05, "🪑", "Create <em>conversation zones</em>", DARK_TEAL, w=960, size=38)
-    b.sticker(S[5]["m0"] + 0.25, S[5]["m1"] - 0.05, "🧺", "A tablecloth <em>dampens noise</em>", DARK_TEAL, w=960, size=38)
-    b.confetti(t_cz + 0.4, 540, 1000, n=22, spread=360, seed=8, dur=1.3, gain=0.16)
+    b.sticker(t4 + 0.3, S[5]["m1"] - 0.05, "\U0001F6E1\uFE0F", "Boundaries you <em>will and won't tolerate</em>", ROSE, w=1000, size=33)
+    t_enf = at(words, "enforcing", 6)
+    b.quote(t_enf - 1.1, ch[4]["t1"] - 0.1, "Are you <em>enforcing</em> them?", "Felicia Davis", ROSE, INK[4], size=56)
 
-    # ---- 06 okay to step away
+    # ---- 06 regulate, communicate, lead
     t5 = ch[5]["t0"]
-    b.sticker(t5 + 0.4, S[6]["m1"] - 0.05, "🚗", "Feeling tense? <em>Step out for a moment</em>", SLATE, w=980, size=34)
-    b.quote(S[7]["m0"] + 0.25, ch[5]["t1"] - 0.1, "If you feel that way, <em>step away.</em>", "Andrea Harrison", SLATE, INK[5], size=54)
+    t_re, t_co, t_le = at(words, "regulate,", 7), at(words, "communicate,", 7), at(words, "lead.", 7)
+    b.chips(t5 + 0.2, ch[5]["t1"] - 0.1, "Three pillars:", [(t_re, "Regulate"), (t_co, "Communicate"), (t_le, "Lead")], DEEP_MAGENTA, INK[5])
+    b.confetti(ch[5]["t1"] - 2.0, 540, 1000, n=28, spread=380, seed=8, dur=1.5, gain=0.18)
 
-    # ---- 07 honor yourself
+    # ---- 07 stop putting it on pause
     t6 = ch[6]["t0"]
-    b.sticker(t6 + 0.4, S[8]["m1"] - 0.05, "💛", "Honor <em>yourself</em>", DEEP_MAGENTA, w=860, size=42)
-    b.quote(S[9]["m0"] + 0.2, S[9]["m1"] - 0.05, "There's literally <em>a science</em> behind how you're feeling.", "Erica McLain", DEEP_MAGENTA, INK[6], size=46)
-    b.sticker(S[10]["m0"] + 0.2, S[10]["m1"] - 0.05, "🤍", "There's nothing <em>wrong with you</em>", DEEP_MAGENTA, w=960, size=36)
-    b.confetti(ch[6]["t1"] - 2.0, 540, 1000, n=32, spread=380, seed=9, dur=1.5, gain=0.2)
+    t_its = at(words, "It's", 8)
+    b.sticker(t6 + 0.3, t_its - 0.2, "\U0001F501", "Iterate your way <em>to success</em>", SLATE, w=940, size=38)
+    b.quote(t_its - 0.1, S[8]["m1"] - 0.05, "It's not gonna be perfect, <em>and that is okay.</em>", "Felicia Davis", SLATE, INK[6], size=44)
+    b.sticker(S[9]["m0"] + 0.1, S[9]["m1"] - 0.05, "\u23F8\uFE0F", "Stop putting it <em>on pause</em>", SLATE, w=940, size=40)
+    b.sticker(S[10]["m0"] + 0.2, S[10]["m1"] - 0.05, "\u261D\U0001F3FE", "Just <em>one thing</em>", SLATE, w=760, size=44)
+    b.confetti(ch[6]["t1"] - 2.4, 540, 1000, n=32, spread=380, seed=9, dur=1.5, gain=0.2)
 
-    heroes = [find_in(words, "former Olympian,", 0),
-              find_in(words, "design is not decor,", 1),
-              find_in(words, "it's biology.", 1),
-              find_in(words, "It measurably is", 1),
-              find_in(words, "needs to change at all.", 2),
-              find_in(words, "eight primary ones,", 3),
-              find_in(words, "conversation zones.", 4),
-              find_in(words, "noise-dampening.", 5),
-              find_in(words, "and that's okay,", 6),
-              find_in(words, "step away.", 7),
-              find_in(words, "honoring yourself.", 8),
-              find_in(words, "literally a science", 9),
-              find_in(words, "honor yourself.", 10)]
+    heroes = [find_in(words, "Felicia Davis,", 0),
+              find_in(words, "one more year.", 1),
+              find_in(words, "two stress-induced strokes", 1),
+              find_in(words, "walk, talk, write,", 2),
+              find_in(words, "Who is that?", 3),
+              find_in(words, "Every seat has a leader.", 4),
+              find_in(words, "will and will not tolerate,", 5),
+              find_in(words, "are you enforcing those boundaries?", 6),
+              find_in(words, "regulate, communicate, and lead.", 7),
+              find_in(words, "and that is okay.", 8),
+              find_in(words, "putting on pause.", 9),
+              find_in(words, "Just one thing.", 10)]
     heroes = sorted(set(heroes))
     groups = build_groups(words, heroes)
     for g in groups:
@@ -217,12 +218,12 @@ def main():
     write_index(cfg, out)
     for name in ("hyperframes.json", "AGENTS.md", "CLAUDE.md", "package.json"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, name))
-    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E5 recap reel"}))
+    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E6 recap reel"}))
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     for name in ("gsap.min.js", "logo.png"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, "assets", name))
 
-    # backing track (ducked under the voice) + soft sound effects
+    # backing track (the ElevenLabs bed, ducked under the voice) + soft sound effects
     from recap_audio import write_music, write_sfx
     write_music(os.path.join(out, "assets"), dur, os.path.join(out, "assets", "montage.mp4"), STING)
     write_sfx(os.path.join(out, "assets", "sfx.m4a"), dur, sfx.events)

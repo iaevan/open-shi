@@ -1,6 +1,9 @@
-"""The S4E5 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
+"""The S4E6 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
 
-Framing: solo = host alone, full frame (the stream starts and ends with the host alone); host / guest = that person's tile
+Every segment where Felicia is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (no still frames),
+because in the stretches where it freezes the recording only refreshes it about every 2 s. Host segments are solo (full frame).
+
+Framing: solo = host alone, full frame (the stream starts and ends with the host alone: Felicia is not in the picture then); host / guest = that person's tile
 in the side-by-side layout.
 
 Cut points were set by hand on the audio, not on the ASR word times: Parakeet's word times abut (a word's end is the next
@@ -21,17 +24,17 @@ ROOT = os.path.dirname(HERE)
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 
 CUTS = [
-    (28.00, 41.80, "solo", 0),        # Andrea: "Joining me is my guest, Erica McLain. She is a former Olympian ... former Facebook and Google product leader."
-    (2129.08, 2145.84, "guest", 1),   # "that's why I say design is not decor, it's biology. Because every sensory thing ... affecting you chemically. It measurably is."
-    (656.12, 666.70, "guest", 2),     # "when you understand the real scientific impact of design ... nothing about ... your taste, your style needs to change at all."
-    (1990.36, 2001.66, "guest", 3),   # "in grade school they taught you we have five senses ... Really, we have eight primary ones."
-    (2499.10, 2511.52, "guest", 4),   # "what I like to just call conversation zones. So maybe you have a pair of chairs ... a table of maybe four chairs around it."
-    (2527.52, 2531.80, "guest", 4),   # "That's where putting a tablecloth down can help because it's noise dampening."
-    (2630.70, 2638.24, "guest", 5),   # "just kind of look out for those cues ... or even go back out in your car and just sit for a moment, and that's okay."
-    (2812.90, 2818.17, "host", 5),    # Andrea: "So here, there's one tip, right? If you feel that way, step away."
-    (2930.36, 2936.15, "guest", 6),   # "what I want everyone to feel comfortable and safe doing is honoring yourself."
-    (2952.10, 2957.45, "guest", 6),   # "There's literally a science behind how you're feeling. And then there are steps you can take."
-    (2967.66, 2970.80, "guest", 6),   # "There's nothing wrong with you. So honor yourself."
+    (79.80, 95.82, "solo", 0),        # Cheryl: "And my guest today is Felicia Davis, founder of the House of Vocal Empowerment, creator of the voice sovereignty methodology ... a John Maxwell Certified Consultant."
+    (254.09, 269.64, "guest", 1),     # "Every year is like, okay, just get one more year, I need these bonuses. One more year, one more year, right? ... I ended up having two stress-induced strokes."
+    (306.23, 311.86, "guest", 1),     # "The second one literally took me out. I had to learn how to walk, talk, write, and do all those things over again."
+    (352.11, 358.50, "guest", 2),     # "...I would hear the words come out of my mouth and I would say, who is that?"
+    (525.33, 539.11, "guest", 3),     # "...no matter what seat you sit in, no matter what title is attached to your name. Every seat has a leader. You are a leader."
+    (722.71, 728.24, "guest", 4),     # "Having boundaries around what you will and will not tolerate, whether it's at home, whether it's at work, right?"
+    (732.08, 738.19, "guest", 4),     # "A lot of people say they have boundaries, but my question is always ... Are you enforcing those boundaries?"
+    (872.70, 883.82, "guest", 5),     # "Three pillars of regulate, communicate, and lead. So first you have to regulate, then you have to communicate, and then you lead. It has to happen in that order."
+    (1652.43, 1664.81, "guest", 6),   # "I like to say, you're always gonna iterate your way to success ... It's not gonna be perfect, and that is okay."
+    (1693.15, 1695.84, "guest", 6),   # "So just do the thing that you've been putting on pause."
+    (1842.17, 1847.11, "solo", 6),    # Cheryl: "That's that for the thing that we've had on pause. Just one thing."
 ]
 
 
