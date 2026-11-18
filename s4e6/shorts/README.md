@@ -44,7 +44,7 @@ python3 -I shorts/tools/build.py       # hooks, re-hooks, emoji: tools/build.py 
 shorts/render_all.sh && shorts/finish_mix.sh <id> <slug> 0.55
 ```
 
-## Reel 1, new edit ("split-screen + cutaways", no HyperFrames)
+## Tried and not used: Reel 1 in a split-screen + cutaways style (no HyperFrames)
 
 `tools/reel_edit.py` re-edits Short 1 in the stacked style of a reference reel: host on top, guest below (each 1080×636, inside the safe zone, whole heads), small black word pills at the seam, and full-frame or half-frame cutaway cards (cream paper grid, heavy Montserrat caps, Playfair italics, vector icons: calendar that flips on each "year", warning triangle, walk/talk/write pictograms, ECG line, signal bars, hourglass, eye). PIL draws every frame and ffmpeg encodes (`tools/fonts/` holds the two variable fonts).
 
@@ -59,3 +59,11 @@ python3 -I shorts/tools/reel_edit.py still 5.6 14.5  # PNG stills of any frame w
 ```
 
 Copy: [`youtube-short1-v2.md`](youtube-short1-v2.md).
+
+## Music (current): ElevenLabs bed on all six
+
+The bed in `short*/assets/music.m4a` is now the ElevenLabs Music v2.5 track in `music/` (the old coded bed is kept as `music_coded.m4a`). `remix_all.sh` rebuilds each stem (`tools/music_swap.py`: 18 LU under the voice, ducked a few dB under speech, faded out over 1.6 s, slowed up to 3% for the two Shorts longer than the track) and re-mixes through `finish_mix.sh` to −14 LUFS; the picture is not re-rendered. The previous finals are in `renders/old-music/`.
+
+## Frozen guest picture
+
+Shorts 1, 4 and 6 contain stretches where Felicia's picture is frozen in the source file while she talks: see [`../freeze-report.md`](../freeze-report.md).
