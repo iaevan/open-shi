@@ -58,7 +58,6 @@ python3 -I shorts/tools/reel_edit.py all out.mp4     # panels -> video -> audio 
 python3 -I shorts/tools/reel_edit.py still 5.6 14.5  # PNG stills of any frame while iterating
 ```
 
-Copy: [`youtube-short1-v2.md`](youtube-short1-v2.md).
 
 ## Music (current): ElevenLabs bed on all six
 
