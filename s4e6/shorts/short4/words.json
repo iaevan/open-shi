@@ -9,12 +9,12 @@
   "id": "w1",
   "text": "know,",
   "start": 0.24,
-  "end": 0.56
+  "end": 0.48
  },
  {
   "id": "w2",
   "text": "a",
-  "start": 0.56,
+  "start": 0.48,
   "end": 0.64
  },
  {
@@ -81,13 +81,13 @@
   "id": "w13",
   "text": "is",
   "start": 2.72,
-  "end": 2.84
+  "end": 2.88
  },
  {
   "id": "w14",
   "text": "always:",
   "start": 2.96,
-  "end": 3.2
+  "end": 3.28
  },
  {
   "id": "w15",
@@ -116,13 +116,13 @@
  {
   "id": "w19",
   "text": "are",
-  "start": 4.24,
-  "end": 4.4
+  "start": 4.16,
+  "end": 4.32
  },
  {
   "id": "w20",
   "text": "you",
-  "start": 4.4,
+  "start": 4.32,
   "end": 4.48
  },
  {
@@ -159,12 +159,12 @@
   "id": "w26",
   "text": "some",
   "start": 6.64,
-  "end": 6.88
+  "end": 6.8
  },
  {
   "id": "w27",
   "text": "things",
-  "start": 6.88,
+  "start": 6.8,
   "end": 7.12
  },
  {
@@ -183,12 +183,12 @@
   "id": "w30",
   "text": "because",
   "start": 7.84,
-  "end": 8.08
+  "end": 8.0
  },
  {
   "id": "w31",
   "text": "I",
-  "start": 8.08,
+  "start": 8.0,
   "end": 8.16
  },
  {
@@ -213,13 +213,13 @@
   "id": "w35",
   "text": "the",
   "start": 8.56,
-  "end": 8.72
+  "end": 8.64
  },
  {
   "id": "w36",
   "text": "executive",
-  "start": 8.72,
-  "end": 9.12
+  "start": 8.64,
+  "end": 9.2
  },
  {
   "id": "w37",
@@ -230,7 +230,7 @@
  {
   "id": "w38",
   "text": "I",
-  "start": 9.68,
+  "start": 9.6,
   "end": 9.76
  },
  {
@@ -279,24 +279,24 @@
   "id": "w46",
   "text": "impact,",
   "start": 11.76,
-  "end": 12.56
+  "end": 12.48
  },
  {
   "id": "w47",
   "text": "but",
-  "start": 12.56,
-  "end": 12.72
+  "start": 12.48,
+  "end": 12.64
  },
  {
   "id": "w48",
   "text": "there",
-  "start": 12.72,
-  "end": 12.88
+  "start": 12.64,
+  "end": 12.8
  },
  {
   "id": "w49",
   "text": "were",
-  "start": 12.88,
+  "start": 12.8,
   "end": 13.04
  },
  {
@@ -417,12 +417,12 @@
   "id": "w69",
   "text": "that",
   "start": 19.44,
-  "end": 19.76
+  "end": 19.68
  },
  {
   "id": "w70",
   "text": "is",
-  "start": 19.76,
+  "start": 19.68,
   "end": 20.0
  },
  {
@@ -495,12 +495,12 @@
   "id": "w82",
   "text": "not",
   "start": 25.34,
-  "end": 25.58
+  "end": 25.5
  },
  {
   "id": "w83",
   "text": "tolerate,",
-  "start": 25.58,
+  "start": 25.5,
   "end": 26.06
  },
  {
@@ -537,18 +537,18 @@
   "id": "w89",
   "text": "it's",
   "start": 27.1,
-  "end": 27.42
+  "end": 27.34
  },
  {
   "id": "w90",
   "text": "at",
-  "start": 27.34,
-  "end": 27.5
+  "start": 27.26,
+  "end": 27.42
  },
  {
   "id": "w91",
   "text": "work.",
-  "start": 27.5,
+  "start": 27.42,
   "end": 27.82
  },
  {
@@ -639,12 +639,12 @@
   "id": "w106",
   "text": "didn't",
   "start": 33.18,
-  "end": 33.5
+  "end": 33.42
  },
  {
   "id": "w107",
   "text": "have",
-  "start": 33.42,
+  "start": 33.34,
   "end": 33.5
  },
  {

@@ -31,6 +31,46 @@ VOICE_CHAIN = ("highpass=f=85,afftdn=nr=16:nf=-44:tn=1,"
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-g", "30", "-keyint_min", "30", "-pix_fmt", "yuv420p"]
 
 
+FREEZE_DG = os.path.join(ROOT, ".cache", "freeze_episode_dg.npy")   # per-frame motion of the guest tile, from tools/freeze_scan.py
+
+
+def freeze_windows(g0, g1, m0, thr=0.05, min_len=1.0, bridge=0.35):
+    """Stretches (in the Short's own time) where the guest's picture is a still while the take runs: the stream only refreshes it every ~2 s.
+    Update frames between frozen runs are bridged; windows under min_len are ignored; a live sliver at a take's edge is absorbed."""
+    if not os.path.exists(FREEZE_DG):
+        print("  (no freeze scan: run python3 -I s4e6/tools/freeze_scan.py first; assuming the guest is live)")
+        return []
+    import numpy as np
+    dg = np.load(FREEZE_DG)
+    a0, a1 = int(round(g0 * 30)), min(len(dg), int(round(g1 * 30)))
+    z = dg[a0:a1] < thr
+    runs, i = [], 0
+    while i < len(z):
+        if z[i]:
+            j = i
+            while j < len(z) and z[j]:
+                j += 1
+            runs.append([i / 30.0, j / 30.0])
+            i = j
+        else:
+            i += 1
+    merged = []
+    for r in runs:
+        if merged and r[0] - merged[-1][1] <= bridge:
+            merged[-1][1] = r[1]
+        else:
+            merged.append(r)
+    d = g1 - g0
+    out = []
+    for a, b in merged:
+        if b - a < min_len:
+            continue
+        a = 0.0 if a < 0.25 else a
+        b = d if d - b < 0.4 else b
+        out.append([round(m0 + a, 3), round(m0 + b, 3)])
+    return out
+
+
 def loudness(g0, g1):
     r = subprocess.run(["ffmpeg", "-nostats", "-ss", f"{g0:.3f}", "-t", f"{g1 - g0:.3f}", "-i", EP, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
                        capture_output=True, text=True)
@@ -70,6 +110,7 @@ def prepare(short, overrides=None):
         aparts.append(f"[{i}:a]volume={gain:.2f}dB,afade=t=in:st=0:d=0.03,afade=t=out:st={d - 0.03:.3f}:d=0.03[a{i}]")
         pins_a += f"[a{i}]"
         t.update(m0=round(t_acc, 3), m1=round(t_acc + d, 3), gain=round(gain, 1))
+        t["freeze"] = freeze_windows(t["g0"], t["g1"], t["m0"])
         t_acc += d
     n = len(takes)
     graph = ";".join(vparts + aparts) + ";" + ";".join(f"{pins[k]}concat=n={n}:v=1:a=0[o{k}]" for k in pins) + \

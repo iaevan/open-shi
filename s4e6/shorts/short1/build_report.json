@@ -22,13 +22,13 @@
    "hold": 2.0
   },
   {
-   "t": 18.84,
+   "t": 18.68,
    "name": "exploding_head",
    "slot": "tr",
    "hold": 2.0
   },
   {
-   "t": 25.2,
+   "t": 25.12,
    "name": "dizzy_face",
    "slot": "tl",
    "hold": 2.0
@@ -46,7 +46,7 @@
    "hold": 2.0
   },
   {
-   "t": 33.84,
+   "t": 33.76,
    "name": "warning",
    "slot": "tr",
    "hold": 2.0
@@ -58,6 +58,6 @@
    "hold": 2.0
   }
  ],
- "sfx": 34,
+ "sfx": 36,
  "missing": []
 }

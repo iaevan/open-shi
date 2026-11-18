@@ -1,6 +1,6 @@
 {
  "dur": 45.539,
- "groups": 51,
+ "groups": 50,
  "heroes": 5,
  "emoji": [
   {
@@ -22,31 +22,31 @@
    "hold": 2.0
   },
   {
-   "t": 30.84,
+   "t": 30.82,
    "name": "mute",
    "slot": "tr",
    "hold": 2.0
   },
   {
-   "t": 33.4,
+   "t": 33.62,
    "name": "repeat",
    "slot": "tl",
    "hold": 2.0
   },
   {
-   "t": 35.36,
+   "t": 35.38,
    "name": "bulb",
    "slot": "tr",
    "hold": 2.0
   },
   {
-   "t": 44.08,
+   "t": 44.1,
    "name": "100",
    "slot": "tl",
    "hold": 2.0
   }
  ],
- "sfx": 33,
+ "sfx": 38,
  "missing": [
   "justify every decision",
   "soften every boundary."

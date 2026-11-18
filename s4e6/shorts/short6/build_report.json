@@ -40,18 +40,18 @@
    "hold": 2.0
   },
   {
-   "t": 30.7,
+   "t": 30.62,
    "name": "white_check_mark",
    "slot": "tl",
    "hold": 2.0
   },
   {
-   "t": 32.94,
+   "t": 32.86,
    "name": "key",
    "slot": "tr",
    "hold": 2.0
   }
  ],
- "sfx": 36,
+ "sfx": 42,
  "missing": []
 }

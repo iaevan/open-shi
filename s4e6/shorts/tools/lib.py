@@ -375,6 +375,16 @@ def write_cta(cfg, out):
 
 
 # ------------------------------------------------------------------------------------------------------------------ index
+def lib_punches(a, b, step=3.4, edge=1.1):
+    """cut times inside a long reaction shot (alternate punch-in 1.14 / back to 1.0)"""
+    out, t, k = [], a + step, 1
+    while t < b - edge:
+        out.append((round(t, 3), 1.14 if k % 2 else 1.0))
+        t += step
+        k += 1
+    return out
+
+
 def write_index(cfg, out):
     dur = cfg["dur"]
     takes = cfg["takes"]
@@ -389,6 +399,19 @@ def write_index(cfg, out):
         js.append(f'tl.set("#tagB{act}", {{ opacity: 1 }}, {m0:.3f}); tl.set("#tagB{lis}", {{ opacity: 0 }}, {m0:.3f}); '
                   f'tl.set("#tagS{lis}", {{ opacity: 1 }}, {m0:.3f}); tl.set("#tagS{act}", {{ opacity: 0 }}, {m0:.3f});')
         js.append(f'tl.fromTo("#cam", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {m1 - m0:.3f}, ease: "none", immediateRender: {immediate} }}, {m0:.3f});')
+        js.append(f'tl.set("#bub", {{ opacity: 1 }}, {m0:.3f}); tl.set("#vBH", {{ scale: 1 }}, {m0:.3f});')
+        for a, b in t.get("freeze", []):
+            # the guest's picture is a still here (the stream refreshes it every ~2 s): Cheryl, live, fills the big card and the guest bubble steps aside;
+            # in a long stretch the shot punches in and out every ~3.4 s so it still moves like a cut
+            js.append(f'tl.set("#vBH", {{ opacity: 1 }}, {a:.3f}); tl.set("#vBG", {{ opacity: 0 }}, {a:.3f}); tl.set("#tagBH", {{ opacity: 1 }}, {a:.3f}); '
+                      f'tl.set("#tagBG", {{ opacity: 0 }}, {a:.3f}); tl.set("#bub", {{ opacity: 0 }}, {a:.3f});')
+            for t_cut, sc in lib_punches(a, b):
+                js.append(f'tl.set("#vBH", {{ scale: {sc}, transformOrigin: "50% 40%" }}, {t_cut:.3f}); '
+                          f'tl.fromTo("#whip", {{ x: {-26 if sc > 1 else 26}, scale: 1.05 }}, {{ x: 0, scale: 1, duration: 0.28, ease: "expo.out", immediateRender: false }}, {t_cut:.3f}); '
+                          f'tl.fromTo("#flash", {{ opacity: 0.35 }}, {{ opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }}, {t_cut:.3f});')
+            if b < m1 - 0.02:       # the guest is live again: back to the take's own framing
+                js.append(f'tl.set("#vBH", {{ scale: 1 }}, {b:.3f}); tl.set("#vB{act}", {{ opacity: 1 }}, {b:.3f}); tl.set("#vB{lis}", {{ opacity: 0 }}, {b:.3f}); '
+                          f'tl.set("#tagB{act}", {{ opacity: 1 }}, {b:.3f}); tl.set("#tagB{lis}", {{ opacity: 0 }}, {b:.3f}); tl.set("#bub", {{ opacity: 1 }}, {b:.3f});')
         if i:
             js.append(f'tl.fromTo("#whip", {{ x: {-34 if i % 2 else 34}, scale: 1.09 }}, {{ x: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }}, {m0:.3f});')
             js.append(f'tl.fromTo("#bub", {{ scale: 0.8 }}, {{ scale: 1, duration: 0.34, ease: "back.out(2.4)", immediateRender: false }}, {m0:.3f});')

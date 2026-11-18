@@ -64,6 +64,8 @@ Copy: [`youtube-short1-v2.md`](youtube-short1-v2.md).
 
 The bed in `short*/assets/music.m4a` is now the ElevenLabs Music v2.5 track in `music/` (the old coded bed is kept as `music_coded.m4a`). `remix_all.sh` rebuilds each stem (`tools/music_swap.py`: 18 LU under the voice, ducked a few dB under speech, faded out over 1.6 s, slowed up to 3% for the two Shorts longer than the track) and re-mixes through `finish_mix.sh` to −14 LUFS; the picture is not re-rendered. The previous finals are in `renders/old-music/`.
 
-## Frozen guest picture
+## Source: the StreamYard export, and the frozen guest picture
 
-Shorts 1, 4 and 6 contain stretches where Felicia's picture is frozen in the source file while she talks: see [`../freeze-report.md`](../freeze-report.md).
+The Shorts are cut from the StreamYard export (1280×720, 3.0 Mb/s; `.cache/episode.mp4`), not from the 0.6 Mb/s YouTube-sourced copy (`.cache/episode_youtube.mp4`): sharper, and the audio lines up with the old file to 0.02 s, so every cut point carried over.
+
+In Shorts 1, 4 and 6 Felicia's picture is a still for several seconds while she talks (the recording refreshes it about every 2 s; both files show it, see [`../freeze-report.md`](../freeze-report.md)). `prepare.py` finds those windows from `tools/freeze_scan.py` and writes them to `takes.json` (`freeze`); `lib.write_index` then cuts the big card to **Cheryl's live shot** for the window (the guest bubble steps aside, and a long window punches in and out every ~3.4 s); `build.py` adds a swipe on each cut. Rebuild: `python3 -I ../tools/freeze_scan.py` (once per source file), then `prepare.py`, `verify.py`, `build.py`, `render_all.sh`, `remix_all.sh`.

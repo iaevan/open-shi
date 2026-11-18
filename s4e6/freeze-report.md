@@ -1,30 +1,35 @@
 # Why Felicia freezes in some S4E6 Shorts
 
-**Short answer:** it is in the episode file on Drive, not in the cutting. Cheryl's tile never freezes; Felicia's tile is a still picture for 18% of the episode.
+**Short answer:** her picture is a still in the recordings themselves, in stretches where it only refreshes about every 2 seconds, while her audio keeps running. Cheryl's tile never freezes. It is not caused by the cutting, and it is **not** caused by YouTube or Drive re-encoding: the StreamYard master has the same freezes in the same places.
+
+(The first version of this report blamed a starved YouTube re-encode. The StreamYard export disproved that, so it is corrected here.)
 
 ## What I checked
 
-| Check | Result |
-|---|---|
-| Is my copy the Drive file? | Yes. Same size to the byte (173,071,952) as the Drive file `The Art of Owning Your Brilliance with Felicia Davis _ HOPE Chat Live _ S4 E6.mp4`. It is the only S4E6 video in the Drive search. |
-| How is the file encoded? | 1280×720 H.264 at **585 kb/s** (very low for 720p), a keyframe every **6 s**, tagged `encoder: Google`. The file name (`_` in place of `|`) and the 1933 s length match the YouTube upload of this episode, so it looks like a YouTube download. |
-| Where does it freeze? | Frame-by-frame scan of both tiles (`tools/freeze_scan.py`): Felicia's picture does not change in 18.4% of the episode's frames, in 56 stretches of 1 s or more (173 s in total). Cheryl's tile: 0 stretches. |
-| Pattern | Most freezes last a whole 6 s keyframe interval and the picture only refreshes at the next keyframe (e.g. frozen 486.5–492.2 s, updates, frozen 492.5–498.2 s). Lagging video on a bad connection would not line up with the encoder's keyframes; a starved re-encode does. This is my reading of the data, not something I can prove from the file alone. |
-| Is it my cut? | No: the same frames come out of the source file at those times (first frames of the guest at 485, 489 and 493 s are the same picture while she is speaking). |
+| Check | YouTube-sourced file (173 MB, 585 kb/s) | StreamYard export (759 MB, 3.0 Mb/s) |
+|---|---|---|
+| Guest tile is a still | 18.4% of frames, 56 stretches ≥ 1 s | 13.6% of frames, 95 stretches ≥ 1 s |
+| Host tile is a still | 0 stretches ≥ 1 s | 0 stretches ≥ 1 s |
+| Pattern | still for a whole 6 s keyframe interval | still in steps of exactly 2.0 s (e.g. 30.9–32.9, 32.9–34.9, … in Short 1) |
+| Same frames in the same Short windows? | Short 1, 4, 6 | Short 1, 4, 6 |
+
+The audio of both files lines up to within 0.02 s, so the same moments were cut. In the frozen stretches the mouth is moving in the audio but the face only changes at each 2 s update, which is what a camera feed arriving at about 0.5 frames per second looks like (a weak upload on her side while recording). That is my reading of the data; the files cannot prove why her feed was slow.
 
 ## Which Shorts are affected (time inside the Short)
 
-| Short | Frozen guest picture |
+| Short | Felicia's picture is a still |
 |---|---|
-| 1 One more year, two strokes | 30.1–33.1 s and 33.4–39.1 s (last ~9 s) |
+| 1 One more year, two strokes | 30.1–40.2 s (the last ~10 s) |
 | 2 Her own voice | clean |
 | 3 Why prepared women freeze | clean |
-| 4 Are you enforcing your boundaries | 6.1–8.0 s and 8.3–11.2 s |
+| 4 Are you enforcing your boundaries | 6.1–11.2 s |
 | 5 Stop over-explaining | clean |
-| 6 Stop putting it on pause | 4.7–22.8 s (almost all of Felicia's answer) |
+| 6 Stop putting it on pause | 4.7–22.8 s and 34.6–36.4 s |
 
-## The fix
+## What the Shorts do about it
 
-Re-cut from the master recording (the file before YouTube/Drive re-encoded it: the StreamYard or Zoom export, or the original upload) if Felicia is live there. The pipeline is script-driven, so Shorts 1, 4 and 6 can be rebuilt in the old layout the same day once that file is in the Drive folder. `python3 -I tools/freeze_scan.py <new file>` prints the same table for any source, so the new file can be checked before cutting.
+All six are re-cut from the StreamYard export (sharper: 3.0 Mb/s instead of 0.6). In the stretches above, the big card switches to **Cheryl's live listening shot** (a reaction cut) and Felicia's bubble steps aside; in a long stretch the shot punches in and out every ~3.4 s. Her voice, the captions and the headline carry on. When her picture is live again the card goes back to her. The windows are found automatically from the scan (`shorts/tools/prepare.py` writes them to `takes.json` as `freeze`).
 
-I tried to fetch the YouTube version for comparison, but YouTube blocks automated downloads from this server (bot check), so I could not check whether the YouTube renditions are clean.
+## If you want her on screen the whole time
+
+Her own **local recording** would fix it: StreamYard can record each guest's camera on their own computer (separate from the live feed), which is not affected by her connection. If that exists for this episode, drop it in the Drive folder and the three affected Shorts can use it for her half. `python3 -I s4e6/tools/freeze_scan.py <file>` prints the same table for any new file.

@@ -9,36 +9,36 @@
   "id": "w1",
   "text": "year",
   "start": 0.48,
-  "end": 0.72
+  "end": 0.64
  },
  {
   "id": "w2",
   "text": "is",
-  "start": 0.72,
-  "end": 0.84
+  "start": 0.64,
+  "end": 0.76
  },
  {
   "id": "w3",
   "text": "like,",
   "start": 0.88,
-  "end": 1.2
+  "end": 1.12
  },
  {
   "id": "w4",
   "text": "okay,",
-  "start": 1.2,
+  "start": 1.12,
   "end": 1.6
  },
  {
   "id": "w5",
   "text": "just",
   "start": 1.6,
-  "end": 1.92
+  "end": 1.84
  },
  {
   "id": "w6",
   "text": "get",
-  "start": 1.92,
+  "start": 1.84,
   "end": 2.16
  },
  {
@@ -147,18 +147,18 @@
   "id": "w24",
   "text": "do",
   "start": 7.36,
-  "end": 7.6
+  "end": 7.52
  },
  {
   "id": "w25",
   "text": "my",
-  "start": 7.6,
-  "end": 7.84
+  "start": 7.52,
+  "end": 7.76
  },
  {
   "id": "w26",
   "text": "own",
-  "start": 7.84,
+  "start": 7.76,
   "end": 8.0
  },
  {
@@ -189,12 +189,12 @@
   "id": "w31",
   "text": "before",
   "start": 10.4,
-  "end": 10.72
+  "end": 10.64
  },
  {
   "id": "w32",
   "text": "I",
-  "start": 10.72,
+  "start": 10.64,
   "end": 10.96
  },
  {
@@ -243,12 +243,12 @@
   "id": "w40",
   "text": "I",
   "start": 12.88,
-  "end": 13.04
+  "end": 12.96
  },
  {
   "id": "w41",
   "text": "ended",
-  "start": 13.04,
+  "start": 12.96,
   "end": 13.2
  },
  {
@@ -297,12 +297,12 @@
   "id": "w49",
   "text": "know,",
   "start": 15.92,
-  "end": 16.24
+  "end": 16.16
  },
  {
   "id": "w50",
   "text": "what's",
-  "start": 16.24,
+  "start": 16.16,
   "end": 16.8
  },
  {
@@ -345,156 +345,156 @@
   "id": "w57",
   "text": "I",
   "start": 17.92,
-  "end": 18.08
+  "end": 18.0
  },
  {
   "id": "w58",
   "text": "didn't",
-  "start": 18.08,
-  "end": 18.32
+  "start": 18.0,
+  "end": 18.24
  },
  {
   "id": "w59",
   "text": "even",
-  "start": 18.24,
-  "end": 18.4
+  "start": 18.16,
+  "end": 18.32
  },
  {
   "id": "w60",
   "text": "realize",
-  "start": 18.4,
-  "end": 18.64
+  "start": 18.32,
+  "end": 18.56
  },
  {
   "id": "w61",
   "text": "I",
-  "start": 18.64,
-  "end": 18.8
+  "start": 18.56,
+  "end": 18.64
  },
  {
   "id": "w62",
   "text": "had",
+  "start": 18.64,
+  "end": 18.8
+ },
+ {
+  "id": "w63",
+  "text": "to.",
   "start": 18.8,
   "end": 18.96
  },
  {
-  "id": "w63",
-  "text": "the",
-  "start": 18.96,
-  "end": 19.12
- },
- {
   "id": "w64",
-  "text": "first",
-  "start": 19.12,
-  "end": 19.36
+  "text": "First",
+  "start": 19.24,
+  "end": 19.4
  },
  {
   "id": "w65",
   "text": "one",
-  "start": 19.36,
-  "end": 19.68
+  "start": 19.48,
+  "end": 19.64
  },
  {
   "id": "w66",
   "text": "until",
-  "start": 19.68,
-  "end": 20.0
+  "start": 19.72,
+  "end": 20.04
  },
  {
   "id": "w67",
   "text": "the",
-  "start": 20.0,
-  "end": 20.16
+  "start": 20.04,
+  "end": 20.2
  },
  {
   "id": "w68",
   "text": "second",
-  "start": 20.16,
-  "end": 20.48
+  "start": 20.2,
+  "end": 20.44
  },
  {
   "id": "w69",
   "text": "one",
-  "start": 20.48,
-  "end": 20.64
+  "start": 20.44,
+  "end": 20.6
  },
  {
   "id": "w70",
   "text": "came.",
-  "start": 20.64,
-  "end": 20.88
+  "start": 20.6,
+  "end": 20.92
  },
  {
   "id": "w71",
   "text": "The",
-  "start": 20.88,
-  "end": 21.04
+  "start": 20.92,
+  "end": 21.0
  },
  {
   "id": "w72",
   "text": "first",
-  "start": 21.04,
-  "end": 21.2
+  "start": 21.0,
+  "end": 21.16
  },
  {
   "id": "w73",
   "text": "one",
-  "start": 21.2,
+  "start": 21.16,
   "end": 21.32
  },
  {
   "id": "w74",
   "text": "obviously",
-  "start": 21.36,
-  "end": 21.68
+  "start": 21.4,
+  "end": 21.8
  },
  {
   "id": "w75",
   "text": "wasn't",
-  "start": 21.76,
-  "end": 22.32
+  "start": 21.8,
+  "end": 22.28
  },
  {
   "id": "w76",
   "text": "as",
-  "start": 22.24,
-  "end": 22.48
+  "start": 22.2,
+  "end": 22.52
  },
  {
   "id": "w77",
-  "text": "critical.",
-  "start": 23.2,
-  "end": 23.84
+  "text": "critical",
+  "start": 23.16,
+  "end": 23.8
  },
  {
   "id": "w78",
-  "text": "As",
-  "start": 24.04,
-  "end": 24.2
+  "text": "as",
+  "start": 23.8,
+  "end": 24.04
  },
  {
   "id": "w79",
   "text": "the",
-  "start": 24.2,
-  "end": 24.28
+  "start": 24.04,
+  "end": 24.2
  },
  {
   "id": "w80",
   "text": "second",
-  "start": 24.28,
-  "end": 24.52
+  "start": 24.2,
+  "end": 24.44
  },
  {
   "id": "w81",
-  "text": "one,",
-  "start": 24.52,
-  "end": 24.76
+  "text": "one.",
+  "start": 24.44,
+  "end": 24.68
  },
  {
   "id": "w82",
-  "text": "the",
-  "start": 24.76,
+  "text": "The",
+  "start": 24.68,
   "end": 24.84
  },
  {
@@ -507,18 +507,18 @@
   "id": "w84",
   "text": "one",
   "start": 25.08,
-  "end": 25.32
+  "end": 25.24
  },
  {
   "id": "w85",
   "text": "literally",
-  "start": 25.32,
+  "start": 25.24,
   "end": 25.56
  },
  {
   "id": "w86",
   "text": "took",
-  "start": 25.64,
+  "start": 25.56,
   "end": 25.88
  },
  {
@@ -537,36 +537,36 @@
   "id": "w89",
   "text": "I",
   "start": 26.52,
-  "end": 26.68
+  "end": 26.6
  },
  {
   "id": "w90",
   "text": "had",
-  "start": 26.68,
+  "start": 26.6,
   "end": 26.76
  },
  {
   "id": "w91",
   "text": "to",
   "start": 26.76,
-  "end": 26.92
+  "end": 26.84
  },
  {
   "id": "w92",
   "text": "learn",
-  "start": 26.92,
+  "start": 26.84,
   "end": 27.08
  },
  {
   "id": "w93",
   "text": "how",
   "start": 27.08,
-  "end": 27.24
+  "end": 27.16
  },
  {
   "id": "w94",
   "text": "to",
-  "start": 27.24,
+  "start": 27.16,
   "end": 27.32
  },
  {
@@ -591,12 +591,12 @@
   "id": "w98",
   "text": "and",
   "start": 28.28,
-  "end": 28.44
+  "end": 28.36
  },
  {
   "id": "w99",
   "text": "do",
-  "start": 28.44,
+  "start": 28.36,
   "end": 28.6
  },
  {
@@ -699,7 +699,7 @@
   "id": "w116",
   "text": "So",
   "start": 33.32,
-  "end": 33.48
+  "end": 33.44
  },
  {
   "id": "w117",
@@ -711,12 +711,12 @@
   "id": "w118",
   "text": "were",
   "start": 33.72,
-  "end": 33.96
+  "end": 33.88
  },
  {
   "id": "w119",
   "text": "signals,",
-  "start": 33.96,
+  "start": 33.88,
   "end": 34.6
  },
  {

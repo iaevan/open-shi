@@ -162,6 +162,12 @@ def build(short):
         if prev and prev != t["who"]:
             sfx.append((t["m0"] + 0.05, "ding", 0.55))
         prev = t["who"]
+        for a, b in t.get("freeze", []):    # a cut to Cheryl's live shot while Felicia's picture is a still, and back
+            if a > t["m0"] + 0.05:
+                sfx.append((a - 0.14, "swipe", 0.8))
+            if b < t["m1"] - 0.05:
+                sfx.append((b - 0.14, "swipe_down", 0.8))
+            sfx += [(tc - 0.1, "swipe", 0.45) for tc, _ in lib.lib_punches(a, b)]
     hero_groups = [g for g in groups if g["hero"]]
     for k, g in enumerate(hero_groups):
         sfx.append((g["start"] - 0.02, "boom", 0.5))

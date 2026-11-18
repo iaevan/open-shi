@@ -45,7 +45,7 @@
   "id": "w7",
   "text": "stop?",
   "start": 4.16,
-  "end": 4.96
+  "end": 4.88
  },
  {
   "id": "w8",
@@ -73,710 +73,704 @@
  },
  {
   "id": "w12",
-  "text": "over",
+  "text": "over-explaining",
   "start": 6.24,
-  "end": 6.4
+  "end": 7.52
  },
  {
   "id": "w13",
-  "text": "explaining",
-  "start": 6.72,
-  "end": 7.6
+  "text": "ourselves?",
+  "start": 7.52,
+  "end": 8.48
  },
  {
   "id": "w14",
-  "text": "ourselves?",
-  "start": 7.6,
-  "end": 8.56
- },
- {
-  "id": "w15",
   "text": "You",
-  "start": 9.2,
+  "start": 9.12,
   "end": 9.36
  },
  {
-  "id": "w16",
+  "id": "w15",
   "text": "cannot",
   "start": 9.36,
   "end": 9.92
  },
  {
-  "id": "w17",
+  "id": "w16",
   "text": "advocate",
   "start": 9.92,
   "end": 10.56
  },
  {
-  "id": "w18",
+  "id": "w17",
   "text": "for",
-  "start": 10.56,
-  "end": 10.8
+  "start": 10.48,
+  "end": 10.72
  },
  {
-  "id": "w19",
+  "id": "w18",
   "text": "something",
-  "start": 10.8,
+  "start": 10.72,
   "end": 11.04
  },
  {
-  "id": "w20",
+  "id": "w19",
   "text": "just",
   "start": 11.04,
   "end": 11.28
  },
  {
-  "id": "w21",
+  "id": "w20",
   "text": "because",
   "start": 11.28,
   "end": 11.52
  },
  {
-  "id": "w22",
+  "id": "w21",
   "text": "it's",
   "start": 11.52,
   "end": 11.92
  },
  {
-  "id": "w23",
+  "id": "w22",
   "text": "popular.",
   "start": 11.84,
   "end": 12.88
  },
  {
-  "id": "w24",
+  "id": "w23",
   "text": "It",
   "start": 12.88,
   "end": 13.12
  },
  {
-  "id": "w25",
+  "id": "w24",
   "text": "really",
   "start": 13.12,
   "end": 13.36
  },
  {
-  "id": "w26",
+  "id": "w25",
   "text": "has",
   "start": 13.36,
   "end": 13.6
  },
  {
-  "id": "w27",
+  "id": "w26",
   "text": "to",
   "start": 13.6,
   "end": 13.68
  },
  {
-  "id": "w28",
+  "id": "w27",
   "text": "be",
   "start": 13.68,
-  "end": 13.92
+  "end": 13.84
  },
  {
-  "id": "w29",
+  "id": "w28",
   "text": "something",
-  "start": 13.92,
+  "start": 13.84,
   "end": 14.16
  },
  {
-  "id": "w30",
+  "id": "w29",
   "text": "that's",
   "start": 14.16,
   "end": 14.56
  },
  {
-  "id": "w31",
+  "id": "w30",
   "text": "aligned",
   "start": 14.48,
   "end": 14.96
  },
  {
-  "id": "w32",
+  "id": "w31",
   "text": "to",
   "start": 14.96,
   "end": 15.12
  },
  {
-  "id": "w33",
+  "id": "w32",
   "text": "your",
   "start": 15.12,
   "end": 15.36
  },
  {
-  "id": "w34",
+  "id": "w33",
   "text": "lived",
   "start": 15.36,
-  "end": 15.84
+  "end": 15.76
  },
  {
-  "id": "w35",
+  "id": "w34",
   "text": "experience.",
-  "start": 15.84,
+  "start": 15.92,
   "end": 16.64
  },
  {
-  "id": "w36",
+  "id": "w35",
   "text": "When",
-  "start": 17.52,
-  "end": 17.76
+  "start": 17.5,
+  "end": 17.82
+ },
+ {
+  "id": "w36",
+  "text": "you",
+  "start": 17.82,
+  "end": 17.98
  },
  {
   "id": "w37",
-  "text": "you",
-  "start": 17.76,
-  "end": 18.0
+  "text": "are",
+  "start": 17.98,
+  "end": 18.22
  },
  {
   "id": "w38",
-  "text": "are",
-  "start": 18.0,
-  "end": 18.24
+  "text": "advocating",
+  "start": 18.22,
+  "end": 19.02
  },
  {
   "id": "w39",
-  "text": "advocating",
-  "start": 18.24,
-  "end": 19.04
+  "text": "for",
+  "start": 19.02,
+  "end": 19.18
  },
  {
   "id": "w40",
-  "text": "for",
-  "start": 19.04,
-  "end": 19.2
+  "text": "something,",
+  "start": 19.18,
+  "end": 19.5
  },
  {
   "id": "w41",
-  "text": "something,",
-  "start": 19.2,
-  "end": 19.52
+  "text": "when",
+  "start": 19.5,
+  "end": 19.66
  },
  {
   "id": "w42",
-  "text": "when",
-  "start": 19.52,
-  "end": 19.68
+  "text": "you",
+  "start": 19.66,
+  "end": 19.74
  },
  {
   "id": "w43",
-  "text": "you",
-  "start": 19.68,
-  "end": 19.76
+  "text": "put",
+  "start": 19.74,
+  "end": 19.9
  },
  {
   "id": "w44",
-  "text": "put",
-  "start": 19.76,
-  "end": 19.92
+  "text": "your",
+  "start": 19.9,
+  "end": 20.14
  },
  {
   "id": "w45",
-  "text": "your",
-  "start": 19.92,
-  "end": 20.16
+  "text": "vocal",
+  "start": 20.14,
+  "end": 20.62
  },
  {
   "id": "w46",
-  "text": "vocal",
-  "start": 20.16,
-  "end": 20.64
+  "text": "stake",
+  "start": 20.62,
+  "end": 20.94
  },
  {
   "id": "w47",
-  "text": "stake",
-  "start": 20.64,
-  "end": 20.96
+  "text": "in",
+  "start": 20.94,
+  "end": 21.1
  },
  {
   "id": "w48",
-  "text": "in",
-  "start": 20.96,
-  "end": 21.12
+  "text": "the",
+  "start": 21.1,
+  "end": 21.18
  },
  {
   "id": "w49",
-  "text": "the",
-  "start": 21.12,
-  "end": 21.2
+  "text": "ground",
+  "start": 21.18,
+  "end": 21.58
  },
  {
   "id": "w50",
-  "text": "ground",
-  "start": 21.2,
-  "end": 21.6
+  "text": "around",
+  "start": 21.58,
+  "end": 21.9
  },
  {
   "id": "w51",
-  "text": "around",
-  "start": 21.6,
-  "end": 21.92
+  "text": "something",
+  "start": 21.9,
+  "end": 22.22
  },
  {
   "id": "w52",
-  "text": "something",
-  "start": 21.92,
-  "end": 22.24
+  "text": "that",
+  "start": 22.22,
+  "end": 22.38
  },
  {
   "id": "w53",
-  "text": "that",
-  "start": 22.24,
-  "end": 22.4
+  "text": "is",
+  "start": 23.34,
+  "end": 23.5
  },
  {
   "id": "w54",
-  "text": "is",
-  "start": 23.36,
-  "end": 23.52
+  "text": "through",
+  "start": 23.5,
+  "end": 23.74
  },
  {
   "id": "w55",
-  "text": "through",
-  "start": 23.52,
-  "end": 23.76
+  "text": "your",
+  "start": 23.74,
+  "end": 23.9
  },
  {
   "id": "w56",
-  "text": "your",
-  "start": 23.76,
-  "end": 23.92
+  "text": "lived",
+  "start": 23.9,
+  "end": 24.3
  },
  {
   "id": "w57",
-  "text": "lived",
-  "start": 23.92,
-  "end": 24.32
+  "text": "experience,",
+  "start": 24.3,
+  "end": 25.34
  },
  {
   "id": "w58",
-  "text": "experience,",
-  "start": 24.32,
-  "end": 25.36
+  "text": "it",
+  "start": 25.34,
+  "end": 25.5
  },
  {
   "id": "w59",
-  "text": "it",
-  "start": 25.36,
-  "end": 25.52
+  "text": "becomes",
+  "start": 25.5,
+  "end": 26.06
  },
  {
   "id": "w60",
-  "text": "becomes",
-  "start": 25.52,
-  "end": 26.08
+  "text": "easier",
+  "start": 26.06,
+  "end": 26.86
  },
  {
   "id": "w61",
-  "text": "easier",
-  "start": 26.08,
-  "end": 26.88
+  "text": "for",
+  "start": 26.86,
+  "end": 27.1
  },
  {
   "id": "w62",
-  "text": "for",
-  "start": 26.88,
-  "end": 27.12
+  "text": "you",
+  "start": 27.1,
+  "end": 27.34
  },
  {
   "id": "w63",
-  "text": "you",
-  "start": 27.12,
-  "end": 27.36
+  "text": "not",
+  "start": 27.34,
+  "end": 27.58
  },
  {
   "id": "w64",
-  "text": "not",
-  "start": 27.36,
-  "end": 27.6
+  "text": "to",
+  "start": 27.58,
+  "end": 27.9
  },
  {
   "id": "w65",
-  "text": "to",
-  "start": 27.6,
-  "end": 27.92
+  "text": "feel",
+  "start": 27.9,
+  "end": 28.22
  },
  {
   "id": "w66",
-  "text": "feel",
-  "start": 27.92,
-  "end": 28.24
+  "text": "like",
+  "start": 28.22,
+  "end": 28.54
  },
  {
   "id": "w67",
-  "text": "like",
-  "start": 28.24,
-  "end": 28.56
+  "text": "you",
+  "start": 28.54,
+  "end": 28.78
  },
  {
   "id": "w68",
-  "text": "you",
-  "start": 28.56,
-  "end": 28.8
+  "text": "have",
+  "start": 28.78,
+  "end": 29.1
  },
  {
   "id": "w69",
-  "text": "have",
-  "start": 28.8,
-  "end": 29.12
+  "text": "to",
+  "start": 29.1,
+  "end": 29.42
  },
  {
   "id": "w70",
-  "text": "to",
-  "start": 29.12,
-  "end": 29.44
+  "text": "over-communicate.",
+  "start": 30.94,
+  "end": 31.98
  },
  {
   "id": "w71",
-  "text": "over-communicate.",
-  "start": 30.96,
-  "end": 32.0
+  "text": "Maybe",
+  "start": 32.38,
+  "end": 32.7
  },
  {
   "id": "w72",
-  "text": "Maybe",
-  "start": 32.4,
-  "end": 32.64
+  "text": "it's",
+  "start": 32.7,
+  "end": 32.94
  },
  {
   "id": "w73",
-  "text": "it's",
-  "start": 32.64,
-  "end": 32.96
+  "text": "not",
+  "start": 32.86,
+  "end": 33.1
  },
  {
   "id": "w74",
-  "text": "not",
-  "start": 32.88,
-  "end": 33.04
+  "text": "that",
+  "start": 33.1,
+  "end": 33.26
  },
  {
   "id": "w75",
-  "text": "that",
-  "start": 33.04,
-  "end": 33.2
+  "text": "you",
+  "start": 33.26,
+  "end": 33.42
  },
  {
   "id": "w76",
-  "text": "you",
-  "start": 33.2,
-  "end": 33.28
+  "text": "need",
+  "start": 33.42,
+  "end": 33.58
  },
  {
   "id": "w77",
-  "text": "need",
-  "start": 33.28,
-  "end": 33.36
+  "text": "to",
+  "start": 33.58,
+  "end": 33.74
  },
  {
   "id": "w78",
-  "text": "to",
-  "start": 33.36,
-  "end": 33.52
+  "text": "repeat",
+  "start": 33.74,
+  "end": 34.14
  },
  {
   "id": "w79",
-  "text": "repeat.",
-  "start": 33.52,
-  "end": 33.84
+  "text": "it.",
+  "start": 34.14,
+  "end": 34.54
  },
  {
   "id": "w80",
-  "text": "Repeat",
-  "start": 33.96,
-  "end": 34.36
+  "text": "But",
+  "start": 34.62,
+  "end": 34.86
  },
  {
   "id": "w81",
-  "text": "it,",
-  "start": 34.36,
-  "end": 34.6
+  "text": "maybe",
+  "start": 34.86,
+  "end": 35.02
  },
  {
   "id": "w82",
-  "text": "but",
-  "start": 34.6,
-  "end": 34.76
+  "text": "you",
+  "start": 35.02,
+  "end": 35.18
  },
  {
   "id": "w83",
-  "text": "maybe",
-  "start": 34.76,
-  "end": 35.0
+  "text": "need",
+  "start": 35.18,
+  "end": 35.34
  },
  {
   "id": "w84",
-  "text": "you",
-  "start": 35.0,
-  "end": 35.16
+  "text": "to",
+  "start": 35.34,
+  "end": 35.5
  },
  {
   "id": "w85",
-  "text": "need",
-  "start": 35.16,
-  "end": 35.32
+  "text": "say",
+  "start": 35.5,
+  "end": 35.66
  },
  {
   "id": "w86",
-  "text": "to",
-  "start": 35.32,
-  "end": 35.48
+  "text": "it",
+  "start": 35.66,
+  "end": 35.82
  },
  {
   "id": "w87",
-  "text": "say",
-  "start": 35.48,
-  "end": 35.64
+  "text": "differently",
+  "start": 35.82,
+  "end": 36.38
  },
  {
   "id": "w88",
-  "text": "it",
-  "start": 35.64,
-  "end": 35.88
+  "text": "because",
+  "start": 36.38,
+  "end": 36.62
  },
  {
   "id": "w89",
-  "text": "differently",
-  "start": 35.88,
-  "end": 36.36
+  "text": "they",
+  "start": 36.62,
+  "end": 36.86
  },
  {
   "id": "w90",
-  "text": "because",
-  "start": 36.36,
-  "end": 36.68
+  "text": "they're",
+  "start": 36.94,
+  "end": 37.26
  },
  {
   "id": "w91",
-  "text": "they're",
-  "start": 36.68,
-  "end": 37.32
+  "text": "not",
+  "start": 37.18,
+  "end": 37.42
  },
  {
   "id": "w92",
-  "text": "not",
-  "start": 37.24,
-  "end": 37.4
+  "text": "copying.",
+  "start": 37.42,
+  "end": 37.98
  },
  {
   "id": "w93",
-  "text": "copying.",
-  "start": 37.4,
-  "end": 37.96
+  "text": "So",
+  "start": 37.98,
+  "end": 38.14
  },
  {
   "id": "w94",
-  "text": "So",
-  "start": 38.04,
-  "end": 38.16
+  "text": "sometimes",
+  "start": 38.14,
+  "end": 38.46
  },
  {
   "id": "w95",
-  "text": "sometimes",
-  "start": 38.2,
-  "end": 38.52
+  "text": "you",
+  "start": 38.46,
+  "end": 38.62
  },
  {
   "id": "w96",
-  "text": "you",
-  "start": 38.52,
-  "end": 38.68
+  "text": "might",
+  "start": 38.62,
+  "end": 38.78
  },
  {
   "id": "w97",
-  "text": "might",
-  "start": 38.68,
-  "end": 38.8
+  "text": "say,",
+  "start": 38.78,
+  "end": 39.02
  },
  {
   "id": "w98",
-  "text": "say,",
-  "start": 38.84,
-  "end": 38.96
+  "text": "okay,",
+  "start": 39.02,
+  "end": 39.26
  },
  {
   "id": "w99",
-  "text": "okay,",
-  "start": 39.0,
-  "end": 39.24
+  "text": "let",
+  "start": 39.26,
+  "end": 39.42
  },
  {
   "id": "w100",
-  "text": "let",
-  "start": 39.32,
-  "end": 39.4
+  "text": "me",
+  "start": 39.42,
+  "end": 39.5
  },
  {
   "id": "w101",
-  "text": "me",
-  "start": 39.4,
-  "end": 39.56
+  "text": "say",
+  "start": 39.5,
+  "end": 39.66
  },
  {
   "id": "w102",
-  "text": "say",
-  "start": 39.56,
-  "end": 39.72
+  "text": "this",
+  "start": 39.66,
+  "end": 39.9
  },
  {
   "id": "w103",
-  "text": "this",
-  "start": 39.72,
-  "end": 39.88
+  "text": "a",
+  "start": 39.9,
+  "end": 39.98
  },
  {
   "id": "w104",
-  "text": "a",
-  "start": 39.88,
-  "end": 39.96
+  "text": "little",
+  "start": 39.98,
+  "end": 40.14
  },
  {
   "id": "w105",
-  "text": "little",
-  "start": 39.96,
-  "end": 40.12
+  "text": "differently",
+  "start": 40.14,
+  "end": 40.46
  },
  {
   "id": "w106",
-  "text": "differently",
-  "start": 40.12,
-  "end": 40.44
+  "text": "so",
+  "start": 40.54,
+  "end": 40.7
  },
  {
   "id": "w107",
-  "text": "so",
-  "start": 40.52,
-  "end": 40.68
+  "text": "I",
+  "start": 40.7,
+  "end": 40.78
  },
  {
   "id": "w108",
-  "text": "I",
-  "start": 40.68,
-  "end": 40.84
+  "text": "can",
+  "start": 40.78,
+  "end": 40.86
  },
  {
   "id": "w109",
-  "text": "can",
-  "start": 40.84,
-  "end": 40.92
+  "text": "make",
+  "start": 40.86,
+  "end": 41.02
  },
  {
   "id": "w110",
-  "text": "make",
-  "start": 40.92,
-  "end": 41.0
+  "text": "sure",
+  "start": 41.02,
+  "end": 41.18
  },
  {
   "id": "w111",
-  "text": "sure",
-  "start": 41.0,
-  "end": 41.16
+  "text": "you",
+  "start": 41.18,
+  "end": 41.34
  },
  {
   "id": "w112",
-  "text": "you",
-  "start": 41.16,
-  "end": 41.32
+  "text": "got",
+  "start": 41.34,
+  "end": 41.5
  },
  {
   "id": "w113",
-  "text": "got",
-  "start": 41.32,
-  "end": 41.48
+  "text": "it.",
+  "start": 41.5,
+  "end": 41.82
  },
  {
   "id": "w114",
-  "text": "it.",
-  "start": 41.48,
-  "end": 41.88
+  "text": "Sometimes",
+  "start": 41.82,
+  "end": 42.22
  },
  {
   "id": "w115",
-  "text": "Sometimes",
-  "start": 41.88,
-  "end": 42.2
+  "text": "it's",
+  "start": 42.22,
+  "end": 42.46
  },
  {
   "id": "w116",
-  "text": "it's",
-  "start": 42.2,
-  "end": 42.52
+  "text": "like,",
+  "start": 42.38,
+  "end": 42.78
  },
  {
   "id": "w117",
-  "text": "like,",
-  "start": 42.44,
-  "end": 42.68
+  "text": "well,",
+  "start": 42.78,
+  "end": 43.1
  },
  {
   "id": "w118",
-  "text": "well,",
-  "start": 42.84,
-  "end": 43.16
+  "text": "this",
+  "start": 43.1,
+  "end": 43.26
  },
  {
   "id": "w119",
-  "text": "this",
-  "start": 43.16,
-  "end": 43.32
+  "text": "is",
+  "start": 43.26,
+  "end": 43.42
  },
  {
   "id": "w120",
-  "text": "is",
-  "start": 43.32,
-  "end": 43.48
+  "text": "what",
+  "start": 43.42,
+  "end": 43.58
  },
  {
   "id": "w121",
-  "text": "what",
-  "start": 43.48,
-  "end": 43.64
+  "text": "I",
+  "start": 43.58,
+  "end": 43.74
  },
  {
   "id": "w122",
-  "text": "I",
-  "start": 43.64,
-  "end": 43.8
+  "text": "said",
+  "start": 43.74,
+  "end": 43.98
  },
  {
   "id": "w123",
-  "text": "said,",
-  "start": 43.8,
-  "end": 44.04
+  "text": "and",
+  "start": 44.06,
+  "end": 44.22
  },
  {
   "id": "w124",
-  "text": "and",
-  "start": 44.04,
-  "end": 44.2
+  "text": "this",
+  "start": 44.22,
+  "end": 44.3
  },
  {
   "id": "w125",
-  "text": "this",
-  "start": 44.2,
-  "end": 44.36
+  "text": "is",
+  "start": 44.3,
+  "end": 44.46
  },
  {
   "id": "w126",
-  "text": "is",
-  "start": 44.36,
-  "end": 44.44
+  "text": "what",
+  "start": 44.46,
+  "end": 44.62
  },
  {
   "id": "w127",
-  "text": "what",
-  "start": 44.44,
-  "end": 44.68
+  "text": "it",
+  "start": 44.62,
+  "end": 44.78
  },
  {
   "id": "w128",
-  "text": "it",
-  "start": 44.68,
-  "end": 44.76
- },
- {
-  "id": "w129",
   "text": "is.",
-  "start": 44.76,
-  "end": 45.0
+  "start": 44.78,
+  "end": 45.26
  }
 ]
