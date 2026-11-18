@@ -43,3 +43,19 @@ PARAKEET_DIR=... python3 -I shorts/tools/verify.py
 python3 -I shorts/tools/build.py       # hooks, re-hooks, emoji: tools/build.py CFG
 shorts/render_all.sh && shorts/finish_mix.sh <id> <slug> 0.55
 ```
+
+## Reel 1, new edit ("split-screen + cutaways", no HyperFrames)
+
+`tools/reel_edit.py` re-edits Short 1 in the stacked style of a reference reel: host on top, guest below (each 1080×636, inside the safe zone, whole heads), small black word pills at the seam, and full-frame or half-frame cutaway cards (cream paper grid, heavy Montserrat caps, Playfair italics, vector icons: calendar that flips on each "year", warning triangle, walk/talk/write pictograms, ECG line, signal bars, hourglass, eye). PIL draws every frame and ffmpeg encodes (`tools/fonts/` holds the two variable fonts).
+
+**Why the cutaways:** Felicia's Zoom tile freezes from 30.09 s to the end (the whole third take; the audio carries on). `freezedetect` finds it; takes 1 and 2 are clean. The cards hide the stretch: a full card, then a half card (the host stays live on top, the guest's half is the card), then a full card, a half card and a full end card. The calendar card (4.6 s) and the "2 stress-induced strokes" card (13.4 s) are extra re-hooks in the clean part.
+
+**Music:** ElevenLabs Music v2.5 (through Higgsfield, 45 s instrumental, 13 credits) replaces the bed written in code: it opens sparse and drops at about 10 s, under "…courage to do it. I ended up having two stress-induced strokes". Level 18 LU under the voice, ducked 3 dB under speech, faded over the last 1.6 s; Master −14 LUFS (two-pass loudnorm), sfx from `sfx_pro.py` underneath.
+
+```bash
+export REEL_WORK=/some/dir   # holds music_a.mp3 (the ElevenLabs track)
+python3 -I shorts/tools/reel_edit.py all out.mp4     # panels -> video -> audio -> mux (about 4 min)
+python3 -I shorts/tools/reel_edit.py still 5.6 14.5  # PNG stills of any frame while iterating
+```
+
+Copy: [`youtube-short1-v2.md`](youtube-short1-v2.md).
