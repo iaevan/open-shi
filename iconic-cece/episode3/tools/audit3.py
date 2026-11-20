@@ -30,4 +30,16 @@ for src_, lst in sorted(per_src.items(), key=lambda kv: -sum(d for _, d, _ in kv
     lst.sort(); L.append(f"| {src_} | {len(lst)} | {sum(d for _, d, _ in lst):.0f} s | " + ", ".join(f"{int(t0 // 60)}:{t0 % 60:02.0f}" for t0, _, _ in lst) + " |")
 L += ["\n## Stills\n", "| still | note |", "|---|---|"]
 for p in sorted(seen_p): L.append(f"| {pid(p)} | {IM.get(p, {}).get('note', '')}{'  (called back in the recap)' if p in recaps else ''} |")
+MOGPH = {"OwnTimeline": ["L_5692"], "JeffCast": ["L_5685 (cast photograph, detail)"], "Cast227": ["L_5687"], "AgeRuler": ["L_3816"], "Recap": ["L_5670_1934", "L_5670_1958", "L_5686, L_5666, L_5688 and a frame of the ET airline interview (recap call-backs)"], "Closing": ["L_5664"]}
+L += ["\n## Motion graphics and explainers (Remotion, `episode3/mograph`)\n", "Full-frame animated scenes drawn in code from the narration's own words (maps use the public-domain US Census state outlines from the `us-atlas` package). Photographs shown inside them are listed; nothing is generated.\n", "| film time | scene | length | photographs inside it |", "|---|---|---|---|"]
+nm = 0; tm = 0.0; nch = 0
+for part in "AB":
+    t = json.load(open(f"{EP}/timeline_{part}.json"))
+    for s in t["shots"]:
+        d = s["t1"] - s["t0"]
+        if s["k"] == "mog":
+            nm += 1; tm += d; L.append(f"| {int(s['t0'] // 60)}:{s['t0'] % 60:04.1f} (part {part}) | {s['mog']} ({s['comp']}) | {d:.1f} s | {', '.join(MOGPH.get(s['comp'], [])) or '-'} |")
+        elif s.get("mogid"): nch += 1; tm += d
+L.append(f"\n{nm} explainer scenes and {nch} animated chapter titles: {tm / 60:.1f} min of the film.")
+print(f"motion graphics: {nm} explainer scenes + {nch} animated chapter titles = {tm / 60:.1f} min")
 open(os.path.join(HERE, "..", "MEDIA_USED.md"), "w").write("\n".join(L) + "\n"); print("wrote MEDIA_USED.md")

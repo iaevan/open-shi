@@ -120,7 +120,7 @@ class VideoShot:
     'fill' = full bleed (16:9 sources), 'fit' = framed picture over a blurred fill (wide 2.39:1 film frames, or when an overlay needs room)."""
     def __init__(self, sh): self.sh = sh; self.ready = False; self.cap = None; self.last = -9
     def prep(self):
-        sh = self.sh; self.cap = cv2.VideoCapture(f"{EP}/clips/{sh['clip']}.mp4"); cap = self.cap
+        sh = self.sh; self.cap = cv2.VideoCapture(sh.get("mogpath") or f"{EP}/clips/{sh['clip']}.mp4"); cap = self.cap
         self.fps = cap.get(cv2.CAP_PROP_FPS) or 24.0; self.n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); w, h = int(cap.get(3)), int(cap.get(4)); self.w, self.h = w, h
         ok, fr0 = cap.read(); assert ok, sh["clip"]; self.cur = 0; self.fr = fr0; self.last = 0
         mode = sh.get("mode") or ("fit" if (w / h > 1.95 or w < 700 or w / h < 1.5) else "fill"); self.mode = mode; fx, fy = sh.get("fx"), sh.get("fy"); fx = .5 if fx is None else fx; fy = .42 if fy is None else fy
@@ -408,7 +408,7 @@ class Engine:
         self.TL = json.load(open(f"{EP}/timeline_{part}.json")); self.part = part; self.shots = []
         for s in self.TL["shots"]:
             k = s["k"]
-            self.shots.append(PhotoShot(s) if k == "ph" else PairShot(s) if k == "pair" else VideoShot(s) if k in ("vid", "int") else CardShot(s))
+            self.shots.append(PhotoShot(s) if k == "ph" else PairShot(s) if k == "pair" else VideoShot(s) if (k in ("vid", "int", "mog") or s.get("mogpath")) else CardShot(s))
         self.t0s = [s.sh["t0"] for s in self.shots]; self.over = [Overlay(o) for o in self.TL["overlays"]]
         bug = cv2.imread(os.path.join(HERE, "..", "..", "brand", "kit", "logos-png", "ICONIC_logo_horizontal_for-dark-bg.png"), cv2.IMREAD_UNCHANGED); bw = 250; bug = cv2.resize(bug, (bw, int(bug.shape[0] * bw / bug.shape[1])), interpolation=cv2.INTER_AREA)
         self.bug_a = bug[..., 3:4].astype(np.float32) / 255; self.bug_rgb = bug[..., :3].astype(np.float32) * self.bug_a; self.bug_xy = (W - bw - 54, H - bug.shape[0] - 46)

@@ -224,3 +224,38 @@ B_OVER = [
     quote("a woman who refused to let time decide", "never too late", "A woman who refused to let time decide what was possible.\nA woman who kept creating.\nA woman who kept becoming.\n*It's never too late.*", dim=.6, lines_at=["a woman who refused", "a woman who kept creating", "a woman who kept becoming", "and a woman whose story"]),
     tag("because every woman has a story", kicker="ICONIC: HER STORY", title="Marla Gibbs", sub="A legacy of laughter, courage, and reinvention", d=9.0),
 ]
+
+
+# ============================================================================================================ REMOTION SCENES
+# full-frame motion graphics / explainers (episode3/mograph).  a = phrase where the scene starts, b = phrase where it ends (or d seconds), cues = {name: phrase} -> seconds into the scene
+def mog(id, comp, a=None, b=None, d=None, off=-0.1, boff=-0.1, cues=None, after_chap=None, **props): return dict(id=id, comp=comp, a=a, b=b, d=d, off=off, boff=boff, cues=cues or {}, after_chap=after_chap, props=props)
+A_MOG = [
+    mog("m_own", "OwnTimeline", a="marla gibbs didn't follow", b="her journey is filled", cues=dict(trad="traditional time line", own="she created her own", expiry="talent has no expiration", reinvent="reinvention can happen", chapters="the most beautiful chapters", written="already been written")),
+]
+B_MOG = [
+    mog("m_chicago", "Chicago", a="born june fourteenth", b="her parents were", boff=-0.2, cues=dict(chicago="in chicago illinois", depression="the great depression", segregation="racial segregation", struggles="the everyday struggles")),
+    mog("m_detroit", "Detroit", a="her education took her", b="she eventually graduated", cues=dict(chicago="schools in chicago", detroit="a period in detroit")),
+    mog("m_jobs", "Jobs", a="she developed practical skills", b="but something inside her", cues=dict(clerical="clerical", admin="administrative", united="united airlines", stable="stable employment", family="provide for her family", decided="already been decided")),
+    mog("m_la", "LosAngeles", a="when she relocated to los angeles", b="and slowly another version", cues=dict(la="los angeles", classes="acting classes", theater="local theater", stage="the excitement of stepping")),
+    mog("m_beginner", "Beginner", a="there is a particular courage", b="marla took those chances", cues=dict(courage="there is a particular courage", young="no longer young", classroom="to walk into a classroom", audition="to audition", imagine="to imagine a different life", responsibilities="while still carrying")),
+    mog("m_spinoff", "SpinOff", a="created as a spin off", b="it was a sitcom that brought", cues=dict(aitf="all in the family", george="george and louise jefferson", manhattan="manhattan apartment")),
+    mog("m_jeffcast", "JeffCast", a="the cast included sherman hemsley", b="marla gibbs brought florence to life", cues=dict(sherman="sherman hemsley", isabel="isabel sandford", florence="then came florence johnston")),
+    mog("m_twojobs", "TwoJobs", a="even after she began appearing", b="she understood the importance", cues=dict(tv="one moment she was on a television set", job="another moment she was back", calls="answering calls")),
+    mog("m_emmys", "Emmys", a="over the years her work earned", b="but what made florence", cues=dict(five="five prime time emmy", nominations="award nominations")),
+    mog("m_seasons", "Seasons", a="the series ran for eleven seasons", b="a character who would remain", cues=dict(eleven="eleven seasons", ending="ending in")),
+    mog("m_227set", "Setting227", a="set in a washington", b="mary jenkins was outspoken", cues=dict(building="apartment building", lives="followed the lives", humor="humor love")),
+    mog("m_cast227", "Cast227", a="there was jack a harry", b="together the characters", cues=dict(jackee="there was jack a harry", regina="there was regina king", hal="there was hal williams")),
+    mog("m_build", "BuildQuote", after_chap="Building Her Own Opportunities", off=0.0, b="marla gibbs understood", cues=dict(first="at first we may simply want", chance="a chance", table="a place at the table", but_="but eventually we begin", build="what we can build", others="for ourselves and for others")),
+    mog("m_lane", "MemoryLane", a="she owned and operated", b="these were not simply business ventures", cues=dict(lane="marla's memory lane", jazz="a jazz supper club", live="live music", theater="she also invested in theater", spaces="performing arts spaces")),
+    mog("m_theme", "Theme227", a="she sang and helped write", b="and perhaps that tells us", cues=dict(sang="she sang", theme="theme song for", recording="recording projects", jazz="the jazz traditions")),
+    mog("m_notonly", "NotOnly", a="she was never only one thing", b="how many women have spent", boff=-0.2, cues=dict(one="never only one thing", actress="not only an actress", comedian="not only a comedian", mother="not only a mother", business="not only a business woman", gifts="a woman with multiple gifts", choose="choose just one way")),
+    mog("m_shows", "Shows", a="she appeared in productions such as", b="and her influence could be seen", cues=dict(hughleys="the huglies", fresh="the fresh prince", blackish="blackish", thisisus="this is us")),
+    mog("m_ruler", "AgeRuler", a="marla didn't become a household name", b="we do not all arrive", cues=dict(teen="as a teenager", forties="in her forties", decades="decades later", reminder="extraordinary reminder", timeline="somebody else's time line")),
+    mog("m_95", "NinetyFive", a="at ninety five", d=7.0, cues=dict(n95="at ninety five", longevity="longevity purpose")),
+    mog("m_recap", "Recap", a="the little girl from chicago", b="her story reminds us", cues=dict(girl="the little girl from chicago", mother="the mother determined", employee="the employee who held", actress="the actress who discovered", star="the woman who became a star", creative="the creative force")),
+    mog("m_hope", "HopeIntro", a="at hope we celebrate women", b="marla gibbs's story is especially meaningful", cues=dict(season="a single season", grow="allowed to grow", change="allowed to change", again="begin again", dream="dream new dreams")),
+    mog("m_what1", "WhatIf", a="what if the dream", b="what if the opportunity", idx=1, cues=dict(dream="what if the dream", waiting="still waiting for you")),
+    mog("m_what2", "WhatIf", a="what if the opportunity", b="what if the woman", idx=2, cues=dict(opportunity="what if the opportunity", season="different season")),
+    mog("m_what3", "WhatIf", a="what if the woman", b="marla gibbs reminds us that age", idx=3, cues=dict(woman="what if the woman", more="even more to offer", once="you once were")),
+    mog("m_close", "Closing", a="because every woman has a story", b="credits", cues=dict(story="every woman has a story", legacy="some stories become a legacy")),
+]

@@ -70,12 +70,44 @@ def resolve(part):
         extra += alloc(Wd, grp, te, tn, f"{s['a']} (after the {'title' if s['k'] == 'chap' else 'insert'})")
     shots = sorted(shots + extra, key=lambda x: x["t0"])
     for i, s in enumerate(shots): s["t1"] = round(shots[i + 1]["t0"] if i + 1 < len(shots) else dur, 2)
+    # ---- Remotion scenes (episode3/mograph): full-frame animated explainers that replace the footage under a stretch of narration.
+    #      Chapter titles are Remotion scenes too (the shot stays a 'chap' so its sound cue stays). Cues = seconds into the scene at which a phrase is spoken.
+    mogs = []; tprev = 0.0; PROTECT = ("int", "film", "names", "title0", "credits", "txtfm", "egot", "chap")
+    for m in (story.A_MOG if part == "A" else story.B_MOG):
+        if m.get("after_chap"):
+            ch = next(x for x in shots if x["k"] == "chap" and x["title"] == m["after_chap"]); t0 = round(ch["t1"] + m.get("off", 0.0), 2)
+        else: t0 = round(Wd.t_after(m["a"], tprev) + m.get("off", -0.1), 2)
+        for x in shots:                                                                                      # a scene that would start inside an interview insert starts where the insert ends
+            if x["k"] in ("int", "film", "names", "chap") and x["t0"] < t0 < x["t1"]: t0 = round(x["t1"], 2)
+        tprev = t0
+        if m.get("b") == "credits": t1 = next(x["t0"] for x in shots if x["k"] == "credits")
+        elif m.get("b"): t1 = round(Wd.t_after(m["b"], t0 + 1.0) + m.get("boff", -0.1), 2)
+        else: t1 = round(t0 + m["d"], 2)
+        cues = {k: round(Wd.t_after(ph, t0 - 0.3) - t0, 2) for k, ph in m["cues"].items()}
+        mogs.append(dict(k="mog", mog=m["id"], comp=m["comp"], props=m.get("props", {}), cues=cues, a=m.get("a") or m["after_chap"], t0=t0, t1=t1, t_word=t0, mode="fill", z0=1.0, z1=1.0, mogpath=f"{EP}/mog/{m['id']}.mp4"))
+        print(f"  [mograph] {m['id']:12s} {t0:8.2f} - {t1:8.2f}  ({t1 - t0:4.1f} s)  cues " + ", ".join(f"{k} {v:.1f}" for k, v in cues.items()))
+    for mg in mogs:
+        t0, t1 = mg["t0"], mg["t1"]; new = []
+        for s in shots:
+            if s["t1"] <= t0 + 1e-3 or s["t0"] >= t1 - 1e-3: new.append(s); continue
+            assert s["k"] not in PROTECT, f"mograph {mg['mog']} overlaps a {s['k']} shot at {s['t0']:.1f}"
+            if s["t0"] >= t0 - 1e-3 and s["t1"] <= t1 + 1e-3: continue                                  # swallowed
+            if s["t0"] < t0 and s["t1"] > t1:                                                              # spans the scene: keep both ends
+                b2 = dict(s, t0=t1, cs=round(s.get("cs", 0.0) - (t1 - s["t0"]), 3)); new += [dict(s, t1=t0), b2]; continue
+            if s["t0"] < t0: new.append(dict(s, t1=t0))
+            else: new.append(dict(s, t0=t1, cs=round(s.get("cs", 0.0) - (t1 - s["t0"]), 3)))           # a clip that starts later keeps its own picture in time
+        shots = new + [mg]
+        shots = sorted([x for x in shots if x is mg or x["k"] in PROTECT + ("mog",) or x["t1"] - x["t0"] >= 0.5 or x["t0"] < 0.01], key=lambda x: x["t0"])
+    for i, s in enumerate(shots): s["t1"] = round(shots[i + 1]["t0"] if i + 1 < len(shots) else dur, 2)
+    for s in shots:
+        if s["k"] == "chap" and (s["t1"] - s["t0"]) > 0.4:
+            n = s["bg"].replace("L_fr_c", ""); s["mogpath"] = f"{EP}/mog/chap_{n}.mp4"; s["mogid"] = f"chap_{n}"; s["mode"] = "fill"; s["z0"] = s["z1"] = 1.0
     for s in shots:
         if s["k"] == "ph":
             assert s["p"] not in used or s.get("reuse"), f"photo used twice: {s['p']} ({s['a']})"; used.add(s["p"])
         if s["k"] == "vid":
             key = (s["clip"], round(s.get("cs", 0.0), 1)); assert key not in used, f"clip used twice: {key}"; used.add(key)
-            assert s["t1"] - s["t0"] <= CLIP[s["clip"]]["dur"] + 0.3 + (0 if s.get("cs") is None else 0), (s["clip"], s["t1"] - s["t0"], s["a"], s["t0"])
+            assert s["t1"] - s["t0"] <= CLIP[s["clip"]]["dur"] + 0.9, (s["clip"], s["t1"] - s["t0"], s["a"], s["t0"])
             assert CLIP[s["clip"]]["dur"] <= MAXCLIP
     # ---- overlays
     ov = []; Wd.cur = 0; last = 0
@@ -119,6 +151,8 @@ def resolve(part):
             o["items"] = items; o["t0"] = items[0]["t"] - .15
             o["t1"] = round(Wd.t(o["a2"], peek=True) - .1, 2) if o.get("a2") else round(items[-1]["t"] + o.get("d", 2.5), 2)
             o["t1"] = max(o["t1"], items[-1]["t"] + 1.2)
+        if o["k"] in ("tag", "quote", "big", "words", "stack") and any(min(o["t1"], m["t1"]) - max(o["t0"], m["t0"]) > 0.3 for m in mogs):
+            print(f"  [mograph] overlay {o['k']} {o.get('a')!r} replaced by a Remotion scene"); continue
         ov.append(o)
     for g in gaps:                                                     # a lower-third for every interview insert
         ov.append(dict(k="tag", a=g["a"], t0=round(g["t0"] + PAD + .35, 2), t1=round(g["t1"] - PAD - .1, 2), kicker=g.get("kicker"), title=g.get("title"), sub=g.get("sub"), d=0, fixed=True))

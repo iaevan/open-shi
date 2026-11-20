@@ -98,6 +98,7 @@ for s in TL["shots"]:
     if s["k"] == "chap": at(whoosh(.9, -28), s["t0"], "chapter whoosh"); at(hit(2.4, 58, -27), s["t0"] + .15, "chapter hit")
     elif s["k"] == "film": at(whoosh(.8, -30), s["t0"] + .1, "film whoosh")
     elif s["k"] == "int": at(whoosh(.9, -31), s["t0"] + .05, "interview whoosh")
+    elif s["k"] == "mog": at(whoosh(.8, -32), s["t0"] + .05, "mograph whoosh")
     elif s["k"] == "egot":
         for i, tt in enumerate(s["times"]): at(chime([1175, 1319, 1568, 1760][i], 1.8, -29), tt, "egot chime")
     elif s["k"] == "title0": at(hit(3.0, 50, -24), s["t0"] + .2, "title hit")
