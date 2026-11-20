@@ -1,6 +1,6 @@
-# ICONIC: HER STORY · Episode Three · Marla Gibbs: video plan (draft 1)
+# ICONIC: HER STORY · Episode Three · Marla Gibbs: video plan (planning record)
 
-Planning only; nothing has been built. **Version 2**: the video list now spans ten videos (see §6); version 1 drew everything from one interview. Sources: the two voiceover recordings (`Marla Intro.mp3`, `Marla Gibbs Full Script.mp3`), the 29 archival photos and the research document *"Marla Gibbs: 30 Video Moments & Archival Research Links"* in the Drive folder *Marla Gibbs*. The full timestamped transcript is in `transcript.md`; the section download commands are in `download_clips.sh`.
+**Planning record.** This is the plan written before the build; the finished film and what changed from the plan are in `README.md` (as built), `MEDIA_USED.md` and `storyboard.md`. **Version 2**: the video list now spans ten videos (see §6); version 1 drew everything from one interview. Sources: the two voiceover recordings (`Marla Intro.mp3`, `Marla Gibbs Full Script.mp3`), the 29 archival photos and the research document *"Marla Gibbs: 30 Video Moments & Archival Research Links"* in the Drive folder *Marla Gibbs*. The full timestamped transcript is in `transcript.md`; the section download commands are in `download_clips.sh`.
 
 ## 1. In short
 
