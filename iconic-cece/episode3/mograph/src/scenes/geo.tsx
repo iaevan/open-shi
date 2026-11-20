@@ -160,7 +160,7 @@ export const Setting227: React.FC<{ cues?: Cues }> = ({ cues }) => {
       </div>
       <div style={{ position: "absolute", left: 120, bottom: 118 }}>
         <Kicker at={0.3}>227 · 1985</Kicker><Rule at={0.45} w={320} style={{ margin: "14px 0 10px" }} />
-        <Mask at={0.5} size={92}>Mary Jenkins&apos; neighborhood</Mask>
+        <Mask at={0.5} size={84}>A Washington, DC apartment building</Mask>
       </div>
     </Stage>
   );
