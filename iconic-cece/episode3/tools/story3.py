@@ -35,6 +35,7 @@ def C(v, t):
     """the clip of source v whose window starts closest to second t (to name a particular scene)"""
     best = min((n for n in MAN if n.startswith(v + "_") and re.match(r"V\d+[a-e]?_\d+$", n)), key=lambda n: abs(_key(n)[1] / 10 - t)); assert abs(_key(best)[1] / 10 - t) < 1.2, (v, t, best); return best
 def src(n): return MAN[n]["src"]
+DROP = {"V11_08625", "V11_12511"}                                                       # windows where the source's own name caption (a red bar with white type) runs along the bottom edge
 POOLS = {
     "tv2006":  pool(lambda n, c: tg(c, "tv2006")),                                         # 2006 interview (V1a-e): denim jacket, golden room
     "home":    pool(lambda n, c: tg(c, "home")),                                           # 2018 Reel Urban News interview (V11): pink outfit, red leather chair
@@ -48,7 +49,8 @@ POOLS = {
     "walk":    pool(lambda n, c: tg(c, "walkoffame")),
     "event":   pool(lambda n, c: tg(c, "event") and not tg(c, "emmys")),
     "emmys":   pool(lambda n, c: tg(c, "emmys")),
-    "pbs":     pool(lambda n, c: tg(c, "pbs"))[::2],                                       # 2015 PBS interview (V2): dark, small, over the blurred plate (every second window)
+    "pbs":     pool(lambda n, c: tg(c, "pbs"))[::2],
+    "pbs2":    pool(lambda n, c: tg(c, "pbs"))[1::2],                                      # the other half of the PBS windows: only drawn explicitly (fills after a card)                                       # 2015 PBS interview (V2): dark, small, over the blurred plate (every second window)
 }
 
 # ============================================================================================================ PART A - COLD OPEN
@@ -74,7 +76,7 @@ A_OVER = [
 # ============================================================================================================ PART B - CHAPTERS
 B_SHOTS = [
     # ------------------------------------------------------------------ 1 A Little Girl from Chicago (title not spoken)
-    ch("this is iconic her story", "A Little Girl from Chicago", "L_fr_c1", pre=.0, d=5.2),
+    ch("this is iconic her story", "A Little Girl from Chicago", "L_fr_c1", pre=.0, d=5.2, fill=["tv2006", "home"]),
     scene("a little girl from chicago", "before she became marla gibbs", [P("L_5670_1934", z="in", fx=.5, fy=.4)], off=0.0),
     names("before she became marla gibbs", "BEFORE SHE BECAME MARLA GIBBS", ["MARGARET TERESA BRADLEY"], "L_fr_c1", t_lines=["margaret"]),
     scene("born june fourteenth", "her parents were douglas bradley", [F("tv2006"), F("home"), F("tv2006")], auto=["studio", "tv2006", "home"], vkw=dict(z0=1.0, z1=1.07)),
@@ -109,7 +111,7 @@ B_SHOTS = [
     scene("but what made florence so special", "and in marla's hands", [F("jeff"), F("jeff"), F("home")], auto=["jeff", "floral"]),
     scene("and in marla's hands", "welcome to 227", [F("jeff"), F("home")], auto=["floral", "studio", "jeff"]),
     # ------------------------------------------------------------------ 5 Welcome to 227
-    ch("welcome to 227", "Welcome to 227", "L_fr_c5", pre=.4, d=3.9),
+    ch("welcome to 227", "Welcome to 227", "L_fr_c5", pre=.4, d=3.9, fill=["jeff"]),
     film("in 1985 she returned", "227", "1985", "MARY JENKINS", "L_5680", off=0.0),
     scene("this time she was at the center", "mary jenkins was outspoken", [F("227"), P("L_5671", z="in", fx=.5, fy=.35), F("227")], auto=["227p", "227"]),
     scene("mary jenkins was outspoken", "there was jack a harry", [P("L_5672", z="in", fx=.5, fy=.35), F("227"), F("227")], auto=["227", "227p"]),
@@ -119,7 +121,7 @@ B_SHOTS = [
     scene("marla helped shape", "at a time when television", [P("L_5670_1987", z="in", fx=.5, fy=.4), F("home")], auto=["floral", "studio"]),
     scene("at a time when television", "there comes a moment", [F("studio"), F("227"), F("home")], auto=["floral", "tv2006"]),
     # ------------------------------------------------------------------ 6 Building Her Own Opportunities (title not spoken)
-    ch("there comes a moment", "Building Her Own Opportunities", "L_fr_c6", pre=.0, d=4.6, off=0.0),
+    ch("there comes a moment", "Building Her Own Opportunities", "L_fr_c6", pre=.0, d=4.6, off=0.0, fill=["pbs2", "home", "pbs2"]),
     scene("marla gibbs understood", "she also invested in theater", [F("tv2006"), F("home"), F("floral")], auto=["studio", "tv2006", "home"], off=3.4),
     scene("she also invested in theater", "she had once been that woman", [F("home"), F("tv2006")], auto=["floral", "studio"]),
     scene("she had once been that woman", "her work with performing arts", [F("floral"), F("studio")], auto=["home", "tv2006"]),
@@ -174,7 +176,7 @@ B_GAPS = [
     gap("born june fourteenth", "B_name", kicker="IN HER OWN WORDS", title="Marla Gibbs", sub="Television Academy Foundation, 2006"),
     gap("eventually as her television career", "B_ua", kicker="IN HER OWN WORDS", title="Marla Gibbs", sub="Entertainment Tonight, 2024"),
     gap("marla helped shape", "B_227", kicker="IN HER OWN WORDS", title="Marla Gibbs", sub="Reel Urban News, 2018"),
-    gap("at an age when many people", "B_late", kicker="IN HER OWN WORDS", title="Marla Gibbs", sub="PBS American Masters, 2015"),
+    gap("at an age when many people", "B_late", kicker="IN HER OWN WORDS", title="Marla Gibbs", sub="PBS American Masters, 2015", fill=["emmys", "event", "walk"]),
 ]
 B_OVER = [
     # chapter 1
@@ -215,7 +217,6 @@ B_OVER = [
     quote("the laughter was real", "so were the struggles", "The laughter was real. The talent was real.\n*But so were the struggles.*", dim=.6, lines_at=["the laughter was real", "but so were the struggles"]),
     big("at ninety five", "95", "AT NINETY-FIVE", sub="longevity, purpose, and reinvention", d=7.0),
     # chapter 11
-    big("still becoming", "Still becoming.", "THE HOPE REFLECTION", d=6.0),
     quote("because her journey asks us", "waiting for you", "What if the dream you've been carrying *is still waiting for you?*", dim=.62, only=(0, 8.0)),
     quote("what if the opportunity", "different season", "What if the opportunity you thought you missed *is simply arriving in a different season?*", dim=.62),
     quote("what if the woman", "woman you once were", "What if the woman you are becoming *has even more to offer than the woman you once were?*", dim=.62),

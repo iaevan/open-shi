@@ -9,7 +9,7 @@ from e2common import EP, WORK, LEAD, norm, film_starts
 BRK = "|"      # forced cue break after this token
 # normalized phrase -> replacement text (tokens after the first are consumed; trailing punctuation of the last consumed word is kept)
 PH = {
-    "a little girl from chicago": "A Little Girl from Chicago", "the woman before hollywood": "The Woman Before Hollywood" + BRK, "discovering a dream in adulthood": "Discovering a Dream in Adulthood" + BRK,
+    "the woman before hollywood": "The Woman Before Hollywood" + BRK, "discovering a dream in adulthood": "Discovering a Dream in Adulthood" + BRK,
     "the woman who stole the scene": "The Woman Who Stole the Scene" + BRK, "welcome to 227": "Welcome to 227" + BRK, "the music behind the laughter": "The Music Behind the Laughter" + BRK,
     "the music be hind the lauf ter": "The Music Behind the Laughter" + BRK, "a legacy across generations": "A Legacy Across Generations" + BRK, "its never too late": "It's Never Too Late" + BRK,
     "the woman we will always remember": "The Woman We Will Always Remember" + BRK, "the hope reflection still becoming": "The HOPE Reflection: Still Becoming" + BRK,
@@ -17,6 +17,8 @@ PH = {
     "two hundred twenty seven": "227", "two two seven": "227", "june fourteenth nineteen thirty one": "June 14, 1931", "nineteen forty nine": "1949", "nineteen seventy five": "1975", "nineteen eighty five": "1985",
     "twenty twenty six": "2026", "isabel sandford": "Isabel Sanford", "jack a harry": "Jackée Harry", "the huglies": "The Hughleys", "the fresh prince of bel air": "The Fresh Prince of Bel-Air", "this is iconic her story": "This is ICONIC: Her Story",
     "prime time emmy": "Primetime Emmy", "marlas memory lane": "Marla's Memory Lane",
+    "the music behind the laufter": "The Music Behind the Laughter" + BRK, "time line": "timeline", "some one": "someone", "to day": "today", "ground breaking": "groundbreaking", "quick witted": "quick-witted",
+    "spin off": "spin-off", "business woman": "businesswoman", "sixty five": "sixty-five", "ninety five": "ninety-five", "this has been iconic her story": "This has been ICONIC: Her Story",
 }
 WORD = {"marla": "Marla", "gibbs": "Gibbs", "margaret": "Margaret", "bradley": "Bradley", "douglas": "Douglas", "ophelia": "Ophelia", "kemp": "Kemp", "chicago": "Chicago", "illinois": "Illinois", "detroit": "Detroit",
         "wendell": "Wendell", "phillips": "Phillips", "united": "United", "airlines": "Airlines", "los": "Los", "angeles": "Angeles", "jeffersons": "Jeffersons", "jefferson": "Jefferson", "florence": "Florence", "johnston": "Johnston",
@@ -53,6 +55,7 @@ def fix_words(words):
     return out
 
 def tidy(text):
+    text = re.sub(r"\bHope Media Group\b", "HOPE Media Group", text); text = re.sub(r"\bAt Hope\b", "At HOPE", text)
     text = re.sub(r"\bBlack\b", "Black", text); text = re.sub(r"([,;]) Your\b", r"\1 your", text)
     for a, b in TITLES: text = re.sub(r"\b" + re.escape(a) + r"\b", b, text, flags=re.I) if a in text.lower() else text
     text = re.sub(r"\bblack\b", "Black", text)                                   # 'Black' capitalised (women, actresses, ...)

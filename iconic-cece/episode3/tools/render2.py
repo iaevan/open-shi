@@ -195,6 +195,7 @@ class CardShot:
             def d1(d): draw_tracked(d, (W / 2, 380), "MARLA GIBBS", MS(32), GOLD + (255,), tracking=14, anchor="m")
             def d2(d):
                 fs = 110 if len(sh["title"]) < 26 else 92; lines = wrap(d, sh["title"], PF(fs), 1560); y = 450
+                if ": " in sh["title"] and len(sh["title"]) > 28: t1, t2 = sh["title"].split(": ", 1); lines = [t1 + ":", t2]        # break after the colon, not before the last word
                 for ln in lines: draw_tracked(d, (W / 2, y), ln, PF(fs), CREAM + (255,), anchor="m"); y += int(fs * 1.25)
             def d3(d): draw_tracked(d, (W / 2, 1000), "ICONIC: HER STORY", MS(22), CREAM + (170,), tracking=12, anchor="m")
             L.update(a=layer(d1), b=layer(d2), c=layer(d3))
@@ -202,7 +203,9 @@ class CardShot:
             small = sh.get("small") or len(sh["title"]) > 18
             def d1(d): draw_tracked(d, (150, 330 if not small else 300), sh["kick"], MS(28), GOLD + (255,), tracking=8)
             def d2(d):
-                fs = 112 if not small else 78; lines = wrap(d, sh["title"], PF(fs), 960); y = 390 if not small else 360
+                fs = 112 if not small else 78
+                while fs > 60 and len(sh["title"]) < 20 and PF(fs).getlength(sh["title"]) + 2 * len(sh["title"]) > 880: fs -= 4           # a short title stays on one line and stops before the photo
+                lines = wrap(d, sh["title"], PF(fs), 880); y = 390 if not small else 360
                 for ln in lines: draw_tracked(d, (150, y), ln, PF(fs), CREAM + (255,), tracking=2); y += int(fs * 1.2)
                 self.title_bottom = y
             def d3(d): draw_tracked(d, (150, self.title_bottom + 40), sh["sub"], MS(30), CREAM + (235,), tracking=7)
@@ -319,9 +322,11 @@ class Overlay:
         elif k == "big":
             self.grad(0, 0, H, 1400, 0, .74, t0, t1, left=True)
             def d(dr):
-                draw_tracked(dr, (140, 150), o["big"], PF(440), GOLD + (255,), tracking=4); draw_tracked(dr, (150, 700), o["small"], MB(46), CREAM + (255,), tracking=12)
+                fs = 46
+                while fs > 26 and text_w(MB(fs), o["small"], round(12 * fs / 46)) > 820: fs -= 2                                            # the label stops before the photo on the right
+                draw_tracked(dr, (140, 150), o["big"], PF(440), GOLD + (255,), tracking=4); draw_tracked(dr, (150, 700), o["small"], MB(fs), CREAM + (255,), tracking=round(12 * fs / 46))
                 if o.get("sub"):
-                    for i, ln in enumerate(wrap(dr, o["sub"], PFI(44), 980)): draw_tracked(dr, (150, 780 + i * 60), ln, PFI(44), CREAM + (235,))
+                    for i, ln in enumerate(wrap(dr, o["sub"], PFI(44), 860)): draw_tracked(dr, (150, 780 + i * 60), ln, PFI(44), CREAM + (235,))
             self.add(shadowed(d, (1400, H), blur=9, alpha=170), 0, 0, t0, t1)
         elif k == "words":
             ws = o["items"]; hh = 260; self.grad(0, H - hh, hh, W, 0, .62, t0, t1)

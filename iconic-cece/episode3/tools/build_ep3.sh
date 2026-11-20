@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 WORK="${ICONIC_WORK:-/tmp/claude-0/-home-user-open-shi/5b6bd6d3-d203-5f70-b220-72b16dc165ce/scratchpad}"; export ICONIC_WORK="$WORK"; EP="$WORK/ep3"; mkdir -p "$EP/parts"
 OUT="$(cd ../.. && pwd)/renders"; mkdir -p "$OUT"; NAME="ICONIC-Her-Story-E03-Marla-Gibbs"
+if [ -z "${ONLY_FINISH:-}" ]; then
 python3 plan3.py
 [ -n "${SKIP_MIX:-}" ] || { python3 mix3.py A; python3 mix3.py B; }
 render() { part=$1; a=$2; b=$3; out=$4; python3 render2.py --part "$part" --frames "$a" "$b" --out "$out" > "${out%.mp4}.log" 2>&1; }
@@ -13,6 +14,7 @@ Q=$(( (FB + 3) / 4 ))
 for k in 0 1 2 3; do a=$(( k * Q )); b=$(( (k + 1) * Q )); [ $b -gt $FB ] && b=$FB; render B $a $b "$EP/parts/B$k.mp4" & done
 wait
 render A 0 $FA "$EP/parts/A.mp4"
+fi    # ONLY_FINISH=1: the parts are already rendered (and spliced); only mux and join
 printf "file '%s'\n" "$EP"/parts/B{0,1,2,3}.mp4 > "$EP/parts/listB.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$EP/parts/listB.txt" -c copy "$EP/video_B.mp4"
 ENC="-c:v libx264 -preset fast -crf 20 -maxrate 13M -bufsize 26M -pix_fmt yuv420p -g 60 -r 30"

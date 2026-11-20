@@ -13,7 +13,20 @@ What does it take to become unforgettable? Is it the laughter you bring into peo
 
 ICONIC: HER STORY is an original series from HOPE Media Group spotlighting remarkable women. Episode Three follows Marla Gibbs from a Chicago childhood to Florence Johnston on The Jeffersons and Mary Jenkins on 227: a working mother who started acting when most people would have said it was too late, and proved that talent has no expiration date. With Marla's own words, and scenes from the shows that made her unforgettable.
 
-@@CHAPTERS@@
+0:00 Introduction: What does it take to become unforgettable?
+1:47 A Little Girl from Chicago
+4:19 The Woman Before Hollywood
+6:12 Discovering a Dream in Adulthood
+7:42 The Woman Who Stole the Scene
+11:46 Welcome to 227
+14:24 Building Her Own Opportunities
+16:02 The Music Behind the Laughter
+17:30 A Legacy Across Generations
+19:05 It's Never Too Late
+21:06 The Woman We Will Always Remember
+22:59 The HOPE Reflection: Still Becoming
+24:51 Closing: Iconic Her Story
+25:44 Credits
 
 "Our lives do not have to follow somebody else's timeline."
 

@@ -11,7 +11,7 @@ from e2common import *
 import story3 as story
 
 MAN = json.load(open(f"{EP}/lib_manifest.json"))
-CLIP = {k: v for k, v in MAN["clips"].items() if not v.get("dropped")}
+CLIP = {k: v for k, v in MAN["clips"].items() if not v.get("dropped") and k not in story.DROP}
 PAD = 0.5                                                              # seconds of picture + music before and after an interview insert
 MAXCLIP = 20.0                                                         # hard limit from the brief; the stills-and-clips planner never exceeds the clip length
 PHOTO_LO, PHOTO_HI, CLIP_LO = 4.0, 12.5, 2.0
@@ -43,7 +43,7 @@ def resolve(part):
         elif k == "scene": s["b_t"] = Wd.t(s["b"], peek=True) if s.get("b") else None; s["t0"] = round(t_word + s.get("off", 0.0), 2)
         add(s)
     for g in gaps:
-        add(dict(k="int", a=g["a"], clip=g["clip"], t0=g["t0"], t1=g["t1"], vstart=round(g["t0"] + PAD, 3), t_word=g["t0"], fx=g.get("fx"), fy=g.get("fy"), mode=g.get("mode"), fmin=g.get("fmin"), z0=g.get("z0"), z1=g.get("z1")))
+        add(dict(k="int", a=g["a"], clip=g["clip"], t0=g["t0"], t1=g["t1"], vstart=round(g["t0"] + PAD, 3), t_word=g["t0"], fx=g.get("fx"), fy=g.get("fy"), mode=g.get("mode"), fmin=g.get("fmin"), z0=g.get("z0"), z1=g.get("z1"), fill=g.get("fill")))
     shots.sort(key=lambda x: x["t0"])
     # ---- scenes -> shots (cuts snapped to the pauses between phrases)
     out = []
@@ -56,6 +56,19 @@ def resolve(part):
             assert not (t_s < g["t0"] < t_e - .3), f"interview insert inside scene {s['a']!r}"
         out += expand_scene(Wd, s, t_s, t_e)
     shots = sorted(out, key=lambda x: x["t0"])
+    # ---- a chapter card holds its title for `d` seconds; the narration that follows it (up to the next shot) is covered with footage.
+    #      Drawn AFTER every scene has taken its clips, so no other shot changes.
+    extra = []
+    for i, s in enumerate(shots):
+        if s["k"] not in ("chap", "int") or i + 1 >= len(shots) or not s.get("fill"): continue
+        te = round(s["t0"] + (s.get("d", 4.0) if s["k"] == "chap" else s["t1"] - s["t0"]), 2); tn = shots[i + 1]["t0"]        # (an insert's own t1 is its end)
+        if tn - te < 2.0: continue
+        n = max(1, int(round((tn - te) / 6.0))); grp = []; cap = 0.0; k = 0
+        while (cap < tn - te - 1e-6 or len(grp) < n) and k < 30:                           # as many clips as the window needs (a clip is never stretched)
+            grp.append(dict(kind="v", id=take(s["fill"][k % len(s["fill"])]))); cap += limits(grp[-1])[1]; k += 1
+        n = len(grp); print(f"  .. {s['k']} {s.get('title') or s['clip']!r}: {n} clip(s) over the {tn - te:.1f} s that follow it")
+        extra += alloc(Wd, grp, te, tn, f"{s['a']} (after the {'title' if s['k'] == 'chap' else 'insert'})")
+    shots = sorted(shots + extra, key=lambda x: x["t0"])
     for i, s in enumerate(shots): s["t1"] = round(shots[i + 1]["t0"] if i + 1 < len(shots) else dur, 2)
     for s in shots:
         if s["k"] == "ph":
@@ -137,6 +150,8 @@ def resolve(part):
         elif not o.get("fixed"):
             for s in hit:
                 if media(s) and mode_of(s) == "fit" and not s.get("stackside"): s["room"] = o["k"]
+    for s in shots:                                                    # a framed (low-resolution) interview insert makes room for its lower-third
+        if s["k"] == "int" and vid_mode(s) == "fit": s["room"] = "tag"
     json.dump(dict(part=part, duration=round(dur, 2), lead=L, words_dur=Wd.dur, gaps=gaps, shots=shots, overlays=ov), open(f"{EP}/timeline_{part}.json", "w"), indent=1)
     return shots, ov, dur, gaps
 

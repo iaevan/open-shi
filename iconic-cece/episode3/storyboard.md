@@ -23,11 +23,12 @@
 | 1:27.80 | vid | V3_05317  (Marla Gibbs, Emmys red carpet (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 3.9 s) (anchor: this is iconic #0) |
 | 1:31.68 | vid | V11_01107  (Marla Gibbs, interview (Reel Urban News interview, 2018); 7.3 s) (anchor: this is iconic #1) |
 
-## Part B: Chapters (Marla Gibbs Full Script.mp3, from 2:02)  -  24.08 min, 255 shots, 38 overlays, 4 interview insert(s)
+## Part B: Chapters (Marla Gibbs Full Script.mp3, from 2:02)  -  24.08 min, 264 shots, 37 overlays, 4 interview insert(s)
 
 | time | shot | detail |
 |---|---|---|
 | 0:00.00 | chap | A Little Girl from Chicago (anchor: this is iconic her story) |
+| 0:05.20 | vid | V11_08282  (Marla Gibbs, interview (Reel Urban News interview, 2018); 3.9 s) (anchor: this is iconic her story (after the title) #0) |
 | 0:09.12 | ph | L_5670_1934 (anchor: a little girl from chicago #0) |
 | 0:11.58 | names |  (anchor: before she became marla gibbs) |
 | 0:16.72 | int | B_name  (Marla Gibbs on changing her name (Television Academy Foundation interview, 2006); 10.5 s) (anchor: born june fourteenth) |
@@ -137,6 +138,8 @@
 | 9:44.62 | vid | V1b_01043  (Marla Gibbs, interview (Television Academy Foundation interview, 2006); 5.1 s) (anchor: and in marla's hands #2) |
 | 9:49.73 | vid | V1c_00003  (Marla Gibbs, interview (Television Academy Foundation interview, 2006); 9.0 s) (anchor: and in marla's hands #3) |
 | 9:58.72 | chap | Welcome to 227 (anchor: welcome to 227) |
+| 10:02.62 | vid | V9_00022  (ABC 2019: Marla Gibbs returns as Florence (ABC: Live in Front of a Studio Audience, All in the Family and The Jeffersons (2019)); 3.3 s) (anchor: welcome to 227 (after the title) #0) |
+| 10:05.92 | vid | V9_00142  (ABC 2019: Marla Gibbs returns as Florence (ABC: Live in Front of a Studio Audience, All in the Family and The Jeffersons (2019)); 3.8 s) (anchor: welcome to 227 (after the title) #1) |
 | 10:09.70 | film | 227 (anchor: in 1985 she returned) |
 | 10:15.08 | vid | V10_00117  (227 opening credits (227 opening credits (1985-90)); 2.5 s) (anchor: this time she was at the center #0) |
 | 10:17.60 | ph | L_5671 (anchor: this time she was at the center #1) |
@@ -161,6 +164,9 @@
 | 12:22.24 | vid | V12_01459  (227 (Entertainment Tonight, Hollywood Tales (2024)); 5.4 s) (anchor: at a time when television #1) |
 | 12:27.60 | vid | V11_03551  (Marla Gibbs, interview (Reel Urban News interview, 2018); 8.5 s) (anchor: at a time when television #2) |
 | 12:36.12 | chap | Building Her Own Opportunities (anchor: there comes a moment) |
+| 12:40.72 | vid | V2_01630  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 6.2 s) (anchor: there comes a moment (after the title) #0) |
+| 12:46.88 | vid | V11_08712  (Marla Gibbs, interview (Reel Urban News interview, 2018); 7.6 s) (anchor: there comes a moment (after the title) #1) |
+| 12:54.48 | vid | V2_03490  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 6.6 s) (anchor: there comes a moment (after the title) #2) |
 | 13:01.06 | vid | V1c_00419  (Marla Gibbs, interview (Television Academy Foundation interview, 2006); 5.4 s) (anchor: marla gibbs understood #0) |
 | 13:06.50 | vid | V11_03749  (Marla Gibbs, interview (Reel Urban News interview, 2018); 6.4 s) (anchor: marla gibbs understood #1) |
 | 13:12.90 | vid | V1c_00523  (Marla Gibbs, interview (Television Academy Foundation interview, 2006); 7.4 s) (anchor: marla gibbs understood #2) |
@@ -212,7 +218,10 @@
 | 17:20.58 | ph | L_5693 (anchor: in twenty twenty six #0) |
 | 17:24.86 | vid | V2_19300  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 3.0 s) (anchor: in twenty twenty six #1) |
 | 17:27.82 | vid | V2_21160  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 3.1 s) (anchor: in twenty twenty six #2) |
-| 17:30.88 | int | B_late  (Marla Gibbs: 'it's never too late' (PBS American Masters archive interview, 28 Jan 2015); 27.5 s) (anchor: at an age when many people) |
+| 17:30.88 | int | B_late  (Marla Gibbs: 'it's never too late' (PBS American Masters archive interview, 28 Jan 2015); 15.0 s) (anchor: at an age when many people) |
+| 17:45.89 | vid | V11_08920  (Marla Gibbs, interview (Reel Urban News interview, 2018); 3.9 s) (anchor: at an age when many people (after the insert) #0) |
+| 17:49.83 | vid | V11_08974  (Marla Gibbs, interview (Reel Urban News interview, 2018); 4.1 s) (anchor: at an age when many people (after the insert) #1) |
+| 17:53.91 | vid | V11_09129  (Marla Gibbs, interview (Reel Urban News interview, 2018); 4.4 s) (anchor: at an age when many people (after the insert) #2) |
 | 17:58.35 | ph | L_5688 (anchor: her memoir explores #0) |
 | 18:05.35 | vid | V2_23020  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 5.3 s) (anchor: her memoir explores #1) |
 | 18:10.63 | ph | L_5670_2025 (anchor: her memoir explores #2) |
@@ -245,7 +254,7 @@
 | 20:30.01 | ph | L_5670_1958 (anchor: the mother determined #0) |
 | 20:34.03 | vid | V11_05132  (Marla Gibbs, interview (Reel Urban News interview, 2018); 5.2 s) (anchor: the employee who held #0) |
 | 20:39.23 | ph | L_5662 (anchor: the actress who discovered #0) |
-| 20:43.39 | vid | V7_01302  (The Jeffersons (clip in the ABC7 report) (ABC7: Hollywood Walk of Fame star ceremony, 20 July 2021); 3.0 s) (anchor: the woman who became a star #0) |
+| 20:43.39 | vid | V7_01302  (Marla Gibbs in a 1980s NBC sitcom clip shown in the ABC7 report (NBC bug visible) (ABC7: Hollywood Walk of Fame star ceremony, 20 July 2021); 3.0 s) (anchor: the woman who became a star #0) |
 | 20:46.35 | vid | V7_01442  (Walk of Fame: Marla Gibbs interviewed (ABC7: Hollywood Walk of Fame star ceremony, 20 July 2021); 2.2 s) (anchor: and the creative force #0) |
 | 20:48.55 | vid | V7_01500  (Walk of Fame: Marla Gibbs interviewed (ABC7: Hollywood Walk of Fame star ceremony, 20 July 2021); 3.0 s) (anchor: and the creative force #1) |
 | 20:51.59 | vid | V5_00432  (75th Emmys: Marla Gibbs presents (75th Primetime Emmys, 15 Jan 2024); 9.9 s) (anchor: her story reminds us #0) |

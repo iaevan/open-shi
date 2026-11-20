@@ -1,9 +1,9 @@
 # ICONIC: HER STORY · Episode Three · Marla Gibbs
 
-**"It's Never Too Late."** The third episode of HOPE Media Group's documentary series *ICONIC: Her Story* (Executive Producers Angelia Stone and Cheryl Pullins, narrated by Cheryl Pullins), built entirely in code (Python + OpenCV + ffmpeg) from the Drive folder for Episode 3 (Cheryl Pullins's two voiceover recordings, 29 archival photographs, the research document), the series intro and outro stings, and **fifteen downloaded videos** (`marla_clips`, 658 MB): @@STATS@@
-1920×1080, 30 fps, **@@RUNTIME@@**.
+**"It's Never Too Late."** The third episode of HOPE Media Group's documentary series *ICONIC: Her Story* (Executive Producers Angelia Stone and Cheryl Pullins, narrated by Cheryl Pullins), built entirely in code (Python + OpenCV + ffmpeg) from the Drive folder for Episode 3 (Cheryl Pullins's two voiceover recordings, 29 archival photographs, the research document), the series intro and outro stings, and **fifteen downloaded videos** (`marla_clips`, 658 MB): **226 distinct footage clips from all 15 videos** (no clip used twice; the largest single source supplies 28 % of the footage, the five 2006 interview sections together 23 %), **four interview inserts in Marla's own voice**, and **30 distinct archival stills** (35 shots, the extra five are recap call-backs).
+1920×1080, 30 fps, ****26:05** (1564.8 s)**.
 
-**Final file:** `renders/ICONIC-Her-Story-E03-Marla-Gibbs.mp4` (@@FILE@@)
+**Final file:** `renders/ICONIC-Her-Story-E03-Marla-Gibbs.mp4` (845 MB, H.264 ≈ 4.5 Mbps, AAC 256 kbps, **−14.0 LUFS**, LRA 3.4 LU, true peak −1.2 dBTP)
 **Also here:** `episode3/captions/*.srt|vtt` and `chapters.txt` (auto-generated, see below), `renders/ep3_thumbnail_A.jpg` (1280×720; B is the alternate), `episode3/youtube.md` (title, description, chapters), `episode3/MEDIA_USED.md` (every still, clip and interview insert on screen, with its source video and time), `episode3/storyboard.md` (every shot and overlay with its anchor word), `episode3/PLAN.md` (the plan written before the build) and `episode3/transcript.md` (the narration with times).
 
 > Videos are git-ignored in this repo, so the MP4 is delivered from the session, not committed. Thumbnails, captions and `youtube.md` are in git.
@@ -12,7 +12,22 @@
 
 | Time | Section |
 |---|---|
-@@TABLE@@
+| 0:00 | **Series intro sting** (the 16:9 file from the Drive *Intro and Outro* folder, unchanged; vocal version of the theme) |
+| 0:08 | **Cold open**: Cheryl's intro recording ("What does it take to become unforgettable?…", Florence Johnston, Mary Jenkins, "talent has no expiration date") over photographs and footage from five videos |
+| 1:47 | **A Little Girl from Chicago** (title card; the title is not spoken): the name change, born June 14, 1931, the Great Depression, her grandmother's rooming house. **2:04, interview insert (9 s): Marla on changing her name** (Television Academy Foundation, 2006) |
+| 4:19 | **The Woman Before Hollywood**: young marriage, three children, United Airlines, moving to Los Angeles |
+| 6:12 | **Discovering a Dream in Adulthood**: acting classes and community theatre, "the courage to become a beginner" |
+| 7:42 | **The Woman Who Stole the Scene**: *The Jeffersons* (film card, 1975), Florence Johnston, five Primetime Emmy nominations. **9:55, interview insert (11 s): keeping her United Airlines job** (ET, 2024) |
+| 11:46 | **Welcome to 227**: film card, 1985, Mary Jenkins, the cast, the 1987 photograph. **13:31, interview insert (12 s): producing *227*** (Reel Urban News, 2018) |
+| 14:24 | **Building Her Own Opportunities** (title card; the title is not spoken): Marla's Memory Lane and her theatres |
+| 16:02 | **The Music Behind the Laughter** |
+| 17:30 | **A Legacy Across Generations**: *The Hughleys*, *Fresh Prince*, *Black-ish*, *This Is Us* |
+| 19:05 | **It's Never Too Late**: the 2026 memoir, ninety-five. **19:18, interview insert (14 s): "it's never too late"** (PBS American Masters, 2015) |
+| 21:06 | **The Woman We Will Always Remember**: the recap |
+| 22:59 | **The HOPE Reflection: Still Becoming**: the three "What if…" questions |
+| 24:51 | **Closing: Iconic Her Story** ("Every woman has a story. And some stories become a legacy.") |
+| 25:44 | **Credits**: Executive Producers Angelia Stone & Cheryl Pullins · Narrated by Cheryl Pullins · Presented by HOPE Media Group |
+| 25:52 | **Series outro sting** (from the Drive folder) |
 
 Cheryl's two recordings are used exactly as delivered. **Her recording is the timing authority**: no extra opening or closing voiceover, and the chapter headings are spoken without numbers. Music plays only underneath the narration (and in the two stings).
 
@@ -29,9 +44,10 @@ Cheryl's two recordings are used exactly as delivered. **Her recording is the ti
 
 ## What changed from the plan
 
-* **Four interview inserts, not three** (about +13 s over the 25:55 I quoted).
+* **Four interview inserts, not three** (about +13 s over the 25:55 I quoted: 26:05).
+* **All fifteen videos are used.** The two short *ABC 2019* clips (Marla back as Florence) and the *ET* red-carpet clip are only a few seconds each; the 2006 interview, the ET features, the Reel Urban News interview and the PBS archive interview carry most of the footage.
 * **The recap chapter ("The Woman We Will Always Remember") calls back five earlier photographs** in different crops (the one planned exception to "no picture twice"); all other stills and all footage windows appear once.
-* **@@V9@@**
+* **Changes after the first full render (QA):** chapter cards held their title on screen for 9–25 s where no footage had been assigned ("Welcome to 227", "Building Her Own Opportunities") and a frame of the PBS interview was frozen for 12 s after its insert: each card now shows its title for a few seconds and footage covers the narration after it. The large "Still becoming." text, which collided with its own chapter card, was removed. "THE JEFFERSONS" and "PRIMETIME EMMY NOMINATIONS" no longer run under the photograph beside them, the lower-third of the PBS insert no longer overlaps its frame, and a stray caption strip and a broadcaster logo were cut out of two clips. Only the affected seconds were re-rendered (`tools/splice_render.py`), and the film was re-joined and re-measured.
 
 ## Please check before publishing
 
@@ -39,9 +55,10 @@ Cheryl's two recordings are used exactly as delivered. **Her recording is the ti
 2. **"227" in the cold-open recording.** The Intro recording says "Two Hundred Twenty-seven" once (about 0:29), while the script and the Full recording say "two-two-seven". It is kept as recorded; ask Cheryl to re-record that word.
 3. **Facts I could not confirm.** *Confirmed from sources:* five Primetime Emmy nominations, eleven seasons (her own words), the 2026 memoir, Ophelia Kemp as her mother (her interview). *In the script but unconfirmed:* the birth name Margaret Teresa Bradley with parents Douglas Bradley and Ophelia Kemp, Wendell Phillips High School in 1949, and the link between *227* and a stage production tied to her daughter Angela Gibbs. The on-screen cards repeat only what Cheryl says.
 4. **Which photograph is which.** Identified by content and captions, not by faces. Uncertain: IMG_5673 (family photograph), IMG_5681 (with an older woman, which show?), IMG_5662 (b/w portrait, date?), IMG_5695 (scene, which show?). Two tiny photographs (IMG_5663, IMG_5689) were not used.
-5. **Footage quality.** The PBS interview (V2) is a low-resolution, dark archive file: it is used framed, brightened and denoised, and for the "it's never too late" insert. Clips of her *Jeffersons* scenes come from the ET features and the Reel Urban interview (they show the show's own clips inside those programmes). The chapter "Building Her Own Opportunities" (Marla's Memory Lane, her theatres) has no footage of the venues themselves; it is carried by interview footage.
-6. **Captions are machine-transcribed.** Names, titles and numbers were corrected by rule (`tools/make_captions.py`) but proof-read the SRT against the script before uploading. One example to check: in the United Airlines insert the transcription hears "a bird in the hand is worth **20** in the bush".
-7. **I could not listen to it.** What was verified: every word of both recordings was re-transcribed from the *finished MP4* (`tools/qa_final2.py`) and compared with the plan; loudness and peak were measured; frames from throughout (inserts, chapter and film cards, credits, joins) were reviewed as stills. Give it one full listen, especially the music under the quietest narration and the end of the closing chapter.
+5. **Footage labels and network bugs.** The lower-thirds on the inserts name the programme each was taken from. One b-roll window in the ABC7 Walk of Fame report shows a 1980s sitcom scene with an NBC bug; it appears only as unlabelled b-roll in the recap and is described generically in `MEDIA_USED.md` (I could not confirm which episode). The ABC7 logo stays visible in the windows taken from that report; other broadcaster logos were cropped out where the framing allowed.
+6. **Footage quality.** The PBS interview (V2) is a low-resolution, dark archive file: it is used framed, brightened and denoised, and for the "it's never too late" insert. Clips of her *Jeffersons* scenes come from the ET features and the Reel Urban interview (they show the show's own clips inside those programmes). The chapter "Building Her Own Opportunities" (Marla's Memory Lane, her theatres) has no footage of the venues themselves; it is carried by interview footage.
+7. **Captions are machine-transcribed.** Names, titles and numbers were corrected by rule (`tools/make_captions.py`) but proof-read the SRT against the script before uploading. One example to check: in the United Airlines insert the transcription hears "a bird in the hand is worth **20** in the bush".
+8. **I could not listen to it.** What was verified: every word of both recordings was re-transcribed from the *finished MP4* (`tools/qa_final2.py`) and compared with the plan (98–99 % of the words match; the rest are spelling and number variants and Marla's own words in the inserts; the narration sits a median 25–35 ms from where the plan put it, 95 % within −55…+115 ms); loudness and peak were measured; frames from throughout (inserts, chapter and film cards, credits, joins) were reviewed as stills. Give it one full listen, especially the music under the quietest narration and the end of the closing chapter.
 
 ## Rebuild
 

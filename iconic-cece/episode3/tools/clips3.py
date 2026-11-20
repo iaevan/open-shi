@@ -21,7 +21,7 @@ SRC_NOTE = dict(V1a="Television Academy Foundation interview, 2006", V1b="Televi
                 V10="227 opening credits (1985-90)", V11="Reel Urban News interview, 2018", V12="Entertainment Tonight, Hollywood Tales (2024)")
 # crop that removes the broadcaster's bug (None = keep the frame).  16:9 where possible so the clip fills the screen
 CROP = dict(V1a="1060:596:0:0", V1b="1060:596:0:0", V1c="1060:596:0:0", V1d="1060:596:0:0", V1e="1060:596:0:0", V3="1058:595:111:0", V12="1058:595:111:0", V11="1080:608:0:0", V4="1058:595:111:0", V5="1067:575:120:22", V7="640:306:0:0",
-            V9="1180:664:0:0", V10=None, V2=None, V6=None)
+            V9="1090:613:0:0", V10=None, V2=None, V6=None)
 
 # ---------------------------------------------------------------------------------------------------- manual windows  (source, start, end, tags, note)
 def seg(v, a, b, tags, note): return (v, a, b, tags, note)
@@ -56,7 +56,7 @@ SEGS = [
  seg("V12", 294.2, 296.9, "walkoffame", "Walk of Fame: Marla Gibbs with her star"), seg("V12", 326.1, 331.8, "walkoffame", "Walk of Fame: Marla Gibbs waving"),
  seg("V7", 30.0, 38.0, "walkoffame", "Walk of Fame ceremony: Marla Gibbs at the podium"), seg("V7", 38.0, 48.0, "walkoffame", "Walk of Fame ceremony"), seg("V7", 54.0, 60.0, "walkoffame", "Walk of Fame ceremony: Norman Lear kneeling beside Marla Gibbs"),
  seg("V7", 60.0, 66.0, "walkoffame", "Walk of Fame: the star"), seg("V7", 66.0, 74.0, "walkoffame", "Walk of Fame: Marla Gibbs interviewed"), seg("V7", 78.0, 90.0, "walkoffame", "Walk of Fame: Norman Lear and Marla Gibbs"),
- seg("V7", 105.0, 114.0, "walkoffame", "Walk of Fame: Norman Lear"), seg("V7", 130.0, 136.0, "jeff", "The Jeffersons (clip in the ABC7 report)"), seg("V7", 144.0, 156.0, "walkoffame", "Walk of Fame: Marla Gibbs interviewed"),
+ seg("V7", 105.0, 114.0, "walkoffame", "Walk of Fame: Norman Lear"), seg("V7", 130.0, 136.0, "jeff", "Marla Gibbs in a 1980s NBC sitcom clip shown in the ABC7 report (NBC bug visible)"), seg("V7", 144.0, 156.0, "walkoffame", "Walk of Fame: Marla Gibbs interviewed"),
  seg("V4", 0.0, 6.0, "event emmys", "Emmys 2024 red carpet: Marla Gibbs"), seg("V5", 21.0, 31.0, "emmys", "75th Emmys: Marla Gibbs presents"), seg("V5", 32.0, 42.0, "emmys", "75th Emmys: Marla Gibbs presents"),
  seg("V5", 43.0, 54.0, "emmys", "75th Emmys: Marla Gibbs presents"), seg("V6", 0.0, 9.0, "event", "ABFF Honors, Feb 2025"),
 ]
