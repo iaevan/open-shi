@@ -7,7 +7,8 @@ from e2common import *
 variant, out = sys.argv[1], sys.argv[2]; Wc, Hc = 1280, 720
 VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 2025 festival portrait, purple sequins on a blue backdrop (the HOPE plum)
        "B": dict(p="L_5679", s=.95, face=(.50, .26), at=(830, 330)),          # red sweater portrait
-       "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True)}    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
+       "D": dict(p="L_hope_red2", s=1.6, face=(.50, .50), at=(797, 406), plate=True)}    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
