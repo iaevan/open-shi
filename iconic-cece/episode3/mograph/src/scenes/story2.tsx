@@ -7,7 +7,7 @@ const TXT = { fontFamily: SERIF, fontWeight: 700, color: C.cream, lineHeight: 1.
 const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; at: number; z?: number; pos?: string; out?: number; ring?: boolean }> = ({ src, x, y, w, h, at, z = 0.08, pos = "50% 30%", out }) => {
   const { t, dur } = useClock(); const a = prog(t, at, at + 0.9) * (out === undefined ? 1 : 1 - prog(t, out, out + 0.6, eio));
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: a, translate: `${(1 - a) * 60}px 0`, border: `3px solid ${C.cream}`, boxShadow: "0 24px 60px rgba(0,0,0,.55)", overflow: "hidden", background: C.ink }}>
+    <div data-g="photo" style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: a, translate: `${(1 - a) * 60}px 0`, border: `3px solid ${C.cream}`, boxShadow: "0 24px 60px rgba(0,0,0,.55)", overflow: "hidden", background: C.ink }}>
       <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, scale: String(1 + z * ((t - at) / dur)) }} />
     </div>
   );
@@ -34,7 +34,7 @@ export const Cast227: React.FC<{ cues?: Cues }> = ({ cues }) => {
         <div><div style={{ ...TXT, fontSize: 72, color: C.gold }}>Marla Gibbs</div><div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 28, letterSpacing: 5, color: C.cream, textTransform: "uppercase", marginTop: 8 }}>as Mary Jenkins</div></div>
       </Rise>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <path d="M 215 345 L 215 780" stroke="rgba(214,176,96,.45)" strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, 0.6, 3.5, eio)} />
+        {[[328, 412, 0.6], [578, 612, c("regina", 9.3) - 0.4], [778, 812, c("hal", 17.4) - 0.4]].map(([y0, y1, at], i) => <path key={i} d={`M 215 ${y0} L 215 ${y1}`} stroke="rgba(214,176,96,.55)" strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, at, at + 0.6, eio)} />)}
       </svg>
       {rows.map(([n, r, m, at], i) => (
         <Rise key={n} at={at} style={{ position: "absolute", left: 140, top: 420 + i * 200, display: "flex", alignItems: "center", gap: 36 }}>
@@ -64,7 +64,7 @@ export const BuildQuote: React.FC<{ cues?: Cues }> = ({ cues }) => {
         <g transform="translate(1520 560)" opacity={1 - prog(t, build - 0.3, build + 0.5)}>
           <rect x={-190} y={-8} width={380} height={16} fill={C.gold} opacity={table} />
           <rect x={-150} y={8} width={14} height={150 * table} fill={C.gold} /><rect x={136} y={8} width={14} height={150 * table} fill={C.gold} />
-          {[-250, 250].map((x) => <g key={x}><rect x={x - 38} y={-60 * table} width={76} height={14} fill="rgba(250,238,214,.7)" /><rect x={x - 5} y={-46 * table} width={10} height={170 * table} fill="rgba(250,238,214,.7)" /></g>)}
+          {[-250, 250].map((x) => <g key={x} opacity={table}><rect x={x - 38} y={-60 * table} width={76} height={14} fill="rgba(250,238,214,.7)" /><rect x={x - 5} y={-46 * table} width={10} height={170 * table} fill="rgba(250,238,214,.7)" /></g>)}
         </g>
         <g transform="translate(1330 800)">
           {bricks.map(([x, y], i) => { const a = prog(t, build + i * 0.13, build + 0.45 + i * 0.13, eo); return <rect key={i} x={x * 110} y={-(y + 1) * 62 - (1 - a) * 90} width={104} height={56} rx={4} fill={y === 3 ? C.gold : "rgba(214,176,96,.55)"} stroke={C.gold} strokeWidth={2} opacity={a} />; })}
@@ -84,7 +84,7 @@ export const MemoryLane: React.FC<{ cues?: Cues }> = ({ cues }) => {
         <Mask at={c("lane", 1.6) - 0.6} size={170} italic align="center" color={C.gold} style={{ textShadow: `0 0 ${40 * glow}px rgba(214,176,96,.6)` }}>Marla&apos;s Memory Lane</Mask>
       </div>
       <Rise at={c("jazz", 3.5)} style={{ position: "absolute", left: 0, right: 0, top: 500, textAlign: "center", fontFamily: SANS, fontWeight: 600, fontSize: 34, letterSpacing: 12, color: C.cream, textTransform: "uppercase" }}>A jazz supper club</Rise>
-      <Equalizer x={360} y={860} w={1200} h={220} bars={48} at={c("live", 6.3)} />
+      <Equalizer x={360} y={860} w={1200} h={140} bars={48} at={c("live", 6.3)} />
       <Rise at={c("live", 6.3)} style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 44, color: C.cream }}>live music and Black cultural life</Rise>
       <div style={{ position: "absolute", left: 0, right: 0, top: 600, display: "flex", justifyContent: "center", gap: 34 }}>
         <Rise at={c("theater", 9.6)} style={{ padding: "16px 34px", border: `1.5px solid ${C.gold}`, borderRadius: 50, fontFamily: SANS, fontWeight: 600, fontSize: 28, letterSpacing: 5, textTransform: "uppercase", background: "rgba(20,10,22,.5)" }}>Theater</Rise>
@@ -107,7 +107,7 @@ export const Theme227: React.FC<{ cues?: Cues }> = ({ cues }) => {
           {[300, 270, 240, 210, 180, 150].map((r) => <circle key={r} r={r} fill="none" stroke="rgba(250,238,214,.14)" strokeWidth={2} />)}
           <path d="M -330 0 A 330 330 0 0 1 0 -330" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth={14} />
           <circle r={105} fill={C.gold} /><circle r={9} fill="#140a16" />
-          <text y={22} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={62} fill={C.plum}>227</text>
+          <text y={22} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={62} fill={C.plum} transform={`rotate(${-rot})`}>227</text>
         </g>
       </svg>
       <div style={{ position: "absolute", left: 140, top: 230, width: 880 }}>
@@ -133,7 +133,7 @@ export const NotOnly: React.FC<{ cues?: Cues }> = ({ cues }) => {
       <Rise at={c("one", 0.6)} out={c("actress", 3.1) + 0.2} style={{ position: "absolute", left: 140, top: 430, ...TXT, fontSize: 96 }}>She was never <span style={{ color: C.gold, fontStyle: "italic" }}>only one thing.</span></Rise>
       <div style={{ position: "absolute", left: 140, top: 190 }}>
         {items.map(([w, at], i) => (
-          <div key={w} style={{ opacity: 1 - merge * 0.9, translate: `${merge * 40}px ${merge * (i - 1.5) * -10}px` }}><Rise at={at - 0.15} style={{ display: "flex", alignItems: "baseline", gap: 26, height: 150 }}>
+          <div key={w} style={{ opacity: 1 - merge, translate: `${merge * 40}px ${merge * (i - 1.5) * -10}px` }}><Rise at={at - 0.15} style={{ display: "flex", alignItems: "baseline", gap: 26, height: 150 }}>
             <span style={{ fontFamily: SANS, fontWeight: 600, fontSize: 28, letterSpacing: 6, color: C.gold, textTransform: "uppercase" }}>not only</span>
             <span style={{ ...TXT, fontSize: 104 }}>{w}</span>
           </Rise></div>
@@ -169,27 +169,31 @@ export const Shows: React.FC<{ cues?: Cues }> = ({ cues }) => {
 
 export const AgeRuler: React.FC<{ cues?: Cues }> = ({ cues }) => {
   const { t } = useClock(); const c = (n: string, f: number) => cue(cues, n, f);
-  const X0 = 170, X1 = 1750, ax = (age: number) => X0 + ((X1 - X0) * age) / 95, Y = 640;
+  const X0 = 170, X1 = 1750, ax = (age: number) => X0 + ((X1 - X0) * age) / 95, Y = 700;
   const draw = prog(t, 0.2, 2.0, eio);
-  const band = (a: number, b: number, at: number, fill: string, stroke: string) => <rect x={ax(a)} y={Y - 120} width={ax(b) - ax(a)} height={120} fill={fill} stroke={stroke} strokeWidth={2} opacity={prog(t, at, at + 0.7)} />;
+  const band = (a: number, b: number, at: number, fill: string, stroke: string) => <rect x={ax(a)} y={Y - 100} width={ax(b) - ax(a)} height={100} fill={fill} stroke={stroke} strokeWidth={2} opacity={prog(t, at, at + 0.7)} />;
+  const dec = c("decades", 7.9);
   return (
     <Stage hue="ink">
       <Kicker at={0.2} style={{ position: "absolute", left: 140, top: 96 }}>Her timeline</Kicker>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <line x1={X0} y1={Y} x2={X0 + (X1 - X0) * draw} y2={Y} stroke={C.cream} strokeWidth={4} />
         {Array.from({ length: 20 }, (_, i) => i * 5).map((a) => <g key={a} opacity={draw > a / 95 ? 1 : 0}><line x1={ax(a)} y1={Y} x2={ax(a)} y2={Y + (a % 10 === 0 ? 30 : 16)} stroke={C.cream} strokeWidth={3} />{a % 10 === 0 ? <text x={ax(a)} y={Y + 76} textAnchor="middle" fontFamily={SANS} fontWeight={600} fontSize={30} fill={C.cream}>{a}</text> : null}</g>)}
-        <text x={X0 - 10} y={Y + 76} textAnchor="end" fontFamily={SANS} fontWeight={600} fontSize={22} letterSpacing={4} fill={C.gold} opacity={draw}>AGE</text>
+        <text x={X0 - 24} y={Y + 76} textAnchor="end" fontFamily={SANS} fontWeight={600} fontSize={22} letterSpacing={4} fill={C.gold} opacity={draw}>AGE</text>
         {band(13, 19, c("teen", 2.3) - 0.2, "rgba(250,238,214,.10)", "rgba(250,238,214,.4)")}
         {band(40, 49, c("forties", 5.9) - 0.2, "rgba(214,176,96,.4)", C.gold)}
-        <path d={`M ${ax(50)} ${Y - 60} L ${ax(95) - 30} ${Y - 60}`} stroke={C.gold} strokeWidth={5} strokeDasharray="6 12" fill="none" pathLength={1} style={{ clipPath: `inset(0 ${(1 - prog(t, c("decades", 7.9) - 0.2, c("decades", 7.9) + 2.4, eio)) * 100}% 0 0)` }} />
-        <path d={`M ${ax(95) - 54} ${Y - 90} L ${ax(95) - 22} ${Y - 60} L ${ax(95) - 54} ${Y - 30}`} fill="none" stroke={C.gold} strokeWidth={5} opacity={prog(t, c("decades", 7.9) + 2.0, c("decades", 7.9) + 2.5)} />
+        <path d={`M ${ax(51)} ${Y - 50} L ${ax(95) - 30} ${Y - 50}`} stroke={C.gold} strokeWidth={5} strokeDasharray="6 12" fill="none" style={{ clipPath: `inset(0 ${(1 - prog(t, dec - 0.2, dec + 2.4, eio)) * 100}% 0 0)` }} />
+        <path d={`M ${ax(95) - 54} ${Y - 80} L ${ax(95) - 22} ${Y - 50} L ${ax(95) - 54} ${Y - 20}`} fill="none" stroke={C.gold} strokeWidth={5} opacity={prog(t, dec + 2.0, dec + 2.5)} />
       </svg>
-      <Rise at={c("teen", 2.3)} style={{ position: "absolute", left: ax(16) - 220, top: Y - 230, width: 440, textAlign: "center", fontFamily: SANS, fontWeight: 600, fontSize: 24, letterSpacing: 5, color: "rgba(250,238,214,.75)", textTransform: "uppercase" }}>Not a household name as a teenager</Rise>
-      <Rise at={c("forties", 5.9)} style={{ position: "absolute", left: ax(44.5) - 240, top: Y - 240, width: 480, textAlign: "center", ...TXT, fontSize: 48, color: C.gold }}>Her major breakthrough<div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 24, letterSpacing: 5, color: C.cream, textTransform: "uppercase", marginTop: 8 }}>in her forties</div></Rise>
-      <Rise at={c("decades", 7.9) + 0.4} style={{ position: "absolute", left: ax(72) - 260, top: Y - 150, width: 520, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 38, color: C.cream }}>decades later, her work and her legacy continued</Rise>
-      <Rise at={c("reminder", 13.5)} out={c("timeline", 17.7) - 0.3} style={{ position: "absolute", left: 140, top: 830, ...TXT, fontSize: 60, fontWeight: 500, fontStyle: "italic" }}>That is an extraordinary reminder.</Rise>
-      <Rise at={c("timeline", 17.7)} style={{ position: "absolute", left: 140, top: 830, width: 1640, ...TXT, fontSize: 58 }}>Our lives do not have to follow <span style={{ color: C.gold, fontStyle: "italic" }}>somebody else&apos;s timeline.</span></Rise>
-      <Photo src="photos/L_3816.jpg" x={1450} y={150} w={300} h={295} at={c("decades", 7.9) + 2.6} z={0.06} pos="50% 30%" />
+      <Rise at={c("teen", 2.3)} style={{ position: "absolute", left: ax(16) - 170, top: Y - 190, width: 340, textAlign: "center", fontFamily: SANS, fontWeight: 600, fontSize: 22, letterSpacing: 4, lineHeight: 1.4, color: "rgba(250,238,214,.8)", textTransform: "uppercase" }}>Not a household name as a teenager</Rise>
+      <Rise at={c("forties", 5.9)} style={{ position: "absolute", left: ax(44.5) - 200, top: Y - 270, width: 400, textAlign: "center" }}>
+        <div style={{ ...TXT, fontSize: 46, color: C.gold }}>Her major breakthrough</div>
+        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 24, letterSpacing: 5, color: C.cream, textTransform: "uppercase", marginTop: 10 }}>in her forties</div>
+      </Rise>
+      <Rise at={dec + 0.4} style={{ position: "absolute", left: ax(60), top: Y - 200, width: ax(95) - ax(60) - 10, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 40, lineHeight: 1.25, color: C.cream }}>decades later, her work and her legacy continued</Rise>
+      <Rise at={c("reminder", 13.5)} out={c("timeline", 17.7) - 0.3} style={{ position: "absolute", left: 140, top: 860, ...TXT, fontSize: 60, fontWeight: 500, fontStyle: "italic" }}>That is an extraordinary reminder.</Rise>
+      <Rise at={c("timeline", 17.7)} style={{ position: "absolute", left: 140, top: 860, width: 1640, ...TXT, fontSize: 58 }}>Our lives do not have to follow <span style={{ color: C.gold, fontStyle: "italic" }}>somebody else&apos;s timeline.</span></Rise>
+      <Photo src="photos/L_3816.jpg" x={1480} y={110} w={290} h={285} at={dec + 2.6} z={0.06} pos="50% 30%" />
     </Stage>
   );
 };
@@ -209,7 +213,7 @@ export const NinetyFive: React.FC<{ cues?: Cues }> = ({ cues }) => {
         </g>
       </svg>
       <div style={{ position: "absolute", left: 160, top: 400, width: 800, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontSize: 250, color: C.gold }}>{n}</div>
-      <div style={{ position: "absolute", left: 1040, top: 330 }}>
+      <div style={{ position: "absolute", left: 1040, top: 330, width: 760 }}>
         <Mask at={0.4} size={78}>At ninety-five,</Mask>
         <Rise at={c("longevity", 4.4) - 3.2} style={{ ...TXT, fontSize: 60, fontWeight: 500, marginTop: 14 }}>her life stands as an example of</Rise>
         <Rise at={c("longevity", 4.4) - 1.4} style={{ ...TXT, fontSize: 72, color: C.gold, fontStyle: "italic", marginTop: 14 }}>longevity, purpose,</Rise>
@@ -286,12 +290,12 @@ export const WhatIf: React.FC<{ cues?: Cues; idx?: number }> = ({ cues, idx = 1 
     <Stage hue="mauve" mark={false}>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <defs><radialGradient id="og"><stop offset="0" stopColor={C.gold} stopOpacity=".7" /><stop offset="1" stopColor={C.gold} stopOpacity="0" /></radialGradient></defs>
-        {idx === 1 ? <>{orb(1500, 540, 260 + 30 * Math.sin(t * 2), a)}<circle cx={1500} cy={540} r={40} fill={C.gold} opacity={a} /></> : null}
+        {idx === 1 ? <>{orb(1530, 540, 230 + 25 * Math.sin(t * 2), a)}<circle cx={1500} cy={540} r={40} fill={C.gold} opacity={a} /></> : null}
         {idx === 2 ? <g transform={`translate(1500 540) rotate(${t * 25})`} opacity={a}>{[0, 1, 2, 3].map((i) => <circle key={i} cx={Math.cos((i * Math.PI) / 2) * 150} cy={Math.sin((i * Math.PI) / 2) * 150} r={64} fill={["#d6b060", "#9c3d70", "#faeed6", "#6a2a62"][i]} opacity={0.8} />)}</g> : null}
-        {idx === 3 ? <g transform="translate(1500 540)" opacity={a}><circle r={90 + 30 * prog(t, 1, dur - 0.5, eio)} fill="none" stroke={C.cream} strokeWidth={3} strokeDasharray="10 12" /><circle r={190 + 70 * prog(t, 1, dur - 0.5, eio)} fill="none" stroke={C.gold} strokeWidth={5} /><circle r={42} fill={C.gold} /></g> : null}
+        {idx === 3 ? <g transform="translate(1500 540)" opacity={a}><circle r={90 + 30 * prog(t, 1, dur - 0.5, eio)} fill="none" stroke={C.cream} strokeWidth={3} strokeDasharray="10 12" /><circle r={180 + 50 * prog(t, 1, dur - 0.5, eio)} fill="none" stroke={C.gold} strokeWidth={5} /><circle r={42} fill={C.gold} /></g> : null}
       </svg>
       <Rise at={0.1} style={{ position: "absolute", left: 140, top: 130 }}><HopeMark w={260} /></Rise>
-      <Rise at={0.3} style={{ position: "absolute", left: 140, top: 330, width: 1050, ...TXT, fontSize: 76, fontWeight: 500 }}>{lines[idx]}</Rise>
+      <Rise at={0.3} style={{ position: "absolute", left: 140, top: 330, width: 1080, ...TXT, fontSize: 72, fontWeight: 500 }}>{lines[idx]}</Rise>
     </Stage>
   );
 };
@@ -304,7 +308,7 @@ export const Closing: React.FC<{ cues?: Cues }> = ({ cues }) => {
     <Stage hue="plum" mark={false}>
       <Photo src="photos/L_5664.jpg" x={1290} y={110} w={470} h={700} at={c("story", 0.5) + 0.8} z={0.07} pos="50% 18%" out={lock - 0.4} />
       <Rise at={c("story", 0.5)} out={lock - 0.4} style={{ position: "absolute", left: 140, top: 250, width: 1100, whiteSpace: "nowrap", ...TXT, fontSize: 84 }}>Every woman has a story.</Rise>
-      <Rise at={c("legacy", 3.4)} out={lock - 0.4} style={{ position: "absolute", left: 140, top: 470, width: 1100, ...TXT, fontSize: 84, fontStyle: "italic", color: C.gold }}>And some stories become a legacy.</Rise>
+      <Rise at={c("legacy", 3.4)} out={lock - 0.4} style={{ position: "absolute", left: 140, top: 470, width: 1100, ...TXT, fontSize: 76, fontStyle: "italic", color: C.gold }}>And some stories become a legacy.</Rise>
       <Rise at={lock} style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
         <Img src={staticFile("brand/ICONIC_logo_horizontal_for-dark-bg.png")} style={{ width: 900 }} />
         <Rule at={lock + 0.3} w={420} />

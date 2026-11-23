@@ -11,6 +11,9 @@ for part in "AB":
     for s in T["shots"]:
         if s["k"] == "mog": jobs.append(dict(id=s["mog"], comp=s["comp"], props=s.get("props", {}), cues=s["cues"], dur=round(s["t1"] - s["t0"], 2)))
         elif s.get("mogid"): jobs.append(dict(id=s["mogid"], comp="Chapter", props=dict(title=s["title"], bg=f"bg/c{s['mogid'].split('_')[1]}.jpg", kicker="MARLA GIBBS"), cues={}, dur=round(s["t1"] - s["t0"], 2)))
+if "--dump" in sys.argv:
+    for j in jobs: j["out"] = f"{EP}/mog/{j['id']}.mp4"
+    json.dump(jobs, open(sys.argv[sys.argv.index("--dump") + 1], "w"), indent=1); sys.exit(0)
 todo = []
 for j in jobs:
     j["out"] = f"{EP}/mog/{j['id']}.mp4"; sig = json.dumps({k: j[k] for k in ("comp", "props", "cues", "dur")}, sort_keys=True)

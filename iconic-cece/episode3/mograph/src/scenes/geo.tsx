@@ -32,7 +32,7 @@ const useCam = (keys: Key[]) => {
 const Base: React.FC<{ cam: ReturnType<typeof useCam>; lit?: { id: string; at: number }[] }> = ({ cam, lit = [] }) => {
   const { t } = useClock();
   return (
-    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+    <svg data-bg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
       <g transform={cam.group}>
         {STATES.map((s) => {
           const l = lit.find((x) => x.id === s.id); const a = l ? prog(t, l.at, l.at + 0.9) : 0;
@@ -44,7 +44,8 @@ const Base: React.FC<{ cam: ReturnType<typeof useCam>; lit?: { id: string; at: n
 };
 
 const Pin: React.FC<{ p: [number, number]; at: number; label: string; sub?: string; side?: "r" | "l" | "t" | "b"; big?: boolean }> = ({ p, at, label, sub, side = "r", big }) => {
-  const { t } = useClock(); const a = prog(t, at, at + 0.5); const ring = ((t - at) % 1.8) / 1.8;
+  const { t } = useClock(); const edge = Math.min(p[0] - 60, 1860 - p[0], p[1] - 60, 1020 - p[1]); const a = prog(t, at, at + 0.5) * Math.max(0, Math.min(1, edge / 120)); const ring = ((t - at) % 1.8) / 1.8;
+  if (a <= 0.01) return null;
   const off = side === "r" ? { left: 34, top: -26 } : side === "l" ? { right: 34, top: -26, textAlign: "right" as const } : side === "t" ? { left: -150, top: -112, width: 300, textAlign: "center" as const } : { left: -150, top: 30, width: 300, textAlign: "center" as const };
   return (
     <div style={{ position: "absolute", left: p[0], top: p[1], opacity: a }}>
@@ -83,9 +84,9 @@ const Chip: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSP
 );
 
 const Lower: React.FC<{ kicker: string; title: string; at: number; sub?: string }> = ({ kicker, title, at, sub }) => (
-  <div style={{ position: "absolute", left: 120, bottom: 118, width: 1100 }}>
+  <div style={{ position: "absolute", left: 120, bottom: 118, width: 1120 }}>
     <Kicker at={at}>{kicker}</Kicker><Rule at={at + 0.15} w={320} style={{ margin: "14px 0 10px" }} />
-    <Mask at={at + 0.2} size={92}>{title}</Mask>
+    <Mask at={at + 0.2} size={92} fit={1080}>{title}</Mask>
     {sub ? <Rise at={at + 0.6} style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 38, color: "rgba(250,238,214,.85)", marginTop: 10 }}>{sub}</Rise> : null}
   </div>
 );
@@ -120,7 +121,7 @@ export const Detroit: React.FC<{ cues?: Cues }> = ({ cues }) => {
       <Route a={a} b={b} at={c("chicago", 1.8) + 0.4} dur={1.6} />
       <Pin p={a} at={0.3} label="Chicago" side="l" />
       <Pin p={b} at={c("detroit", 3.5) - 0.3} label="Detroit" sub="A period in Detroit" side="r" />
-      <Lower kicker="Her education" title="Schools in Chicago, and Detroit" at={0.3} />
+      <Lower kicker="Her education" title="Chicago, and a period in Detroit" at={0.3} />
     </Stage>
   );
 };
@@ -135,8 +136,8 @@ export const LosAngeles: React.FC<{ cues?: Cues }> = ({ cues }) => {
       <Base cam={cam} lit={[{ id: "06", at: t0 + 0.6 }, { id: "17", at: 0 }]} />
       <Pin p={a} at={0.2} label="Chicago" side="r" />
       <Route a={a} b={b} at={t0 - 0.2} dur={2.4} bend={0.18} />
-      <Pin p={b} at={t0 + 1.8} label="Los Angeles" sub="Acting classes · Local theater" side="r" big />
-      <div style={{ position: "absolute", right: 120, top: 150, display: "flex", flexDirection: "column", gap: 20, alignItems: "flex-end" }}>
+      <Pin p={b} at={t0 + 1.8} label="Los Angeles" side="r" big />
+      <div style={{ position: "absolute", right: 120, bottom: 150, display: "flex", flexDirection: "column", gap: 20, alignItems: "flex-end" }}>
         <Chip at={c("classes", 7.9)}>Acting classes</Chip>
         <Chip at={c("theater", 10.3)}>Local theater</Chip>
         <Chip at={c("stage", 15.0)}>Stepping on to a stage</Chip>
@@ -160,7 +161,7 @@ export const Setting227: React.FC<{ cues?: Cues }> = ({ cues }) => {
       </div>
       <div style={{ position: "absolute", left: 120, bottom: 118 }}>
         <Kicker at={0.3}>227 · 1985</Kicker><Rule at={0.45} w={320} style={{ margin: "14px 0 10px" }} />
-        <Mask at={0.5} size={84}>A Washington, DC apartment building</Mask>
+        <Mask at={0.5} size={84} fit={1300}>A Washington, DC apartment building</Mask>
       </div>
     </Stage>
   );

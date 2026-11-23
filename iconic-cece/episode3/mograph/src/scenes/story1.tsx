@@ -11,7 +11,7 @@ const Gold: React.FC<{ children: React.ReactNode; at?: number }> = ({ children, 
 const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; at: number; z?: number; pos?: string; out?: number }> = ({ src, x, y, w, h, at, z = 0.08, pos = "50% 30%", out }) => {
   const { t, dur } = useClock(); const a = prog(t, at, at + 0.9) * (out === undefined ? 1 : 1 - prog(t, out, out + 0.6, eio));
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: a, translate: `${(1 - a) * 60}px 0`, border: `3px solid ${C.cream}`, boxShadow: "0 24px 60px rgba(0,0,0,.55)", overflow: "hidden", background: C.ink }}>
+    <div data-g="photo" style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: a, translate: `${(1 - a) * 60}px 0`, border: `3px solid ${C.cream}`, boxShadow: "0 24px 60px rgba(0,0,0,.55)", overflow: "hidden", background: C.ink }}>
       <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, scale: String(1 + z * ((t - at) / dur)) }} />
     </div>
   );
@@ -21,26 +21,32 @@ const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number;
 export const OwnTimeline: React.FC<{ cues?: Cues }> = ({ cues }) => {
   const { t } = useClock(); const c = (n: string, f: number) => cue(cues, n, f);
   const trad = prog(t, c("trad", 2.3) - 0.3, c("trad", 2.3) + 2.2, eio), own = prog(t, c("own", 3.7) - 0.2, c("own", 3.7) + 4.2, eio);
-  const L = (x0: number, y0: number, x1: number, y1: number) => `M ${x0} ${y0} L ${x1} ${y1}`;
-  const ownD = "M 140 760 C 330 760, 330 560, 520 600 S 700 800, 900 560 S 1180 300, 1340 380 S 1500 250, 1640 170";
+  // chart on the right (x 620-1780, y 170-760); photo + legend in the left column; the spoken lines along the bottom
+  const ownD = "M 620 760 C 760 760, 770 600, 900 630 S 1060 790, 1200 590 S 1420 330, 1540 400 S 1680 260, 1780 190";
   const lines: [string, number, number][] = [["Talent has no expiration date.", c("expiry", 7.5), c("reinvent", 10.1) - 0.2], ["Reinvention can happen at any stage of life.", c("reinvent", 10.1), c("chapters", 14.2) - 0.2], ["The most beautiful chapters begin long after we think the story has been written.", c("chapters", 14.2), 99]];
   return (
     <Stage hue="ink">
       <Kicker at={0.3} style={{ position: "absolute", left: 140, top: 96 }}>Marla Gibbs</Kicker>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <path d={L(140, 800, 1640, 800)} stroke="rgba(250,238,214,.25)" strokeWidth={2} fill="none" opacity={prog(t, 0.5, 1.2)} />
-        {/* Hollywood's traditional timeline: a straight, steady line */}
-        <path d={L(140, 760, 1640, 330)} stroke="rgba(250,238,214,.55)" strokeWidth={4} fill="none" strokeDasharray="14 14" pathLength={1} style={{ clipPath: `inset(0 ${(1 - trad) * 100}% 0 0)` }} />
-        {/* her own: a winding, rising line */}
+        <path d="M 620 800 L 1780 800" stroke="rgba(250,238,214,.25)" strokeWidth={2} fill="none" opacity={prog(t, 0.5, 1.2)} />
+        <path d="M 620 760 L 1780 300" stroke="rgba(250,238,214,.55)" strokeWidth={4} fill="none" strokeDasharray="14 14" style={{ clipPath: `inset(0 ${(1 - trad) * 100}% 0 0)` }} />
         <path d={ownD} stroke={C.gold} strokeWidth={7} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - own} style={{ filter: `drop-shadow(0 0 12px ${C.gold})` }} />
-        {own > 0.98 ? <circle cx={1640} cy={170} r={14 + 6 * Math.sin(t * 4)} fill={C.gold} /> : null}
+        {own > 0.98 ? <circle cx={1780} cy={190} r={14 + 6 * Math.sin(t * 4)} fill={C.gold} /> : null}
       </svg>
-      <Rise at={c("trad", 2.3)} style={{ position: "absolute", left: 900, top: 470, ...TXT, fontFamily: SANS, fontWeight: 600, fontSize: 26, letterSpacing: 6, color: "rgba(250,238,214,.8)", textTransform: "uppercase", rotate: "-16deg", transformOrigin: "left center" }}>Hollywood&apos;s traditional timeline</Rise>
-      <Rise at={c("own", 3.7) + 1.2} style={{ position: "absolute", left: 500, top: 440, fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 64, color: C.gold }}>Her own</Rise>
-      <div style={{ position: "absolute", left: 140, top: 860, width: 1250, height: 150 }}>
-        {lines.map(([txt, a, b], i) => <Rise key={i} at={a} out={b < 99 ? b : undefined} style={{ position: "absolute", left: 0, top: 0, fontFamily: SERIF, fontWeight: 700, fontSize: i === 2 ? 50 : 66, color: C.cream, lineHeight: 1.1 }}>{txt}</Rise>)}
+      <Photo src="photos/L_5692.jpg" x={140} y={160} w={330} h={330} at={c("own", 3.7) + 2.6} pos="50% 25%" />
+      <div style={{ position: "absolute", left: 140, top: 560, display: "flex", flexDirection: "column", gap: 26 }}>
+        <Rise at={c("trad", 2.3)} style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <svg width={70} height={10}><path d="M 0 5 L 70 5" stroke="rgba(250,238,214,.7)" strokeWidth={4} strokeDasharray="10 8" /></svg>
+          <span style={{ fontFamily: SANS, fontWeight: 600, fontSize: 24, letterSpacing: 5, color: "rgba(250,238,214,.85)", textTransform: "uppercase" }}>Hollywood&apos;s traditional timeline</span>
+        </Rise>
+        <Rise at={c("own", 3.7) + 0.6} style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <svg width={70} height={12}><path d="M 0 6 L 70 6" stroke={C.gold} strokeWidth={7} strokeLinecap="round" /></svg>
+          <span style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 56, color: C.gold }}>Her own</span>
+        </Rise>
       </div>
-      <Photo src="photos/L_5692.jpg" x={140} y={150} w={300} h={300} at={c("own", 3.7) + 3.4} pos="50% 25%" />
+      <div style={{ position: "absolute", left: 140, top: 860, width: 1640, height: 150 }}>
+        {lines.map(([txt, a, b], i) => <Rise key={i} at={a} out={b < 99 ? b : undefined} style={{ position: "absolute", left: 0, top: 0, width: 1640, fontFamily: SERIF, fontWeight: 700, fontSize: i === 2 ? 52 : 66, color: C.cream, lineHeight: 1.1 }}>{txt}</Rise>)}
+      </div>
     </Stage>
   );
 };
@@ -125,7 +131,7 @@ export const SpinOff: React.FC<{ cues?: Cues }> = ({ cues }) => {
       </div>
       <svg width={520} height={420} style={{ position: "absolute", right: 150, top: 460 }}>
         {skyline.map(([x, h], i) => <rect key={i} x={x} y={400 - h * prog(t, c("manhattan", 8.3) - 1.2 + i * 0.12, c("manhattan", 8.3) + 0.6 + i * 0.12)} width={56} height={h * prog(t, c("manhattan", 8.3) - 1.2 + i * 0.12, c("manhattan", 8.3) + 0.6 + i * 0.12)} fill="rgba(214,176,96,.35)" stroke={C.gold} strokeWidth={2} />)}
-        <line x1={0} y1={402} x2={500} y2={402} stroke={C.gold} strokeWidth={3} />
+        <line x1={0} y1={402} x2={500 * prog(t, c("manhattan", 8.3) - 1.6, c("manhattan", 8.3) - 0.6)} y2={402} stroke={C.gold} strokeWidth={3} />
       </svg>
       <Rise at={c("manhattan", 8.3)} style={{ position: "absolute", right: 150, top: 880, fontFamily: SERIF, fontStyle: "italic", fontSize: 40, color: C.cream, width: 520, textAlign: "center" }}>a luxurious Manhattan apartment</Rise>
     </Stage>
@@ -180,7 +186,7 @@ export const Emmys: React.FC<{ cues?: Cues }> = ({ cues }) => {
     <Stage hue="plum">
       <Kicker at={0.2} style={{ position: "absolute", left: 140, top: 96 }}>The Jeffersons</Kicker>
       <div style={{ position: "absolute", left: 140, top: 150, display: "flex", alignItems: "flex-end", gap: 40 }}>
-        <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 420, lineHeight: 0.9, color: C.gold, opacity: prog(t, 0.2, 0.9) }}>{Math.max(0, Math.min(5, n))}</div>
+        <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 420, lineHeight: 0.9, color: C.gold, minWidth: 250, opacity: prog(t, c("five", 2.4) - 0.6, c("five", 2.4) - 0.2) }}>{Math.max(1, Math.min(5, n))}</div>
         <div style={{ paddingBottom: 60 }}><Mask at={0.6} size={64}>Primetime Emmy</Mask><Mask at={0.8} size={64}>nominations</Mask></div>
       </div>
       <div style={{ position: "absolute", left: 140, top: 700, display: "flex", gap: 28 }}>
@@ -201,7 +207,7 @@ export const Seasons: React.FC<{ cues?: Cues }> = ({ cues }) => {
     <Stage hue="plum">
       <Kicker at={0.2} style={{ position: "absolute", left: 140, top: 96 }}>The Jeffersons</Kicker>
       <div style={{ position: "absolute", left: 140, top: 150, display: "flex", alignItems: "flex-end", gap: 40 }}>
-        <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 420, lineHeight: 0.9, color: C.gold }}>{n}</div>
+        <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 420, lineHeight: 0.9, color: C.gold, minWidth: 420, opacity: prog(t, c("eleven", 1.4) - 0.3, c("eleven", 1.4)) }}>{Math.max(1, n)}</div>
         <div style={{ paddingBottom: 60 }}><Mask at={0.5} size={72}>seasons</Mask></div>
       </div>
       <div style={{ position: "absolute", left: 140, top: 720, display: "flex", gap: 14 }}>

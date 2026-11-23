@@ -13,7 +13,16 @@ const [mode, ...args] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.join(here, "src/index.ts"), onProgress: () => undefined });
 const FPS = 30, TAIL = 0.3;
 
-if (mode === "sheet") {   // node render.mjs sheet <outDir> '{"Comp":[t,t,...],...}'   (one bundle, many stills)
+if (mode === "jobsheet") {   // node render.mjs jobsheet <jobs.json> <outDir> [ids]: 5 frames per scene, with the film's real cues
+  const [jf, outDir, ids] = args; fs.mkdirSync(outDir, { recursive: true }); const only = ids ? ids.split(",") : null;
+  for (const j of JSON.parse(fs.readFileSync(jf, "utf8"))) {
+    if (only && !only.includes(j.id)) continue;
+    const inputProps = { ...(j.props || {}), dur: j.dur, cues: j.cues || {} };
+    const c = await selectComposition({ serveUrl, id: j.comp, inputProps, browserExecutable });
+    for (const f of [0.18, 0.38, 0.58, 0.78, 0.97]) await renderStill({ composition: c, serveUrl, frame: Math.round(f * j.dur * FPS), output: path.join(outDir, `${j.id}_${String(Math.round(f * 100)).padStart(2, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 80, scale: 0.4, inputProps, browserExecutable });
+  }
+  console.log("jobsheet ok");
+} else if (mode === "sheet") {   // node render.mjs sheet <outDir> '{"Comp":[t,t,...],...}'   (one bundle, many stills)
   const [outDir, spec] = args; fs.mkdirSync(outDir, { recursive: true });
   for (const [comp, times] of Object.entries(JSON.parse(spec))) {
     const c = await selectComposition({ serveUrl, id: comp, inputProps: {}, browserExecutable });

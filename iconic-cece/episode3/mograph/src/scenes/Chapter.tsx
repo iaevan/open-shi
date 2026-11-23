@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { C, Kicker, Mask, Rule, SANS, SERIF, prog, useClock, eo, eio } from "../lib";
+import { Audit, C, Kicker, Mask, Rule, SANS, SERIF, prog, useClock, eo, eio } from "../lib";
 
 export type ChapterProps = { title: string; kicker?: string; bg?: string; dur?: number };
 
@@ -21,8 +21,8 @@ export const Chapter: React.FC<ChapterProps> = ({ title, kicker = "MARLA GIBBS",
   const sweep = prog(t, 0.8, 1.9, eio);
   const out = 1 - prog(t, dur - 0.45, dur, eio);
   return (
-    <AbsoluteFill style={{ background: C.deep, fontFamily: SANS }}>
-      <Img src={staticFile(bg)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: String(zoom), filter: "blur(26px) brightness(.66) saturate(1.2)" }} />
+    <AbsoluteFill style={{ background: C.deep, fontFamily: SANS, textWrap: "balance" } as React.CSSProperties}>
+      <Img src={staticFile(bg)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: String(zoom), filter: "blur(44px) brightness(.5) saturate(1.15)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(74,32,72,.35) 0%, rgba(14,6,15,.74) 100%)" }} />
       <Bracket x={70} y={70} sx={1} sy={1} at={0.1} /><Bracket x={1850} y={70} sx={-1} sy={1} at={0.2} /><Bracket x={70} y={1010} sx={1} sy={-1} at={0.3} /><Bracket x={1850} y={1010} sx={-1} sy={-1} at={0.4} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: out }}>
@@ -35,6 +35,7 @@ export const Chapter: React.FC<ChapterProps> = ({ title, kicker = "MARLA GIBBS",
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(100deg, rgba(0,0,0,0) ${sweep * 140 - 40}%, rgba(255,236,190,.16) ${sweep * 140 - 25}%, rgba(0,0,0,0) ${sweep * 140 - 10}%)`, mixBlendMode: "screen" }} />
         <div style={{ position: "absolute", bottom: 64, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 500, fontSize: 22, letterSpacing: 12, color: "rgba(250,238,214,.62)", opacity: prog(t, 1.0, 1.8) }}>ICONIC: HER STORY</div>
       </AbsoluteFill>
+      <Audit />
     </AbsoluteFill>
   );
 };
