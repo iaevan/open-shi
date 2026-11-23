@@ -10,7 +10,7 @@ VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 
        "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
        "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True),
        "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True),
-       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True)}   # HOPE's layout: plain plum text panel, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True, hq=True)}   # HOPE's layout: plain plum text panel, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -80,6 +80,34 @@ body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{
 <div class="abs chip" style="left:60px;top:556px">EPISODE THREE</div>
 <img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:60px;top:618px;width:340px">
 <div class="abs" style="left:0;bottom:0;width:{bar_w}px;height:10px;background:{MAG}"></div>"""
+if v.get("hq"):
+    # High-quality path: the text is rasterised alone on a transparent page; the plum, the portrait and the gradient are computed
+    # in floating point (no 8-bit palette overlay, no JPEG in between), composited, and only then quantised: a 16-bit PNG master,
+    # plus an 8-bit PNG and JPEG with a triangular dither so that the long gradient shows no banding.
+    import cv2
+    body_txt = body.split("\n", 2)[2] if body.startswith("<img") else body
+    css_t = css + " html,body{background:transparent !important}"
+    html_t = f"{work}/thumb_{variant}_text.html"; open(html_t, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css_t}</style></head><body>{body_txt}</body></html>")
+    text_png = f"{work}/thumb_{variant}_text.png"; json.dump([dict(src=html_t, out=text_png, w=Wc, h=Hc, type="html", format="png")], open(f"{work}/jobs_{variant}_t.json", "w"))
+    env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
+    subprocess.run(["node", os.path.join(HERE, "..", "..", "brand", "raster.js"), f"{work}/jobs_{variant}_t.json"], check=True, env=env)
+    ss = lambda x: np.clip(x, 0, 1) ** 3 * (np.clip(x, 0, 1) * (np.clip(x, 0, 1) * 6 - 15) + 10)            # smootherstep
+    plum = np.asarray(Image.open(os.path.join(KIT, "video", "background_plum_1920x1080.jpg")).convert("RGB")).astype(np.float32) / 255
+    plum = cv2.resize(cv2.resize(plum, (48, 27), interpolation=cv2.INTER_AREA), (Wc, Hc), interpolation=cv2.INTER_CUBIC).astype(np.float64)   # the brand plum, as a smooth field
+    full = np.asarray(Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")).astype(np.float32) / 255
+    fw = round(full.shape[1] * Hc / full.shape[0]); ph = cv2.resize(full, (fw, Hc), interpolation=cv2.INTER_AREA).astype(np.float64); x0 = Wc - fw
+    base = plum.copy(); wgt = ss(np.arange(fw) / 200.0)[None, :, None]; base[:, x0:] = plum[:, x0:] * (1 - wgt) + ph * wgt
+    xs = np.arange(Wc, dtype=np.float64); wa = (0.955 * (1 - ss((xs - 250) / (920 - 250))))[None, :, None]         # the layout's left wash, as a continuous curve
+    base = base * (1 - wa) + np.array([38, 16, 40], np.float64)[None, None, :] / 255 * wa
+    t = np.asarray(Image.open(text_png).convert("RGBA")).astype(np.float64) / 255; ta = t[..., 3:4]
+    img = np.clip(base * (1 - ta) + t[..., :3] * ta, 0, 1)
+    stem = os.path.splitext(out)[0]
+    cv2.imwrite(stem + "_16bit.png", np.round(img[..., ::-1] * 65535).astype(np.uint16))
+    rng2 = np.random.default_rng(11); d = (rng2.random(img.shape) - rng2.random(img.shape))               # TPDF dither, +-1 LSB
+    img8 = np.clip(np.round(img * 255 + d), 0, 255).astype(np.uint8)
+    Image.fromarray(img8).save(stem + ".png", optimize=True)
+    Image.fromarray(img8).save(out, quality=97, subsampling=0, optimize=True)
+    print("wrote", out, "+", stem + ".png", "+", stem + "_16bit.png"); sys.exit(0)
 html = f"{work}/thumb_{variant}.html"; open(html, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>")
 json.dump([dict(src=html, out=out, w=Wc, h=Hc, type="html", format="jpeg", quality=92)], open(f"{work}/jobs_{variant}.json", "w"))
 env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
