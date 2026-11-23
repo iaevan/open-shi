@@ -184,6 +184,8 @@ def resolve(part):
         elif not o.get("fixed"):
             for s in hit:
                 if media(s) and mode_of(s) == "fit" and not s.get("stackside"): s["room"] = o["k"]
+    for s in shots:
+        if s["k"] == "vid" and s["clip"] in story.SWAP: s["clip"] = story.SWAP[s["clip"]]; s["cs"] = 0.0; s.pop("mode", None) if s.get("mode") == "fill" else None
     for s in shots:                                                    # a framed (low-resolution) interview insert makes room for its lower-third
         if s["k"] == "int" and vid_mode(s) == "fit": s["room"] = "tag"
     json.dump(dict(part=part, duration=round(dur, 2), lead=L, words_dur=Wd.dur, gaps=gaps, shots=shots, overlays=ov), open(f"{EP}/timeline_{part}.json", "w"), indent=1)

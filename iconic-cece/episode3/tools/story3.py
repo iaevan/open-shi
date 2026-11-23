@@ -35,7 +35,9 @@ def C(v, t):
     """the clip of source v whose window starts closest to second t (to name a particular scene)"""
     best = min((n for n in MAN if n.startswith(v + "_") and re.match(r"V\d+[a-e]?_\d+$", n)), key=lambda n: abs(_key(n)[1] / 10 - t)); assert abs(_key(best)[1] / 10 - t) < 1.2, (v, t, best); return best
 def src(n): return MAN[n]["src"]
-DROP = {"V11_08625", "V11_12511"}                                                       # windows where the source's own name caption (a red bar with white type) runs along the bottom edge
+DROP = {"V11_08625", "V11_12511"}
+# windows whose source graphics (ET titles and captions) end up cut off by the crop: replaced in place by a clean window of the same length or longer
+SWAP = {"V12_00197": "V11_00701", "V12_02805": "V3_03995", "V3_04452": "V1e_00107", "V3_05415": "V11_03135"}                                                       # windows where the source's own name caption (a red bar with white type) runs along the bottom edge
 POOLS = {
     "tv2006":  pool(lambda n, c: tg(c, "tv2006")),                                         # 2006 interview (V1a-e): denim jacket, golden room
     "home":    pool(lambda n, c: tg(c, "home")),                                           # 2018 Reel Urban News interview (V11): pink outfit, red leather chair

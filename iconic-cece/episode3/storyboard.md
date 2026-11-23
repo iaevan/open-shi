@@ -112,7 +112,7 @@
 | 8:39.88 | vid | V3_00609  (The Jeffersons: cast photograph (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 2.0 s) (anchor: more than a supporting character #1) |
 | 8:41.88 | ph | L_5666 (anchor: more than a supporting character #2) |
 | 8:44.94 | mog |  (anchor: over the years her work earned) |
-| 8:51.04 | vid | V12_00197  (The Jeffersons: Florence, 'the line that changed it all' (Entertainment Tonight, Hollywood Tales (2024)); 2.0 s) (anchor: but what made florence so special #0) |
+| 8:51.04 | vid | V11_00701  (The Jeffersons (clip in the Reel Urban News interview) (Reel Urban News interview, 2018); 2.0 s) (anchor: but what made florence so special #0) |
 | 8:53.04 | vid | V12_01111  (The Jeffersons: Florence (Entertainment Tonight, Hollywood Tales (2024)); 2.4 s) (anchor: but what made florence so special #1) |
 | 8:55.40 | vid | V11_03034  (Marla Gibbs, interview (Reel Urban News interview, 2018); 5.8 s) (anchor: but what made florence so special #2) |
 | 9:01.16 | vid | V12_01147  (The Jeffersons: Florence (Entertainment Tonight, Hollywood Tales (2024)); 2.7 s) (anchor: but what made florence so special #3) |
@@ -180,8 +180,8 @@
 | 15:58.98 | mog |  (anchor: she appeared in productions such as) |
 | 16:08.60 | ph | L_5690 (anchor: and her influence could be seen #0) |
 | 16:17.06 | vid | V4_00002  (Emmys 2024 red carpet: Marla Gibbs (Entertainment Tonight, Emmys 2024 red carpet); 4.1 s) (anchor: and her influence could be seen #1) |
-| 16:21.14 | vid | V12_02805  (Walk of Fame: the star plaque (Entertainment Tonight, Hollywood Tales (2024)); 3.5 s) (anchor: and her influence could be seen #2) |
-| 16:24.62 | vid | V3_04452  (Marla Gibbs at a premiere (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 7.0 s) (anchor: and her influence could be seen #3) |
+| 16:21.14 | vid | V3_03995  (Marla Gibbs, interview (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 3.5 s) (anchor: and her influence could be seen #2) |
+| 16:24.62 | vid | V1e_00107  (Marla Gibbs, interview (Television Academy Foundation interview, 2006); 7.0 s) (anchor: and her influence could be seen #3) |
 | 16:31.62 | mog |  (anchor: marla didn't become a household name) |
 | 16:51.74 | vid | V3_04903  (Marla Gibbs at a premiere (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 0.7 s) (anchor: marla didn't become a household name #3) |
 | 16:52.43 | vid | V2_15580  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 8.6 s) (anchor: marla didn't become a household name #4) |
@@ -203,7 +203,7 @@
 | 18:16.61 | vid | V2_24880  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 7.8 s) (anchor: the laughter was real #0) |
 | 18:24.41 | vid | V11_04873  (Marla Gibbs, interview (Reel Urban News interview, 2018); 4.2 s) (anchor: the laughter was real #1) |
 | 18:28.65 | vid | V2_26740  (Marla Gibbs, interview (PBS American Masters archive interview, 28 Jan 2015); 8.7 s) (anchor: the laughter was real #2) |
-| 18:37.36 | vid | V3_05415  (ET TV Greats: Marla Gibbs (Entertainment Tonight, TV Greats: Marla Gibbs (2024)); 2.1 s) (anchor: the laughter was real #3) |
+| 18:37.36 | vid | V11_03135  (Marla Gibbs, interview (Reel Urban News interview, 2018); 2.1 s) (anchor: the laughter was real #3) |
 | 18:39.46 | vid | V12_03263  (Walk of Fame: Marla Gibbs waving (Entertainment Tonight, Hollywood Tales (2024)); 4.9 s) (anchor: the laughter was real #4) |
 | 18:44.33 | vid | V6_00002  (ABFF Honors, Feb 2025 (ABFF Honors, Feb 2025); 7.7 s) (anchor: the laughter was real #5) |
 | 18:52.07 | mog |  (anchor: at ninety five) |

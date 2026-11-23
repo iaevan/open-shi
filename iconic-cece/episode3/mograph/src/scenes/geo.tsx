@@ -44,7 +44,8 @@ const Base: React.FC<{ cam: ReturnType<typeof useCam>; lit?: { id: string; at: n
 };
 
 const Pin: React.FC<{ p: [number, number]; at: number; label: string; sub?: string; side?: "r" | "l" | "t" | "b"; big?: boolean }> = ({ p, at, label, sub, side = "r", big }) => {
-  const { t } = useClock(); const edge = Math.min(p[0] - 60, 1860 - p[0], p[1] - 60, 1020 - p[1]); const a = prog(t, at, at + 0.5) * Math.max(0, Math.min(1, edge / 120)); const ring = ((t - at) % 1.8) / 1.8;
+  const { t } = useClock(); const ext = label.length * (big ? 34 : 26) + 60; const edge = Math.min(side === "l" ? p[0] - ext : p[0] - 40, side === "r" ? 1880 - ext - p[0] : 1880 - p[0], p[1] - 120, 1000 - p[1]); const a = prog(t, at, at + 0.5) * Math.max(0, Math.min(1, edge / 160));      // a pin whose label would leave the frame fades out first const ring = ((t - at) % 1.8) / 1.8;
+  const ring = ((t - at) % 1.8) / 1.8;
   if (a <= 0.01) return null;
   const off = side === "r" ? { left: 34, top: -26 } : side === "l" ? { right: 34, top: -26, textAlign: "right" as const } : side === "t" ? { left: -150, top: -112, width: 300, textAlign: "center" as const } : { left: -150, top: 30, width: 300, textAlign: "center" as const };
   return (
