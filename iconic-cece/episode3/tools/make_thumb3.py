@@ -10,7 +10,7 @@ VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 
        "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
        "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True),
        "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True),
-       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True)}   # HOPE's layout: text panel with a dimmed echo of the photo, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True)}   # HOPE's layout: plain plum text panel, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -66,6 +66,8 @@ if v.get("split"):                                   # the full photo, fit to th
     full = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB"); fw = round(full.width * Hc / full.height); full = full.resize((fw, Hc), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 35, 2))
     right_png = f"{work}/photo_{variant}_right.png"; full.save(right_png); bar_w = Wc - fw
     split_img = f'<img class="abs" src="file://{right_png}" style="left:{Wc - fw}px;top:0;width:{fw}px;height:{Hc}px">'
+    # behind the text: only the plain brand plum, no picture
+    Image.open(os.path.join(KIT, "video", "background_plum_1920x1080.jpg")).convert("RGB").resize((Wc, Hc), Image.LANCZOS).save(photo_png)
 body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{Wc}px;height:{Hc}px">
 <img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">{split_img}
 <svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="{HOPE_H}" viewBox="{HVB}"><g fill="#FAEED6"><path d="{HOPE['word']}"/><path d="{HOPE['tag']}"/></g></svg>
