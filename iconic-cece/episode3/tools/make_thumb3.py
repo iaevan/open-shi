@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from e2common import *
 variant, out = sys.argv[1], sys.argv[2]; Wc, Hc = 1280, 720
 VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 2025 festival portrait, purple sequins on a blue backdrop (the HOPE plum)
-       "B": dict(p="L_5679", s=.95, face=(.50, .26), at=(830, 330))}          # red sweater portrait
+       "B": dict(p="L_5679", s=.95, face=(.50, .26), at=(830, 330)),          # red sweater portrait
+       "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True)}    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -30,6 +31,13 @@ if dy > 0: canvas[:dy, x0:x0 + cw] = edge(np.repeat(a[:6].mean(0)[None, :, :], 8
 canvas += rng.normal(0, 1.4, canvas.shape).astype(np.float32)
 wx = np.clip(np.arange(cw) / 28.0, 0, 1)[None, :, None] if dx > 0 else np.ones((1, cw, 1)); wy = np.clip(np.arange(ch) / 28.0, 0, 1)[:, None, None] if dy > 0 else np.ones((ch, 1, 1)); wg = wx * wy
 reg = canvas[y0:y0 + ch, x0:x0 + cw]; canvas[y0:y0 + ch, x0:x0 + cw] = reg * (1 - wg) + a[sy0:sy0 + ch, sx0:sx0 + cw] * wg
+if v.get("plate"):                                  # a photo too small to extend cleanly: a blurred, darkened copy of itself fills the canvas, the photo feathers into it
+    src = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); cs = max(Wc / src.width, Hc / src.height) * 1.08
+    bg = src.resize((round(src.width * cs), round(src.height * cs)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(38))
+    bg = np.asarray(bg).astype(np.float32)[(round(src.height * cs) - Hc) // 3:(round(src.height * cs) - Hc) // 3 + Hc, (round(src.width * cs) - Wc) // 2:(round(src.width * cs) - Wc) // 2 + Wc] * 0.55
+    canvas = bg + rng.normal(0, 1.4, bg.shape).astype(np.float32); x0, y0 = max(0, dx), max(0, dy); sx0, sy0 = max(0, -dx), max(0, -dy); cw, ch = min(Wc - x0, iw - sx0), min(Hc - y0, ih - sy0)
+    wg = np.clip(np.arange(cw) / 150.0, 0, 1)[None, :, None] ** 1.5 * (np.clip(np.arange(ch) / 70.0, 0, 1)[:, None, None] if dy > 0 else 1.0)
+    reg = canvas[y0:y0 + ch, x0:x0 + cw]; canvas[y0:y0 + ch, x0:x0 + cw] = reg * (1 - wg) + a[sy0:sy0 + ch, sx0:sx0 + cw] * wg
 work = f"{EP}/thumb3"; os.makedirs(work, exist_ok=True); photo_png = f"{work}/photo_{variant}.png"; Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(photo_png)
 KIT = os.path.abspath(os.path.join(HERE, "..", "..", "brand", "kit")); HOPE = json.load(open(os.path.join(HERE, "..", "..", "brand", "hope_wordmark.json")))
 HB = HOPE["bbox"]; HVB = f"{HB[0]} {HB[1]} {HB[2] - HB[0]} {HOPE['tag_bbox'][3] - HB[1]}"; HOPE_W = 244; HOPE_H = round(HOPE_W * (HOPE["tag_bbox"][3] - HB[1]) / (HB[2] - HB[0])); MAG = "#9F2278"
