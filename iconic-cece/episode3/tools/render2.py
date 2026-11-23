@@ -9,6 +9,7 @@ import argparse, json, math, subprocess, zlib
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from e2common import *
+_ctx = ""
 
 HF = 0.25
 BGR = lambda c: (c[2], c[1], c[0])
@@ -214,7 +215,9 @@ class CardShot:
             def d1(d): draw_tracked(d, (W / 2, 280), sh["kick"], MS(30), GOLD + (255,), tracking=12, anchor="m")
             L["a"] = layer(d1)
             for i, nm in enumerate(sh["lines"]):
-                def dd(d, nm=nm, i=i): draw_tracked(d, (W / 2, 400 + i * 190), nm, PF(150), CREAM + (255,), tracking=8, anchor="m")
+                fs = 150
+                while fs > 60 and text_w(PF(fs), nm, round(8 * fs / 150)) > W - 280: fs -= 4                        # a long name shrinks to fit the frame
+                def dd(d, nm=nm, i=i, fs=fs): draw_tracked(d, (W / 2, 400 + i * 190 + (150 - fs) * 0.45), nm, PF(fs), CREAM + (255,), tracking=round(8 * fs / 150), anchor="m")
                 L[f"n{i}"] = layer(dd)
         elif k == "title0":
             def d1(d): draw_tracked(d, (W / 2, 330), "THE POWER OF", MS(46), CREAM + (230,), tracking=22, anchor="m")
@@ -458,7 +461,7 @@ def main():
         return
     f0, f1 = a.frames
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", a.crf,
-                            "-maxrate", "13M", "-bufsize", "26M", "-pix_fmt", "yuv420p", "-g", "60", "-threads", "2", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
+                            "-maxrate", "40M", "-bufsize", "80M", "-pix_fmt", "yuv420p", "-g", "60", "-threads", "2", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     import time; t_start = time.time()
     for n in range(f0, f1):
         enc.stdin.write(eng.frame(n / FPS, n).tobytes())
