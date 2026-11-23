@@ -9,7 +9,8 @@ VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 
        "B": dict(p="L_5679", s=.95, face=(.50, .26), at=(830, 330)),          # red sweater portrait
        "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
        "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True),
-       "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True)}   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True),
+       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True)}   # HOPE's layout: text panel with a dimmed echo of the photo, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -60,15 +61,20 @@ html,body{{margin:0;padding:0}} body{{position:relative;overflow:hidden;width:{W
 .head{{font-family:PF;font-weight:700;color:#FAEED6;font-size:80px;line-height:88px;white-space:nowrap;text-shadow:0 2px 20px rgba(20,10,22,.55)}}
 .seen{{font-family:PFI;color:#D6B060;font-size:132px;line-height:118px;display:block;margin-top:4px;text-shadow:0 2px 20px rgba(20,10,22,.5)}}"""
 y_k = 36 + HOPE_H + 38
+split_img = ""; bar_w = Wc
+if v.get("split"):                                   # the full photo, fit to the height, flush right, untouched by the wash
+    full = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB"); fw = round(full.width * Hc / full.height); full = full.resize((fw, Hc), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 35, 2))
+    right_png = f"{work}/photo_{variant}_right.png"; full.save(right_png); bar_w = Wc - fw
+    split_img = f'<img class="abs" src="file://{right_png}" style="left:{Wc - fw}px;top:0;width:{fw}px;height:{Hc}px">'
 body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{Wc}px;height:{Hc}px">
-<img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">
+<img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">{split_img}
 <svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="{HOPE_H}" viewBox="{HVB}"><g fill="#FAEED6"><path d="{HOPE['word']}"/><path d="{HOPE['tag']}"/></g></svg>
 <div class="abs" style="left:60px;top:{36 + HOPE_H + 14}px;width:{HOPE_W}px;height:4px;background:{MAG}"></div>
 <div class="abs kick" style="left:60px;top:{y_k}px">MARLA GIBBS</div>
 <div class="abs head" style="left:58px;top:{y_k + 46}px">It's Never<span class="seen">Too Late</span></div>
 <div class="abs chip" style="left:60px;top:556px">EPISODE THREE</div>
 <img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:60px;top:618px;width:340px">
-<div class="abs" style="left:0;bottom:0;width:{Wc}px;height:10px;background:{MAG}"></div>"""
+<div class="abs" style="left:0;bottom:0;width:{bar_w}px;height:10px;background:{MAG}"></div>"""
 html = f"{work}/thumb_{variant}.html"; open(html, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>")
 json.dump([dict(src=html, out=out, w=Wc, h=Hc, type="html", format="jpeg", quality=92)], open(f"{work}/jobs_{variant}.json", "w"))
 env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
