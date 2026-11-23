@@ -8,7 +8,8 @@ variant, out = sys.argv[1], sys.argv[2]; Wc, Hc = 1280, 720
 VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 2025 festival portrait, purple sequins on a blue backdrop (the HOPE plum)
        "B": dict(p="L_5679", s=.95, face=(.50, .26), at=(830, 330)),          # red sweater portrait
        "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
-       "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True)}    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True),
+       "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True)}   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -35,9 +36,17 @@ reg = canvas[y0:y0 + ch, x0:x0 + cw]; canvas[y0:y0 + ch, x0:x0 + cw] = reg * (1 
 if v.get("plate"):                                  # a photo too small to extend cleanly: a blurred, darkened copy of itself fills the canvas, the photo feathers into it
     src = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); cs = max(Wc / src.width, Hc / src.height) * 1.08
     bg = src.resize((round(src.width * cs), round(src.height * cs)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(38))
-    bg = np.asarray(bg).astype(np.float32)[(round(src.height * cs) - Hc) // 3:(round(src.height * cs) - Hc) // 3 + Hc, (round(src.width * cs) - Wc) // 2:(round(src.width * cs) - Wc) // 2 + Wc] * 0.55
+    bg = np.asarray(bg).astype(np.float32)[(round(src.height * cs) - Hc) // 3:(round(src.height * cs) - Hc) // 3 + Hc, (round(src.width * cs) - Wc) // 2:(round(src.width * cs) - Wc) // 2 + Wc] * v.get("plate_gain", 0.55)
     canvas = bg + rng.normal(0, 1.4, bg.shape).astype(np.float32); x0, y0 = max(0, dx), max(0, dy); sx0, sy0 = max(0, -dx), max(0, -dy); cw, ch = min(Wc - x0, iw - sx0), min(Hc - y0, ih - sy0)
-    wg = (np.clip(np.arange(cw) / 150.0, 0, 1)[None, :, None] ** 1.5) * (np.clip((cw - 1 - np.arange(cw)) / 110.0, 0, 1)[None, :, None] if dx + iw < Wc else 1.0) * (np.clip(np.arange(ch) / 70.0, 0, 1)[:, None, None] if dy > 0 else 1.0)
+    wg = (np.clip(np.arange(cw) / 150.0, 0, 1)[None, :, None] ** 1.5) * (np.clip((cw - 1 - np.arange(cw)) / (240.0 if v.get('wall') else 110.0), 0, 1)[None, :, None] if dx + iw < Wc else 1.0) * (np.clip(np.arange(ch) / 70.0, 0, 1)[:, None, None] if dy > 0 else 1.0)
+    if v.get("wall"):                               # right of the photo: the wall of the photo itself, stretched from its right edge and blurred (no darker band)
+        rx = dx + iw; strip = a[max(0, -dy):max(0, -dy) + Hc, -40:-8].mean(1)
+        red = (strip[:, 0] > strip[:, 1] * 1.6) & (strip[:, 0] > 120); wallc = None          # rows where the sweater reaches the edge take the wall colour from above them
+        for yy in range(len(strip)):
+            if not red[yy]: wallc = strip[yy].copy()
+            elif wallc is not None: strip[yy] = wallc
+        wall = np.asarray(Image.fromarray(np.clip(np.repeat(strip[:, None, :], Wc - rx + 200, 1), 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))).astype(np.float32)
+        canvas[:wall.shape[0], rx - 200:] = wall[:, :Wc - rx + 200]
     reg = canvas[y0:y0 + ch, x0:x0 + cw]; canvas[y0:y0 + ch, x0:x0 + cw] = reg * (1 - wg) + a[sy0:sy0 + ch, sx0:sx0 + cw] * wg
 work = f"{EP}/thumb3"; os.makedirs(work, exist_ok=True); photo_png = f"{work}/photo_{variant}.png"; Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(photo_png)
 KIT = os.path.abspath(os.path.join(HERE, "..", "..", "brand", "kit")); HOPE = json.load(open(os.path.join(HERE, "..", "..", "brand", "hope_wordmark.json")))
