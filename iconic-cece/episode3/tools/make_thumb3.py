@@ -65,9 +65,12 @@ split_img = ""; bar_w = Wc
 if v.get("split"):                                   # the full photo, fit to the height, flush right, untouched by the wash
     full = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB"); fw = round(full.width * Hc / full.height); full = full.resize((fw, Hc), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 35, 2))
     right_png = f"{work}/photo_{variant}_right.png"; full.save(right_png); bar_w = Wc - fw
-    split_img = f'<img class="abs" src="file://{right_png}" style="left:{Wc - fw}px;top:0;width:{fw}px;height:{Hc}px">'
-    # behind the text: only the plain brand plum, no picture
-    Image.open(os.path.join(KIT, "video", "background_plum_1920x1080.jpg")).convert("RGB").resize((Wc, Hc), Image.LANCZOS).save(photo_png)
+    # plain brand plum behind the text; the portrait sits flush right and the layout's left wash fades its edge into the plum (no picture behind the text)
+    bg = np.asarray(Image.open(os.path.join(KIT, "video", "background_plum_1920x1080.jpg")).convert("RGB").resize((Wc, Hc), Image.LANCZOS)).astype(np.float32)
+    ph = np.asarray(full).astype(np.float32); x0 = Wc - fw; fe = 170
+    wgt = np.clip(np.arange(fw) / fe, 0, 1)[None, :, None] ** 1.4
+    bg[:, x0:] = bg[:, x0:] * (1 - wgt) + ph * wgt
+    Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).save(photo_png); split_img = ""; bar_w = Wc
 body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{Wc}px;height:{Hc}px">
 <img class="abs" src="file://{KIT}/thumbnails/thumbnail-overlay_A_left-wash.png" style="left:0;top:0">{split_img}
 <svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="{HOPE_H}" viewBox="{HVB}"><g fill="#FAEED6"><path d="{HOPE['word']}"/><path d="{HOPE['tag']}"/></g></svg>
