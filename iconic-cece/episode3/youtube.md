@@ -39,13 +39,13 @@ Narrated by Cheryl Pullins
 Music: "She Is Unapologetically Iconic," the official ICONIC: Her Story theme
 Read more at myhopemag.com
 
-Film and interview excerpts are shown for commentary and education; all rights belong to their owners. Excerpts from: The Jeffersons and 227 (scenes and opening titles); the Television Academy Foundation's The Interviews: An Oral History of Television (Marla Gibbs, 2006); PBS American Masters (WNET) archive interview, 2015; Entertainment Tonight (CBS Studios); Reel Urban News (2018); ABC7 Los Angeles (Hollywood Walk of Fame ceremony, 2021); the 75th Primetime Emmy Awards (2024); the ABFF Honors (2025).
+Film and interview excerpts are shown for commentary and education; all rights belong to their owners. Excerpts from: The Jeffersons and 227 (scenes and opening titles); ABC's Live in Front of a Studio Audience (2019); the Television Academy Foundation's The Interviews: An Oral History of Television (Marla Gibbs, 2006); PBS American Masters (WNET) archive interview, 2015; Entertainment Tonight (CBS Studios); Reel Urban News (2018); ABC7 Los Angeles (Hollywood Walk of Fame ceremony, 2021); the 75th Primetime Emmy Awards (2024); the ABFF Honors (2025).
 
 #ICONICHerStory #MarlaGibbs #TheJeffersons #227 #HOPEMagazine #BoldBrilliantBeautiful #WomenWhoInspire
 ```
 
 Upload `captions/ICONIC-Her-Story-E03-Marla-Gibbs.en.srt` as the English captions (Subtitles → Upload file → With timing). **They are machine-transcribed and corrected by rule: proof-read them first.** The four interview inserts are captioned too.
-Use `renders/ep3_thumbnail_A.jpg` as the custom thumbnail (B, the red-sweater portrait, is the alternate).
+Use `renders/ep3_thumbnail_F.jpg` as the custom thumbnail (1280×720, under YouTube's 2 MB limit; `ep3_thumbnail_F.png` is the same image as a lossless PNG, and `ep3_thumbnail_F_16bit.png` is the 16-bit master, too large for YouTube).
 The chapter list is also in `captions/chapters.txt`; YouTube needs the first chapter at 0:00 and every chapter at least 10 seconds long (they all are).
 
 **Before this goes public** (see `README.md`): the photo and clip rights (the research document calls the videos leads, not licensed clips; the Television Academy asks for licensing requests at Interviews@televisionacademy.com), the source line above (check it against `MEDIA_USED.md`), the facts in the script that I could not confirm (birth name, parents, Wendell Phillips High School 1949, the *227* stage origin), and the "227" pronunciation in the cold-open recording.
