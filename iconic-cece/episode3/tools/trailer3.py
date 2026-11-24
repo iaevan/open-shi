@@ -133,6 +133,7 @@ class Engine:
         elif kk == "quote":
             L = [(o["text"], "PFI", 100 * k, CREAM, 0)]
             if o.get("attrib"): L.append((S.WHO, "MB", 29 * k, GOLD, .34))
+        if kk == "word": mw = W * .74                                   # the big words pop to 1.14x: keep them >= ~70 px from the edges at the peak
         return dict(o=o, img=text_img(L, mw))
     def build_bug(self):
         im = cv2.imread(os.path.join(LOGOS, "ICONIC_logo_horizontal_for-dark-bg.png"), cv2.IMREAD_UNCHANGED); bw = int(250 * self.c["k"] ** .5 * (1.0 if self.fmt != "9x16" else 1.05))
