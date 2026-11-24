@@ -58,7 +58,7 @@ SHOTS = [
     dict(t0=J + 8 * b,   t1=J + 9 * b,   kind="still", id="L_5686", fx=.50, fy=.30, z0=1.00, z1=1.08),                 # FLORENCE
     dict(t0=J + 9 * b,   t1=J + 10 * b,  kind="clip", id="V3_02411", ss=0.60, fx=.62, fy=.35, z0=1.00, z1=1.06, alt={"9x16": dict(fx=.22), "1x1": dict(fx=.30)}),     # MARY
     dict(t0=J + 10 * b,  t1=J + 11 * b,  kind="clip", id="V5_00322", ss=1.00, fx=.36, fy=.40, z0=1.00, z1=1.06),     # EMMY NOMINEE
-    dict(t0=J + 11 * b,  t1=J + 12 * b,  kind="clip", id="V7_00542", ss=0.80, fx=.45, fy=.45, z0=1.00, z1=1.05),     # WALK OF FAME
+    dict(t0=J + 11 * b,  t1=J + 12 * b,  kind="clip", id="V7_00542", ss=1.60, fx=.45, fy=.45, z0=1.00, z1=1.05),     # WALK OF FAME
     dict(t0=J + 12 * b,  t1=J + 12.5 * b, kind="clip", id="V12_03263", ss=0.60, fx=.45, fy=.40, z0=1.00, z1=1.05),
     dict(t0=J + 12.5 * b, t1=J + 13 * b, kind="clip", id="V5_00432", ss=2.00, fx=.36, fy=.40, z0=1.00, z1=1.05),
     dict(t0=J + 13 * b,  t1=J + 13.5 * b, kind="still", id="L_5680", fx=.50, fy=.32, z0=1.00, z1=1.05),
@@ -81,8 +81,8 @@ TEXT = [
     dict(t0=0.45, t1=2.95, k="question"),
     dict(t0=3.10, t1=4.85, k="line", text="Marla Gibbs didn’t follow"),
     dict(t0=4.85, t1=6.66, k="line", text="Hollywood’s traditional", gold="TIMELINE."),
-    dict(t0=6.70, t1=J + .35, k="line", text="Talent has", gold="NO EXPIRATION DATE."),
-    dict(t0=J + .10, t1=J + 2 * b - .04, k="lyric"),
+    dict(t0=6.70, t1=J - .02, k="line", text="Talent has", gold="NO EXPIRATION DATE."),
+    dict(t0=J + .22, t1=J + 2 * b - .04, k="lyric"),
     dict(t0=J + 4 * b, t1=J + 5 * b, k="tag", kick="THE JEFFERSONS"),
     dict(t0=J + 5 * b, t1=J + 6 * b, k="tag", kick="227"),
     dict(t0=J + 8 * b, t1=J + 9 * b, k="word", text="FLORENCE"),
