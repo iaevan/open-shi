@@ -10,7 +10,8 @@ VAR = {"A": dict(p="L_5664", s=.40, face=(.50, .235), at=(900, 340)),         # 
        "C": dict(p="L_hope_red", s=1.39, face=(.50, .245), at=(966, 286), plate=True),
        "D": dict(p="L_hope_red2", s=1.55, face=(.50, .50), at=(722, 394), plate=True),
        "E": dict(p="L_hope_red3", s=1.08, face=(.55, .50), at=(799, 362), plate=True),
-       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True, hq=True)}   # HOPE's layout: plain plum text panel, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "F": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True, hq=True),   # HOPE's layout: plain plum text panel, the full photo flush right with a hard edge   # HOPE's larger portrait file (990x1016): full height, sharp, pushed left    # HOPE's wider crop of the same portrait (604x508): full height, flush right, no fade at the top    # the red-sweater portrait as supplied by HOPE (452x678 file)          # red sweater portrait
+       "T": dict(p="L_hope_red3", s=720 / 1016, face=(.55, .50), at=(323 + .55 * 990 * 720 / 1016, 360), plate=True, split=True, hq=True, chip="TRAILER · EPISODE THREE")}   # the 30-second trailer: layout F, the chip says TRAILER
 v = VAR[variant]; rng = np.random.default_rng(5)
 im = Image.open(f"{PH}/{pid(v['p'])}.png").convert("RGB")
 if v["p"] == "L_5679": im = im.crop((34, 34, im.width - 34, im.height - 34))        # the scan has a white frame
@@ -77,7 +78,7 @@ body = f"""<img class="abs" src="file://{photo_png}" style="left:0;top:0;width:{
 <div class="abs" style="left:60px;top:{36 + HOPE_H + 14}px;width:{HOPE_W}px;height:4px;background:{MAG}"></div>
 <div class="abs kick" style="left:60px;top:{y_k}px">MARLA GIBBS</div>
 <div class="abs head" style="left:58px;top:{y_k + 46}px">It's Never<span class="seen">Too Late</span></div>
-<div class="abs chip" style="left:60px;top:556px">EPISODE THREE</div>
+<div class="abs chip" style="left:60px;top:556px">{v.get("chip", "EPISODE THREE")}</div>
 <img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:60px;top:618px;width:340px">
 <div class="abs" style="left:0;bottom:0;width:{bar_w}px;height:10px;background:{MAG}"></div>"""
 if v.get("hq"):
