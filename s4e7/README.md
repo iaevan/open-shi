@@ -1,4 +1,8 @@
-# HOPE Chat Live · Season 4 · Episode 7 · The Art of Simplicity · Recap reel
+# HOPE Chat Live · Season 4 · Episode 7 · The Art of Simplicity
+
+Two deliverables from the StreamYard export: the **recap reel** (below) and **eight Shorts** ([`shorts/README.md`](shorts/README.md), copy in [`shorts/youtube.md`](shorts/youtube.md)).
+
+## Recap reel
 
 Host Andrea Harrison, guest Dr. Kudzai Dombo (board certified OBGYN and menopause specialist). A **114.8-second, 9:16 (1080×1920) recap reel** built with [HyperFrames](https://hyperframes.heygen.com) in the HOPE editorial palette, same format as the S4E3 to S4E6 recaps: a branded title sting, seven chapters with colour floods, callouts, word-synced captions and a call to action.
 

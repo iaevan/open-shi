@@ -7,7 +7,7 @@ ids=("$@"); [ ${#ids[@]} -eq 0 ] && ids=(1 2 3 4 5 6 7 8)
 python3 -I tools/music_swap.py "${ids[@]}"
 mkdir -p renders/old-music
 for id in "${ids[@]}"; do
-  f=renders/S4E6-short$id-${SLUG[$id]}.mp4
+  f=renders/S4E7-short$id-${SLUG[$id]}.mp4
   [ -f "$f" ] && [ ! -f renders/old-music/$(basename "$f") ] && cp "$f" renders/old-music/
   bash finish_mix.sh "$id" "${SLUG[$id]}" 0.55
 done
