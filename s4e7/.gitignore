@@ -15,3 +15,5 @@ shorts/short*/.hyperframes/
 shorts/short*/voice_ref.wav
 shorts/emoji/
 recap/assets/*.wav
+*.wav
+shorts/renders/

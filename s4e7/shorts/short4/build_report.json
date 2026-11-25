@@ -1,0 +1,51 @@
+{
+ "dur": 41.082,
+ "groups": 43,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 2.04,
+   "name": "thinking_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 9.8,
+   "name": "dna",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 13.48,
+   "name": "warning",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 21.3,
+   "name": "sleeping",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 29.3,
+   "name": "scales",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 31.54,
+   "name": "pleading_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 34.5,
+   "name": "seedling",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 39,
+ "missing": []
+}

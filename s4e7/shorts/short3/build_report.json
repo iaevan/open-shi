@@ -1,0 +1,51 @@
+{
+ "dur": 46.61,
+ "groups": 54,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 10.28,
+   "name": "no_entry_sign",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 14.68,
+   "name": "hospital",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 19.3,
+   "name": "test_tube",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.18,
+   "name": "hourglass_flowing_sand",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 33.54,
+   "name": "stethoscope",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 39.4,
+   "name": "warning",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 45.16,
+   "name": "hushed",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 37,
+ "missing": []
+}

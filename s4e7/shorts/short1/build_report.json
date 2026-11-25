@@ -1,0 +1,63 @@
+{
+ "dur": 41.65,
+ "groups": 50,
+ "heroes": 7,
+ "emoji": [
+  {
+   "t": 3.48,
+   "name": "thinking_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.4,
+   "name": "pleading_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 9.08,
+   "name": "muscle",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 14.04,
+   "name": "brain",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 26.24,
+   "name": "heart",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 28.16,
+   "name": "dna",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 31.76,
+   "name": "sunrise",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 37.36,
+   "name": "ear",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 40.48,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 40,
+ "missing": []
+}
