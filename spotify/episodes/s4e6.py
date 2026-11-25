@@ -56,7 +56,7 @@ EPISODE = {
     "filename": "HOPE-Chat-Live_S4E6_The-Art-of-Owning-Your-Brilliance_Felicia-Davis.mp3",
     "cover": "S4E6_cover_1400.jpg",     # embedded in the MP3 (the 3000 px file is for the upload form)
     "tags": {
-        "title": "The Art of Owning Your Brilliance with Felicia Davis",
+        "title": "Episode 22: The Art of Owning Your Brilliance with Felicia Davis | S04E06",
         "artist": "Cheryl Pullins",
         "album_artist": "HOPE Chat Live",
         "album": "HOPE Chat Live | Season 4: The Art of Living Well",

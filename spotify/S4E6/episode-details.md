@@ -15,7 +15,7 @@ Copy each block as-is. The top of the description is your own copy; the rest com
 
 | Field | Value |
 |---|---|
-| **Title** | `The Art of Owning Your Brilliance with Felicia Davis` |
+| **Title** | `Episode 22: The Art of Owning Your Brilliance with Felicia Davis | S04E06` |
 | Season number | `4` |
 | Episode number | `6` |
 | Episode type | Full |
@@ -23,7 +23,7 @@ Copy each block as-is. The top of the description is your own copy; the rest com
 | Language | English |
 | Publish date | Yours to pick. |
 
-If you want the "Episode NN: … | S04E06" format from S4E3, tell me the overall number (S4E3 was 20, so S4E6 would be 23 if the numbering continues).
+The title uses the "Episode NN: … | S04E0X" format you asked for (overall episode 22). The embedded MP3 title tag matches.
 
 ## Short description (first lines people see)
 
