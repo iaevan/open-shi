@@ -249,8 +249,8 @@ def write_backdrop(cfg, out):
     <div id="hd-pill" data-layout-ignore></div>
     <img id="hd-logo" src="assets/logo.png" alt="HOPE Chat Live" />
     <div id="hd-text">
-      <div class="hd-l1">Season 4 &middot; Episode 6</div>
-      <div class="hd-l2">The Art of Owning Your Brilliance</div>
+      <div class="hd-l1">Season 4 &middot; Episode 7</div>
+      <div class="hd-l2">The Art of Simplicity</div>
     </div>
   </div>
   <script>
@@ -885,8 +885,8 @@ def write_sting(cfg, out):
       <div id="st-card" data-layout-ignore></div>
       <img id="st-logo" src="assets/logo.png" alt="HOPE Chat Live" />
       <div id="st-recap">THE RECAP</div>
-      <div id="st-title">The Art of<br />Owning Your<br /><em>Brilliance</em></div>
-      <div id="st-ep">Season 4 &middot; Episode 6</div>
+      <div id="st-title">The Art of<br /><em>Simplicity</em></div>
+      <div id="st-ep">Season 4 &middot; Episode 7</div>
     </div>
   </div>
   <script>
@@ -1031,7 +1031,7 @@ def write_cta(cfg, out):
       <div id="cta-card" data-layout-ignore></div>
       <img id="cta-logo" src="assets/logo.png" alt="HOPE Chat Live" />
       <div id="cta-watch">Watch the <em>full conversation</em></div>
-      <div id="cta-ep">Season 4 &middot; Episode 6<br />The Art of Owning Your Brilliance</div>
+      <div id="cta-ep">Season 4 &middot; Episode 7<br />The Art of Simplicity</div>
       <div id="cta-btn"><span>&#9654;</span><span>Watch the live replay</span></div>
       <div id="cta-live">Streamed live on HOPE Chat Live</div>
       <div id="cta-web">myhopemag.com</div>

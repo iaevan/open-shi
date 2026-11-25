@@ -1,9 +1,9 @@
-"""The S4E6 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
+"""The S4E7 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
 
-Every segment where Felicia is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (no still frames),
-because in the stretches where it freezes the recording only refreshes it about every 2 s. Host segments are solo (full frame).
+Every segment where Dr. Kudzai is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (no still frames),
+because in the stretches where it freezes the recording only refreshes it about every second or two. Host segments are solo (full frame) or the host's tile.
 
-Framing: solo = host alone, full frame (the stream starts and ends with the host alone: Felicia is not in the picture then); host / guest = that person's tile
+Framing: solo = host alone, full frame (the stream starts and ends with the host alone); host / guest = that person's tile
 in the side-by-side layout.
 
 Cut points were set by hand on the audio, not on the ASR word times: Parakeet's word times abut (a word's end is the next
@@ -24,17 +24,19 @@ ROOT = os.path.dirname(HERE)
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 
 CUTS = [
-    (79.80, 95.82, "solo", 0),        # Cheryl: "And my guest today is Felicia Davis, founder of the House of Vocal Empowerment, creator of the voice sovereignty methodology ... a John Maxwell Certified Consultant."
-    (254.09, 269.64, "guest", 1),     # "Every year is like, okay, just get one more year, I need these bonuses. One more year, one more year, right? ... I ended up having two stress-induced strokes."
-    (306.23, 311.86, "guest", 1),     # "The second one literally took me out. I had to learn how to walk, talk, write, and do all those things over again."
-    (352.11, 358.50, "guest", 2),     # "...I would hear the words come out of my mouth and I would say, who is that?"
-    (525.33, 539.11, "guest", 3),     # "...no matter what seat you sit in, no matter what title is attached to your name. Every seat has a leader. You are a leader."
-    (722.71, 728.24, "guest", 4),     # "Having boundaries around what you will and will not tolerate, whether it's at home, whether it's at work, right?"
-    (732.08, 738.19, "guest", 4),     # "A lot of people say they have boundaries, but my question is always ... Are you enforcing those boundaries?"
-    (872.70, 883.82, "guest", 5),     # "Three pillars of regulate, communicate, and lead. So first you have to regulate, then you have to communicate, and then you lead. It has to happen in that order."
-    (1652.43, 1664.81, "guest", 6),   # "I like to say, you're always gonna iterate your way to success ... It's not gonna be perfect, and that is okay."
-    (1693.15, 1695.84, "guest", 6),   # "So just do the thing that you've been putting on pause."
-    (1842.17, 1847.11, "solo", 6),    # Cheryl: "That's that for the thing that we've had on pause. Just one thing."
+    (32.13, 36.12, "solo", 0),        # Andrea: "Joining me today is Dr. Kudzai Dombo."
+    (41.09, 56.78, "solo", 0),        # "She's a board certified OBGYN and also a menopause specialist. She's redefining menopause care through a global lens ... culture."
+    (325.36, 338.68, "guest", 1),     # "...being able to hold a space for women to understand that, you know, like your body isn't failing you. It's just a biological process."
+    (346.31, 349.54, "guest", 1),     # "It doesn't have to mean doom and gloom."
+    (673.31, 688.09, "guest", 2),     # "And what the findings revealed is that, on average, Black women enter menopause about 1.2 years earlier. They have more severe symptoms ... 10 years, compared to about 6.5 ..."
+    (930.65, 940.62, "guest", 3),     # "And I think also, when you go to your clinician, it's important to go as prepared as you can."
+    (1575.86, 1580.19, "host", 4),    # Andrea, after reading a list: "That's 30 things that are on this list."
+    (1580.97, 1582.87, "guest", 4),   # "And there are probably 70 other ones."
+    (1584.04, 1589.20, "guest", 4),   # "Just so that you know, ... to date they say that there are at least 100."
+    (2597.02, 2612.76, "guest", 5),   # "Like saying these things out loud really gives other women power ... Because you can't get help if you don't name it."
+    (3548.68, 3552.46, "guest", 6),   # "Sis, it's a beautiful journey. You know, it's a beautiful journey."
+    (3582.30, 3590.73, "guest", 6),   # "And I think it's a lot of fun when you're around other women who are also along the same path. It can be the best time of your life."
+    (3680.52, 3685.01, "solo", 6),    # Andrea: "So until next time, stay bold, stay brilliant, stay beautiful."
 ]
 
 

@@ -84,7 +84,7 @@ def write_music_coded(assets_dir, dur, montage, sting, seed=11):
     print(f"  music: {bars} bars at {bars and dur / bars / 4 and 60 / (dur / bars / 4):.1f} bpm")
 
 
-TRACK = os.environ.get("RECAP_MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shorts", "music", "HOPE-recap-bg-elevenlabs-v2_5.mp3"))
+TRACK = os.environ.get("RECAP_MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "s4e6", "shorts", "music", "HOPE-recap-bg-elevenlabs-v2_5.mp3"))  # the ElevenLabs 2-minute bed made for the S4E6 recap, reused
 UNDER_VOICE_LU = 18.0
 DUCK = 0.28
 
