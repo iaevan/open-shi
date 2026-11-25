@@ -43,7 +43,8 @@ EPISODE = {
     ],
 
     # Pause tightening, same rule as the other episodes.
-    "pauses": dict(thr=-36.0, min_len=0.9, base=0.55, slope=0.12, max=0.95, head=0.25, xf=0.020),
+    "pauses": dict(thr=-36.0, min_len=0.9, base=0.55, slope=0.12, max=0.95, head=0.25, xf=0.020,
+                   tick_db=-40.0),   # a little more sensitive than the default -32: a soft lip smack was left at a join
 
     "filename": "HOPE-Chat-Live_S4E7_The-Art-of-Simplicity_Dr-Kudzai-Dombo.mp3",
     "cover": "S4E7_cover_1400.jpg",     # embedded in the MP3 (the 3000 px file is for the upload form)

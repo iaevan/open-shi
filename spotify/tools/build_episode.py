@@ -122,9 +122,10 @@ def snap(a, t, span=0.04):
     return bt + w / 2 / SR
 
 
-def skip_tick(a, cb, limit):
-    """If a mouth click or key tap (a 3 ms burst above -32 dBFS, with or without a short decaying tail) sits right at
+def skip_tick(a, cb, limit, db=-32.0):
+    """If a mouth click or key tap (a 3 ms burst above `db` dBFS, with or without a short decaying tail) sits right at
     the start of what we keep, move the cut past it and its tail, so a pause cut doesn't leave it next to the speech.
+    `db` is -32 unless the episode plan sets pauses["tick_db"].
     The cut moves to the first spot where 50 ms of near-silence (below -42 dBFS) follows; nothing moves if that would
     leave less than 0.15 s before the next speech."""
     w = int(0.003 * SR)
@@ -134,7 +135,7 @@ def skip_tick(a, cb, limit):
     if n < 24:
         return cb
     r = 10 * np.log10((seg[:n * w].astype(np.float64).reshape(n, w) ** 2).mean(1) + 1e-12)
-    loud = np.where(r[:17] > -32)[0]          # a burst within the first ~50 ms of the kept piece
+    loud = np.where(r[:17] > db)[0]          # a burst within the first ~50 ms of the kept piece
     if len(loud) == 0:
         return cb
     for k in range(int(loud[0]) + 1, n - 17):
@@ -168,7 +169,7 @@ def tighten(a, db, lo, hi, p, breath):
         tail = target - head
         ca = snap(a, t0 + head)
         cb = snap(a, r1 / 100 - tail)
-        cb = skip_tick(a, cb, r1 / 100 - 0.15)
+        cb = skip_tick(a, cb, r1 / 100 - 0.15, p.get("tick_db", -32.0))
         if cb - ca > 0.15:
             drops.append((ca, cb, length, in_breath))
     return drops
