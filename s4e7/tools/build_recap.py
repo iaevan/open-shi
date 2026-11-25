@@ -159,7 +159,8 @@ def main():
     t4 = ch[4]["t0"]
     b.sticker(S[6]["m0"] + 0.3, S[6]["m1"] - 0.05, "\U0001F4DD", "A friend's list: <em>30 symptoms</em>", ROSE, w=980, size=34)
     t_least = at(words, "least", 8)
-    b.stat(S[7]["m0"] - 0.05, S[8]["m1"] - 0.05, "\U0001F4AF", "100+", "symptoms, to date", ROSE, INK[4], t_big=t_least - 0.4)
+    b.sticker(S[7]["m0"] - 0.05, t_least - 1.05, "\u2795", "Probably <em>70 more</em>", ROSE, w=900, size=40)
+    b.stat(t_least - 1.0, S[8]["m1"] - 0.05, "\U0001F4AF", "100+", "symptoms, to date", ROSE, INK[4], t_big=t_least - 0.6)
 
     # ---- 06 name it out loud
     t5 = ch[5]["t0"]
