@@ -65,12 +65,6 @@ EPISODE = {
         (r"\bDr\.? ?(?:Kudze|Kutze|Kudzi|Kutzi)\b", "Dr. Kudzai"),
         (r"\b(?:Kudze|Kutze|Kudzi|Kutzi)\b", "Kudzai"),
         (r"\bSwan [Ss]tudy\b", "SWAN study"),
-        (r"\bGail King\b", "Gayle King"),
-        (r"\bGPL\b", "GLP"),
-        (r"\bGLP ?1s?\b", "GLP-1"),
-        (r"\byou use a humidify\b", "you use a humidifier"),
-        (r"\bit's Andre,", "it's Andrea,"),
-        (r"\bentry into the monopoly\.", "entry into menopause."),
-        (r"\bIntimenopause than\b", "Into menopause than"),
+        (r"\bentry into the monopoly into menopause\b", "entry into menopause"),
     ],
 }
