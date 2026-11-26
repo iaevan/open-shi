@@ -207,8 +207,15 @@ def main():
     sfx.add(dur - CTA_LEN + 1.45, "pop_high", 0.22)
 
     punches = [(c["t0"] + 1.3, c["t0"] + 4.3, 1.06) for c in chapters[1:]]
+    bubble = []   # while the guest is on the big frame, the host's face rides on its bottom-right corner as a circle
+    for sg in segs:
+        if sg["frame"] == "guest":
+            if bubble and abs(bubble[-1][1] - sg["m0"]) < 0.05:
+                bubble[-1][1] = sg["m1"]
+            else:
+                bubble.append([sg["m0"], sg["m1"]])
     cfg = dict(dur=dur, montage_dur=montage_dur, chapters=chapters, segments=segs, words=words, groups=groups,
-               punches=punches, music_vol=1.0)
+               punches=punches, music_vol=1.0, bubble=bubble, bubble_name="ANDREA")
 
     write_backdrop(cfg, out)
     write_chapters(cfg, out)

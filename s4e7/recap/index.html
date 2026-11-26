@@ -43,6 +43,50 @@
         height: 563px;
         object-fit: cover;
       }
+      #bub {
+        position: absolute;
+        left: 862px;
+        top: 725px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        z-index: 6;
+        background: #1b0c18;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 6px #F6F3E9;
+        opacity: 0;
+      }
+      #bubcam {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      #bubcam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+      }
+      #bubtag {
+        position: absolute;
+        left: 50%;
+        bottom: -14px;
+        transform: translateX(-50%);
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 18px;
+        background: #5B134E;
+        color: #F6F3E9;
+        display: flex;
+        align-items: center;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -54,6 +98,14 @@
           <video id="v-montage" class="clip" src="assets/montage.mp4" playsinline data-has-audio="true"
             data-start="2.800" data-duration="104.810" data-track-index="1"></video>
         </div>
+      </div>
+
+      <div id="bub">
+        <div id="bubcam">
+          <video id="v-andrea" class="clip" src="assets/andrea.mp4" muted playsinline
+            data-start="2.800" data-duration="104.810" data-track-index="2"></video>
+        </div>
+        <div id="bubtag">ANDREA</div>
       </div>
 
       <div id="chapters" data-composition-id="chapters" data-composition-src="compositions/chapters.html" data-start="0.000" data-duration="114.810" data-track-index="15" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
@@ -69,6 +121,11 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.set("#cam", { scale: 1 }, 0);
+      tl.set("#bub", { opacity: 0 }, 0);
+      tl.fromTo("#bub", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 22.530);
+      tl.to("#bub", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }, 63.580);
+      tl.fromTo("#bub", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 68.160);
+      tl.to("#bub", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }, 102.920);
       tl.set("#cam", { scale: 1.06 }, 23.780);
       tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 26.780);
       tl.set("#cam", { scale: 1.06 }, 40.330);

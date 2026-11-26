@@ -23,6 +23,7 @@ The recording freezes Dr. Kudzai's picture for short stretches (about 9% of fram
 - **Voice:** the same chain as the Shorts (`tools/prepare_recap.py`), each segment gain-matched to −19 LUFS; master −14 LUFS.
 - **Music:** the 2-minute **ElevenLabs Music v2.5** instrumental made for the S4E6 recap (`s4e6/shorts/music/HOPE-recap-bg-elevenlabs-v2_5.mp3`), laid 18 LU under the conversation, ducked a few dB under speech and faded out over the call to action (`tools/recap_audio.py`).
 - **Look:** upright type, colour-flood chapters, one large speaker frame, callouts under it (`tools/build_recap.py`).
+- **Andrea's face:** while Dr. Kudzai is on the big frame, Andrea's live face rides on its bottom-right corner as a circle with an ANDREA tag (`recap/assets/andrea.mp4`, her tile cropped above the Zoom name label and cut frame-for-frame with the montage by `tools/prepare_recap.py`; `tools/recap_lib.py` shows it only on the guest's segments). When Andrea is the speaker (her introduction, the line at 1:03 and her sign-off) she is the big frame, so the circle is hidden.
 
 ## Rebuild and re-render
 

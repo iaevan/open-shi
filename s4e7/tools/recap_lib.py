@@ -1057,8 +1057,16 @@ def write_cta(cfg, out):
 
 # --------------------------------------------------------------------------- index.html
 
+BUB_D = 200   # the host's circle, riding on the speaker frame's bottom-right corner
+
+
 def write_index(cfg, out):
     dur = cfg["dur"]
+    bub_x, bub_y = CARD_X + CARD_W - BUB_D + 22, CARD_Y + CARD_H - BUB_D + 10
+    bubble_js = ["tl.set(\"#bub\", { opacity: 0 }, 0);"]
+    for a, b in cfg.get("bubble", []):      # (start, end) while the guest is on the big frame: the host's face pops in, and out again
+        bubble_js.append(f'tl.fromTo("#bub", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }}, {a + 0.05:.3f});')
+        bubble_js.append(f'tl.to("#bub", {{ opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }}, {b - 0.2:.3f});')
     # the speaker frame: one montage video (already cropped and cut), shown in a rounded card
     punches = []
     for t_in, t_out, scale in cfg.get("punches", []):
@@ -1117,6 +1125,50 @@ def write_index(cfg, out):
         height: __CH__px;
         object-fit: cover;
       }
+      #bub {
+        position: absolute;
+        left: __BX__px;
+        top: __BY__px;
+        width: __BD__px;
+        height: __BD__px;
+        border-radius: 50%;
+        z-index: 6;
+        background: #1b0c18;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 6px __CREAM__;
+        opacity: 0;
+      }
+      #bubcam {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      #bubcam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: __BD__px;
+        height: __BD__px;
+        object-fit: cover;
+      }
+      #bubtag {
+        position: absolute;
+        left: 50%;
+        bottom: -14px;
+        transform: translateX(-50%);
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 18px;
+        background: __PLUM__;
+        color: __CREAM__;
+        display: flex;
+        align-items: center;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -1128,6 +1180,14 @@ def write_index(cfg, out):
           <video id="v-montage" class="clip" src="assets/montage.mp4" playsinline data-has-audio="true"
             data-start="__FIRST__" data-duration="__MONTAGE__" data-track-index="1"></video>
         </div>
+      </div>
+
+      <div id="bub">
+        <div id="bubcam">
+          <video id="v-andrea" class="clip" src="assets/andrea.mp4" muted playsinline
+            data-start="__FIRST__" data-duration="__MONTAGE__" data-track-index="2"></video>
+        </div>
+        <div id="bubtag">__BUBNAME__</div>
       </div>
 
       __CHAPTERS__
@@ -1143,6 +1203,7 @@ def write_index(cfg, out):
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.set("#cam", { scale: 1 }, 0);
+      __BUBBLE__
       __PUNCHES__
       window.__timelines["main"] = tl;
     </script>
@@ -1156,5 +1217,6 @@ def write_index(cfg, out):
         CAPTIONS=host("captions", 0, dur, 7, kind="captions"),
         STING=host("sting", 0, STING, 9),
         CTA=host("cta", dur - CTA_LEN - 0.15, CTA_LEN + 0.15, 9),
+        BX=bub_x, BY=bub_y, BD=BUB_D, BUBNAME=cfg.get("bubble_name", "ANDREA"), BUBBLE="\n      ".join(bubble_js),
         PUNCHES="\n      ".join(punches))
     open(os.path.join(out, "index.html"), "w").write(page)

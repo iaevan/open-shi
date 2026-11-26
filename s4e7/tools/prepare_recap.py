@@ -72,8 +72,35 @@ def build(segments, out_dir):
     return offs
 
 
+# the host's face for the circle that rides on the speaker frame: a square of her tile, above the Zoom name label (tile 600x338, face near x 300)
+FACE = (155, 0, 290, 290)
+
+
+def build_face(segments, out_dir, host_tile=(26, 191)):
+    """recap/assets/andrea.mp4: the host's face, frame-for-frame on the montage's timeline. Segments where she is the speaker (the montage
+    already shows her) and the stream's host-alone stretches (no tile) are black; the recap only shows the circle while the guest is on the big frame."""
+    ep = episode_path()
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    for g0, g1, _ in segments:
+        cmd += ["-ss", f"{g0:.3f}", "-t", f"{g1 - g0:.3f}", "-i", ep]
+    parts, pins = [], ""
+    fx, fy, fw, fh = FACE
+    for i, (g0, g1, frame) in enumerate(segments):
+        vf = f"fps=30,crop={fw}:{fh}:{host_tile[0] + fx}:{host_tile[1] + fy},scale=320:320:flags=lanczos,unsharp=3:3:0.5,setsar=1,format=yuv420p"
+        if frame != "guest":
+            vf += ",drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill"
+        parts.append(f"[{i}:v]{vf}[v{i}]")
+        pins += f"[v{i}]"
+    graph = ";".join(parts) + f";{pins}concat=n={len(segments)}:v=1:a=0[vc]"
+    out = os.path.join(out_dir, "assets", "andrea.mp4")
+    cmd += ["-filter_complex", graph, "-map", "[vc]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "30", "-keyint_min", "30",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
+    subprocess.run(cmd, check=True)
+
+
 if __name__ == "__main__":
     from segdefs import snapped  # [(g0, g1, framing, chapter_index)]
+    build_face([(a, b, f) for a, b, f, _ in snapped()], os.path.join(ROOT, "recap"))
     offs = build([(a, b, f) for a, b, f, _ in snapped()], os.path.join(ROOT, "recap"))
     json.dump(offs, open(os.path.join(ROOT, "recap", "segments.json"), "w"))
     print("montage", round(offs[-1][1], 2), "s;", "gains", [o[2] for o in offs])
