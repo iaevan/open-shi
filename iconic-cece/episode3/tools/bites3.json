@@ -1,0 +1,6 @@
+{
+ "B_name": ["V1a", 8.1, 9.3, "Marla Gibbs on changing her name", null],
+ "B_ua":   ["V12", 59.3, 11.3, "Marla Gibbs on keeping her job at United Airlines", null],
+ "B_227":  ["V11", 852.2, 11.7, "Marla Gibbs on producing 227", null],
+ "B_late": ["V2", 1906.3, 14.0, "Marla Gibbs: 'it's never too late'", ["crop=480:264:0:48", "eq=gamma=1.35:contrast=1.12", "hqdn3d=2:2:5:5"]]
+}

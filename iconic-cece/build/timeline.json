@@ -1,0 +1,2034 @@
+{
+ "fps": 30,
+ "duration": 747.2401250000001,
+ "segments": [
+  {
+   "id": "b01",
+   "t0": 1.6,
+   "dur": 15.72575
+  },
+  {
+   "id": "b02",
+   "t0": 18.02575,
+   "dur": 5.06775
+  },
+  {
+   "id": "b03",
+   "t0": 23.6935,
+   "dur": 20.42775
+  },
+  {
+   "id": "b04",
+   "t0": 44.62125,
+   "dur": 6.0343125
+  },
+  {
+   "id": "b05",
+   "t0": 51.2555625,
+   "dur": 14.106125
+  },
+  {
+   "id": "b06",
+   "t0": 77.3616875,
+   "dur": 7.810625
+  },
+  {
+   "id": "b07",
+   "t0": 85.6723125,
+   "dur": 15.490625
+  },
+  {
+   "id": "b08",
+   "t0": 101.6629375,
+   "dur": 18.28575
+  },
+  {
+   "id": "b09",
+   "t0": 120.4486875,
+   "dur": 13.4008125
+  },
+  {
+   "id": "b10",
+   "t0": 140.8495,
+   "dur": 24.450625
+  },
+  {
+   "id": "b11",
+   "t0": 165.800125,
+   "dur": 17.4759375
+  },
+  {
+   "id": "b12",
+   "t0": 188.87606250000002,
+   "dur": 12.4343125
+  },
+  {
+   "id": "b13",
+   "t0": 201.81037500000002,
+   "dur": 15.8824375
+  },
+  {
+   "id": "b14",
+   "t0": 218.19281250000003,
+   "dur": 23.7975625
+  },
+  {
+   "id": "b15",
+   "t0": 242.49037500000003,
+   "dur": 17.946125
+  },
+  {
+   "id": "b16",
+   "t0": 260.9365,
+   "dur": 10.370625
+  },
+  {
+   "id": "b17",
+   "t0": 271.80712500000004,
+   "dur": 21.890625
+  },
+  {
+   "id": "b18",
+   "t0": 294.19775000000004,
+   "dur": 8.751
+  },
+  {
+   "id": "b19",
+   "t0": 303.44875,
+   "dur": 10.109375
+  },
+  {
+   "id": "b20",
+   "t0": 330.458125,
+   "dur": 26.0440625
+  },
+  {
+   "id": "b21",
+   "t0": 362.1021875,
+   "dur": 6.9224375
+  },
+  {
+   "id": "b22",
+   "t0": 369.524625,
+   "dur": 14.6808125
+  },
+  {
+   "id": "b23",
+   "t0": 398.90543750000006,
+   "dur": 20.1143125
+  },
+  {
+   "id": "b24",
+   "t0": 419.51975000000004,
+   "dur": 16.0391875
+  },
+  {
+   "id": "b25",
+   "t0": 436.05893750000007,
+   "dur": 17.3975625
+  },
+  {
+   "id": "b26",
+   "t0": 459.0565000000001,
+   "dur": 13.949375
+  },
+  {
+   "id": "b27",
+   "t0": 473.50587500000006,
+   "dur": 20.610625
+  },
+  {
+   "id": "b28",
+   "t0": 494.6165000000001,
+   "dur": 21.0808125
+  },
+  {
+   "id": "b29",
+   "t0": 516.1973125000001,
+   "dur": 13.087375
+  },
+  {
+   "id": "b30",
+   "t0": 529.7846875,
+   "dur": 14.9159375
+  },
+  {
+   "id": "b31",
+   "t0": 545.2006250000001,
+   "dur": 16.770625
+  },
+  {
+   "id": "b32",
+   "t0": 574.8212500000001,
+   "dur": 23.5624375
+  },
+  {
+   "id": "b33",
+   "t0": 598.8836875000001,
+   "dur": 21.2375625
+  },
+  {
+   "id": "b34",
+   "t0": 622.02125,
+   "dur": 3.2391875
+  },
+  {
+   "id": "b35",
+   "t0": 626.1604375000001,
+   "dur": 16.58775
+  },
+  {
+   "id": "b36",
+   "t0": 643.2481875000001,
+   "dur": 16.849
+  },
+  {
+   "id": "b37",
+   "t0": 660.5971875000001,
+   "dur": 11.650625
+  },
+  {
+   "id": "b38",
+   "t0": 673.0478125000001,
+   "dur": 17.6326875
+  },
+  {
+   "id": "b39",
+   "t0": 691.2805000000001,
+   "dur": 24.9208125
+  },
+  {
+   "id": "b40",
+   "t0": 717.0013125,
+   "dur": 8.6726875
+  },
+  {
+   "id": "b41",
+   "t0": 726.3740000000001,
+   "dur": 3.866125
+  }
+ ],
+ "shots": [
+  {
+   "kind": "clip",
+   "ref": 3,
+   "speed": 0.55,
+   "zoom": "in",
+   "t0": 1.6,
+   "t1": 8.639999961853027,
+   "beat": "b01"
+  },
+  {
+   "kind": "clip",
+   "ref": 30,
+   "at": "a church pew",
+   "zoom": "in",
+   "t0": 8.639999961853027,
+   "t1": 11.6,
+   "beat": "b01"
+  },
+  {
+   "kind": "clip",
+   "ref": 5,
+   "at": "a long drive home",
+   "t0": 11.6,
+   "t1": 13.679999923706054,
+   "beat": "b01"
+  },
+  {
+   "kind": "clip",
+   "ref": 7,
+   "at": "a season",
+   "speed": 0.7,
+   "t0": 13.679999923706054,
+   "t1": 15.6,
+   "beat": "b01"
+  },
+  {
+   "kind": "clip",
+   "ref": 57,
+   "at": "steady to hold",
+   "zoom": "in",
+   "t0": 15.6,
+   "t1": 18.02575,
+   "beat": "b01"
+  },
+  {
+   "kind": "clip",
+   "ref": 22,
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "GOSPEL ARTIST \u00b7 18 GRAMMY AWARDS",
+     "title": "CeCe Winans",
+     "sub": null,
+     "at": "cece winans",
+     "dur": 3.4
+    }
+   ],
+   "t0": 18.02575,
+   "t1": 23.6935,
+   "beat": "b02"
+  },
+  {
+   "kind": "clip",
+   "ref": 10,
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "NPR TINY DESK",
+     "title": "June 13, 2025",
+     "sub": null,
+     "at": "in june",
+     "dur": 4.5
+    }
+   ],
+   "t0": 23.6935,
+   "t1": 32.17349954223633,
+   "beat": "b03"
+  },
+  {
+   "kind": "clip",
+   "ref": 11,
+   "at": "no arena",
+   "t0": 32.17349954223633,
+   "t1": 36.97349973297119,
+   "beat": "b03"
+  },
+  {
+   "kind": "clip",
+   "ref": 127,
+   "at": "just",
+   "t0": 36.97349973297119,
+   "t1": 44.62125,
+   "beat": "b03"
+  },
+  {
+   "kind": "clip",
+   "ref": 64,
+   "zoom": "out",
+   "t0": 44.62125,
+   "t1": 51.2555625,
+   "beat": "b04"
+  },
+  {
+   "kind": "clip",
+   "ref": 96,
+   "zoom": "in",
+   "t0": 51.2555625,
+   "t1": 55.17556233787537,
+   "beat": "b05"
+  },
+  {
+   "kind": "clip",
+   "ref": 20,
+   "at": "it is the story",
+   "t0": 55.17556233787537,
+   "t1": 61.2555625,
+   "beat": "b05"
+  },
+  {
+   "kind": "img",
+   "ref": "f51d30aa.jpg",
+   "at": "this is cece",
+   "mode": "fill",
+   "zoom": "in",
+   "t0": 61.2555625,
+   "t1": 66.26168750000001,
+   "beat": "b05"
+  },
+  {
+   "kind": "card",
+   "ref": "title",
+   "t0": 66.26168750000001,
+   "t1": 72.76168750000001,
+   "cut": false
+  },
+  {
+   "kind": "card",
+   "ref": "c1",
+   "t0": 72.76168750000001,
+   "t1": 77.3616875,
+   "cut": false
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3810.JPG",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "DETROIT, MICHIGAN",
+     "title": null,
+     "sub": null,
+     "at": "there was detroit",
+     "dur": 4.0
+    }
+   ],
+   "t0": 77.3616875,
+   "t1": 85.6723125,
+   "beat": "b06"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3811.JPG",
+   "mode": "fit",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "BORN OCTOBER 8, 1964",
+     "title": "Priscilla Marie Winans",
+     "sub": null,
+     "at": "her name",
+     "dur": 4.8
+    }
+   ],
+   "t0": 85.6723125,
+   "t1": 96.15231204223633,
+   "beat": "b07"
+  },
+  {
+   "kind": "still",
+   "ref": "mompop",
+   "at": "known to a generation",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "DAVID & DELORES WINANS",
+     "title": "\u201cPop\u201d and \u201cMom\u201d Winans",
+     "sub": null,
+     "at": "known to a generation",
+     "dur": 4.2
+    }
+   ],
+   "t0": 96.15231204223633,
+   "t1": 101.6629375,
+   "beat": "b07"
+  },
+  {
+   "kind": "clip",
+   "ref": 135,
+   "t0": 101.6629375,
+   "t1": 111.6629375,
+   "beat": "b08"
+  },
+  {
+   "kind": "clip",
+   "ref": 137,
+   "at": "church was where",
+   "t0": 111.6629375,
+   "t1": 114.94293723297119,
+   "beat": "b08"
+  },
+  {
+   "kind": "clip",
+   "ref": 107,
+   "at": "singing was how",
+   "t0": 114.94293723297119,
+   "t1": 120.4486875,
+   "beat": "b08"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3796.JPG",
+   "zoom": "in",
+   "t0": 120.4486875,
+   "t1": 125.96868748092652,
+   "beat": "b09"
+  },
+  {
+   "kind": "clip",
+   "ref": 55,
+   "at": "a little girl",
+   "t0": 125.96868748092652,
+   "t1": 134.1995,
+   "beat": "b09"
+  },
+  {
+   "kind": "clip",
+   "ref": 25,
+   "t0": 134.1995,
+   "t1": 140.3495,
+   "beat": "sb1",
+   "sb": {
+    "src": [
+     82.75,
+     88.9
+    ]
+   },
+   "cut": true,
+   "native_audio": true
+  },
+  {
+   "kind": "still",
+   "ref": "brothers_bw",
+   "zoom": "in",
+   "t0": 140.8495,
+   "t1": 151.5694993133545,
+   "beat": "b10"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3806.JPG",
+   "at": "and her brother",
+   "zoom": "in",
+   "t0": 151.5694993133545,
+   "t1": 158.20949870300294,
+   "beat": "b10"
+  },
+  {
+   "kind": "still",
+   "ref": "bebece_modern",
+   "at": "in that house",
+   "mode": "fill",
+   "zoom": "in",
+   "t0": 158.20949870300294,
+   "t1": 162.5295003051758,
+   "beat": "b10"
+  },
+  {
+   "kind": "still",
+   "ref": "family_award_full",
+   "at": "it was something",
+   "zoom": "in",
+   "t0": 162.5295003051758,
+   "t1": 165.800125,
+   "beat": "b10"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3810.JPG",
+   "zoom": "out",
+   "t0": 165.800125,
+   "t1": 173.0801247329712,
+   "beat": "b11"
+  },
+  {
+   "kind": "clip",
+   "ref": 99,
+   "at": "the stages got bigger",
+   "t0": 173.0801247329712,
+   "t1": 174.84012496185304,
+   "beat": "b11"
+  },
+  {
+   "kind": "clip",
+   "ref": 36,
+   "at": "the audiences got bigger",
+   "t0": 174.84012496185304,
+   "t1": 176.76012503814698,
+   "beat": "b11"
+  },
+  {
+   "kind": "clip",
+   "ref": 134,
+   "at": "but the foundation",
+   "t0": 176.76012503814698,
+   "t1": 184.27606250000002,
+   "beat": "b11"
+  },
+  {
+   "kind": "card",
+   "ref": "c2",
+   "t0": 184.27606250000002,
+   "t1": 188.87606250000002,
+   "cut": false
+  },
+  {
+   "kind": "clip",
+   "ref": 43,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "THE PTL CLUB \u00b7 CHARLOTTE, NORTH CAROLINA",
+     "title": "1981",
+     "sub": null,
+     "at": "in",
+     "dur": 4.8
+    }
+   ],
+   "t0": 188.87606250000002,
+   "t1": 194.6360622520447,
+   "beat": "b12"
+  },
+  {
+   "kind": "clip",
+   "ref": 41,
+   "at": "to sing on",
+   "t0": 194.6360622520447,
+   "t1": 201.81037500000002,
+   "beat": "b12"
+  },
+  {
+   "kind": "clip",
+   "ref": 45,
+   "t0": 201.81037500000002,
+   "t1": 209.81037500000002,
+   "beat": "b13"
+  },
+  {
+   "kind": "clip",
+   "ref": 47,
+   "at": "the response was",
+   "t0": 209.81037500000002,
+   "t1": 213.89037492370608,
+   "beat": "b13"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3797.JPG",
+   "at": "two voices",
+   "t0": 213.89037492370608,
+   "t1": 218.19281250000003,
+   "beat": "b13"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3805.JPG",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1984",
+     "title": "Lord Lift Us Up",
+     "sub": null,
+     "at": "came their first",
+     "dur": 3.6
+    }
+   ],
+   "t0": 218.19281250000003,
+   "t1": 223.23281246185306,
+   "beat": "b14"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3812.JPG",
+   "at": "then",
+   "mode": "fill",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1987",
+     "title": "BeBe & CeCe Winans \u00b7 \u201cI.O.U. Me\u201d",
+     "sub": null,
+     "at": "then",
+     "dur": 4.2
+    }
+   ],
+   "t0": 223.23281246185306,
+   "t1": 232.91281181335452,
+   "beat": "b14"
+  },
+  {
+   "kind": "clip",
+   "ref": 44,
+   "at": "heaven followed",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1988",
+     "title": "Heaven",
+     "sub": null,
+     "at": "heaven followed",
+     "dur": 3.0
+    }
+   ],
+   "t0": 232.91281181335452,
+   "t1": 237.1528115844727,
+   "beat": "b14"
+  },
+  {
+   "kind": "clip",
+   "ref": 29,
+   "at": "different lifestyles",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1991 \u00b7 GRAMMY WINNER",
+     "title": "Different Lifestyles",
+     "sub": null,
+     "at": "different lifestyles",
+     "dur": 4.6
+    }
+   ],
+   "t0": 237.1528115844727,
+   "t1": 242.49037500000003,
+   "beat": "b14"
+  },
+  {
+   "kind": "clip",
+   "ref": 33,
+   "t0": 242.49037500000003,
+   "t1": 246.81037469482425,
+   "beat": "b15"
+  },
+  {
+   "kind": "clip",
+   "ref": 34,
+   "at": "they were among",
+   "t0": 246.81037469482425,
+   "t1": 253.93037458038333,
+   "beat": "b15"
+  },
+  {
+   "kind": "clip",
+   "ref": 40,
+   "at": "and r and b",
+   "t0": 253.93037458038333,
+   "t1": 260.9365,
+   "beat": "b15"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3797.JPG",
+   "zoom": "out",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1995",
+     "title": "A new chapter",
+     "sub": null,
+     "at": "in",
+     "dur": 3.6
+    }
+   ],
+   "t0": 260.9365,
+   "t1": 267.5764998664856,
+   "beat": "b16"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3804.JPG",
+   "at": "and cece stepped",
+   "mode": "fill",
+   "zoom": "in",
+   "t0": 267.5764998664856,
+   "t1": 271.80712500000004,
+   "beat": "b16"
+  },
+  {
+   "kind": "still",
+   "ref": "aihp",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1995 \u00b7 GRAMMY WINNER",
+     "title": "Alone in His Presence",
+     "sub": null,
+     "at": "her solo debut",
+     "dur": 4.8
+    }
+   ],
+   "t0": 271.80712500000004,
+   "t1": 279.08712473297123,
+   "beat": "b17"
+  },
+  {
+   "kind": "clip",
+   "ref": 50,
+   "at": "after years",
+   "t0": 279.08712473297123,
+   "t1": 289.16712370300297,
+   "beat": "b17"
+  },
+  {
+   "kind": "clip",
+   "ref": 56,
+   "at": "it won a grammy",
+   "t0": 289.16712370300297,
+   "t1": 294.19775000000004,
+   "beat": "b17"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3798.JPG",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "WITH WHITNEY HOUSTON",
+     "title": "\u201cCount On Me\u201d",
+     "sub": null,
+     "at": "soon after",
+     "dur": 4.8
+    }
+   ],
+   "t0": 294.19775000000004,
+   "t1": 303.44875,
+   "beat": "b18"
+  },
+  {
+   "kind": "still",
+   "ref": "alabaster",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1999 \u00b7 PURESPRINGS GOSPEL",
+     "title": "Alabaster Box",
+     "sub": null,
+     "at": "in",
+     "dur": 4.4
+    }
+   ],
+   "t0": 303.44875,
+   "t1": 313.90812500000004,
+   "beat": "b19"
+  },
+  {
+   "kind": "clip",
+   "ref": 59,
+   "t0": 313.90812500000004,
+   "t1": 329.958125,
+   "beat": "sb2",
+   "sb": {
+    "src": [
+     297.35,
+     313.4
+    ]
+   },
+   "cut": true,
+   "native_audio": true
+  },
+  {
+   "kind": "clip",
+   "ref": 61,
+   "t0": 330.458125,
+   "t1": 338.458125,
+   "beat": "b20"
+  },
+  {
+   "kind": "clip",
+   "ref": 60,
+   "at": "she stayed grounded",
+   "t0": 338.458125,
+   "t1": 350.9381245422363,
+   "beat": "b20"
+  },
+  {
+   "kind": "clip",
+   "ref": 65,
+   "at": "sometimes becoming is simply",
+   "t0": 350.9381245422363,
+   "t1": 357.5021875,
+   "beat": "b20"
+  },
+  {
+   "kind": "card",
+   "ref": "c3",
+   "t0": 357.5021875,
+   "t1": 362.1021875,
+   "cut": false
+  },
+  {
+   "kind": "clip",
+   "ref": 100,
+   "zoom": "in",
+   "t0": 362.1021875,
+   "t1": 369.524625,
+   "beat": "b21"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3803.JPG",
+   "mode": "fit",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "1984",
+     "title": "Married Alvin Love II",
+     "sub": null,
+     "at": "she married",
+     "dur": 4.0
+    }
+   ],
+   "t0": 369.524625,
+   "t1": 373.7646247711182,
+   "beat": "b22"
+  },
+  {
+   "kind": "clip",
+   "ref": 70,
+   "at": "together they raised",
+   "t0": 373.7646247711182,
+   "t1": 378.56462496185304,
+   "beat": "b22"
+  },
+  {
+   "kind": "clip",
+   "ref": 73,
+   "at": "and in recent years",
+   "t0": 378.56462496185304,
+   "t1": 384.55543750000004,
+   "beat": "b22"
+  },
+  {
+   "kind": "clip",
+   "ref": 71,
+   "t0": 384.55543750000004,
+   "t1": 398.40543750000006,
+   "beat": "sb3",
+   "sb": {
+    "src": [
+     399.4,
+     413.25
+    ]
+   },
+   "cut": true,
+   "native_audio": true
+  },
+  {
+   "kind": "clip",
+   "ref": 85,
+   "t0": 398.90543750000006,
+   "t1": 404.50543740463263,
+   "beat": "b23"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3807.webp",
+   "at": "she and alvin",
+   "mode": "fill",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2012",
+     "title": "Founding pastors \u00b7 Nashville Life Church",
+     "sub": null,
+     "at": "she and alvin",
+     "dur": 4.6
+    }
+   ],
+   "t0": 404.50543740463263,
+   "t1": 408.90543750000006,
+   "beat": "b23"
+  },
+  {
+   "kind": "clip",
+   "ref": 81,
+   "at": "cece has spoken",
+   "t0": 408.90543750000006,
+   "t1": 413.3854370422364,
+   "beat": "b23"
+  },
+  {
+   "kind": "clip",
+   "ref": 76,
+   "at": "to pour herself",
+   "t0": 413.3854370422364,
+   "t1": 415.8654365844727,
+   "beat": "b23"
+  },
+  {
+   "kind": "clip",
+   "ref": 82,
+   "at": "today their son",
+   "t0": 415.8654365844727,
+   "t1": 419.51975000000004,
+   "beat": "b23"
+  },
+  {
+   "kind": "clip",
+   "ref": 117,
+   "t0": 419.51975000000004,
+   "t1": 428.39975011444096,
+   "beat": "b24"
+  },
+  {
+   "kind": "clip",
+   "ref": 86,
+   "at": "but sometimes what's next",
+   "t0": 428.39975011444096,
+   "t1": 436.05893750000007,
+   "beat": "b24"
+  },
+  {
+   "kind": "clip",
+   "ref": 69,
+   "t0": 436.05893750000007,
+   "t1": 444.85893769073493,
+   "beat": "b25"
+  },
+  {
+   "kind": "clip",
+   "ref": 94,
+   "at": "but there are seasons",
+   "t0": 444.85893769073493,
+   "t1": 448.61893696594245,
+   "beat": "b25"
+  },
+  {
+   "kind": "clip",
+   "ref": 87,
+   "at": "sometimes becoming means",
+   "t0": 448.61893696594245,
+   "t1": 454.45650000000006,
+   "beat": "b25"
+  },
+  {
+   "kind": "card",
+   "ref": "c4",
+   "t0": 454.45650000000006,
+   "t1": 459.0565000000001,
+   "cut": false
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3801.JPG",
+   "mode": "fill",
+   "zoom": "in",
+   "bignum": {
+    "at": "turned forty",
+    "big": "40",
+    "small": "CeCe turned forty in 2004",
+    "dur": 4.6
+   },
+   "t0": 459.0565000000001,
+   "t1": 468.8165002288819,
+   "beat": "b26"
+  },
+  {
+   "kind": "clip",
+   "ref": 129,
+   "at": "what came next",
+   "t0": 468.8165002288819,
+   "t1": 473.50587500000006,
+   "beat": "b26"
+  },
+  {
+   "kind": "clip",
+   "ref": 112,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2009",
+     "title": "Still \u00b7 Two Grammys",
+     "sub": null,
+     "at": "in",
+     "dur": 4.4
+    }
+   ],
+   "t0": 473.50587500000006,
+   "t1": 486.46587503814703,
+   "beat": "b27"
+  },
+  {
+   "kind": "clip",
+   "ref": 133,
+   "at": "she sat beside",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2012\u20132014",
+     "title": "Sunday Best \u00b7 Judge",
+     "sub": null,
+     "at": "she sat beside",
+     "dur": 4.2
+    }
+   ],
+   "t0": 486.46587503814703,
+   "t1": 490.1458743896485,
+   "beat": "b27"
+  },
+  {
+   "kind": "clip",
+   "ref": 139,
+   "at": "helping a new",
+   "t0": 490.1458743896485,
+   "t1": 494.6165000000001,
+   "beat": "b27"
+  },
+  {
+   "kind": "clip",
+   "ref": 89,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2017",
+     "title": "Let Them Fall in Love \u00b7 Two Grammys",
+     "sub": null,
+     "at": "let them fall",
+     "dur": 4.4
+    }
+   ],
+   "t0": 494.6165000000001,
+   "t1": 499.6564999618531,
+   "beat": "b28"
+  },
+  {
+   "kind": "still",
+   "ref": "believe",
+   "at": "and in",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2021",
+     "title": "Believe for It \u00b7 Three Grammys",
+     "sub": null,
+     "at": "and in",
+     "dur": 4.4
+    }
+   ],
+   "t0": 499.6564999618531,
+   "t1": 507.8964997329713,
+   "beat": "b28"
+  },
+  {
+   "kind": "montage",
+   "at": "keep hoping",
+   "refs": [
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
+   ],
+   "t0": 507.8964997329713,
+   "t1": 516.1973125000001,
+   "beat": "b28"
+  },
+  {
+   "kind": "clip",
+   "ref": 146,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "LIVE RECORDING",
+     "title": "Goodness of God",
+     "sub": null,
+     "at": "her live recording",
+     "dur": 4.4
+    }
+   ],
+   "t0": 516.1973125000001,
+   "t1": 524.1173120994569,
+   "beat": "b29"
+  },
+  {
+   "kind": "clip",
+   "ref": 148,
+   "at": "this was not nostalgia",
+   "t0": 524.1173120994569,
+   "t1": 529.7846875,
+   "beat": "b29"
+  },
+  {
+   "kind": "clip",
+   "ref": 136,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "2024",
+     "title": "More Than This \u00b7 No. 1, Top Gospel Albums",
+     "sub": null,
+     "at": "in",
+     "dur": 4.8
+    }
+   ],
+   "t0": 529.7846875,
+   "t1": 533.5446874904633,
+   "beat": "b30"
+  },
+  {
+   "kind": "clip",
+   "ref": 131,
+   "at": "it went to number",
+   "t0": 533.5446874904633,
+   "t1": 537.3046874809265,
+   "beat": "b30"
+  },
+  {
+   "kind": "clip",
+   "ref": 101,
+   "at": "and at the grammys",
+   "t0": 537.3046874809265,
+   "t1": 541.6246876525879,
+   "beat": "b30"
+  },
+  {
+   "kind": "clip",
+   "ref": 102,
+   "at": "along with",
+   "t0": 541.6246876525879,
+   "t1": 543.4646868515015,
+   "beat": "b30"
+  },
+  {
+   "kind": "clip",
+   "ref": 143,
+   "at": "that's my king",
+   "t0": 543.4646868515015,
+   "t1": 545.2006250000001,
+   "beat": "b30"
+  },
+  {
+   "kind": "clip",
+   "ref": 19,
+   "t0": 545.2006250000001,
+   "t1": 552.8006249046326,
+   "beat": "b31"
+  },
+  {
+   "kind": "clip",
+   "ref": 108,
+   "at": "for come jesus come",
+   "t0": 552.8006249046326,
+   "t1": 557.9206243133546,
+   "beat": "b31"
+  },
+  {
+   "kind": "clip",
+   "ref": 96,
+   "at": "more grammys",
+   "zoom": "in",
+   "bignum": {
+    "at": "more grammys",
+    "big": "18",
+    "small": "GRAMMY AWARDS",
+    "sub": "More than any other woman in gospel music history",
+    "dur": 5.2
+   },
+   "t0": 557.9206243133546,
+   "t1": 562.3212500000001,
+   "beat": "b31"
+  },
+  {
+   "kind": "clip",
+   "ref": 66,
+   "t0": 562.3212500000001,
+   "t1": 574.3212500000001,
+   "beat": "sb4",
+   "sb": {
+    "src": [
+     372.0,
+     384.0
+    ]
+   },
+   "cut": true,
+   "native_audio": true
+  },
+  {
+   "kind": "clip",
+   "ref": 107,
+   "t0": 574.8212500000001,
+   "t1": 579.8612499618531,
+   "beat": "b32"
+  },
+  {
+   "kind": "clip",
+   "ref": 99,
+   "at": "perhaps",
+   "t0": 579.8612499618531,
+   "t1": 583.4612493896485,
+   "beat": "b32"
+  },
+  {
+   "kind": "still",
+   "ref": "ama",
+   "at": "cece has lived",
+   "zoom": "in",
+   "t0": 583.4612493896485,
+   "t1": 590.2612495803834,
+   "beat": "b32"
+  },
+  {
+   "kind": "clip",
+   "ref": 152,
+   "at": "through all of it",
+   "t0": 590.2612495803834,
+   "t1": 598.8836875000001,
+   "beat": "b32"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3796.JPG",
+   "at": "a daughter",
+   "zoom": "in",
+   "t0": 598.8836875000001,
+   "t1": 601.9236874618531,
+   "beat": "b33"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3797.JPG",
+   "at": "a sister",
+   "t0": 601.9236874618531,
+   "t1": 604.803687576294,
+   "beat": "b33"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3804.JPG",
+   "at": "a solo artist",
+   "mode": "fill",
+   "t0": 604.803687576294,
+   "t1": 606.2436871566773,
+   "beat": "b33"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3803.JPG",
+   "at": "a wife",
+   "mode": "fit",
+   "t0": 606.2436871566773,
+   "t1": 608.1636872329713,
+   "beat": "b33"
+  },
+  {
+   "kind": "clip",
+   "ref": 73,
+   "at": "a grandmother",
+   "t0": 608.1636872329713,
+   "t1": 609.3636870422364,
+   "beat": "b33"
+  },
+  {
+   "kind": "clip",
+   "ref": 82,
+   "at": "a pastor",
+   "t0": 609.3636870422364,
+   "t1": 610.4036870040894,
+   "beat": "b33"
+  },
+  {
+   "kind": "clip",
+   "ref": 117,
+   "at": "a mentor",
+   "t0": 610.4036870040894,
+   "t1": 611.6036868133546,
+   "beat": "b33"
+  },
+  {
+   "kind": "clip",
+   "ref": 11,
+   "at": "and a woman still",
+   "t0": 611.6036868133546,
+   "t1": 614.4836869277955,
+   "beat": "b33"
+  },
+  {
+   "kind": "clip",
+   "ref": 127,
+   "at": "the world may know",
+   "t0": 614.4836869277955,
+   "t1": 616.8836875000001,
+   "beat": "b33"
+  },
+  {
+   "kind": "img",
+   "ref": "f51d30aa.jpg",
+   "at": "we wanted to meet",
+   "mode": "fill",
+   "zoom": "in",
+   "t0": 616.8836875000001,
+   "t1": 621.22125,
+   "beat": "b33"
+  },
+  {
+   "kind": "card",
+   "ref": "hope",
+   "t0": 621.22125,
+   "t1": 626.1604375000001,
+   "cut": false
+  },
+  {
+   "kind": "img",
+   "ref": "bc78ffd0.jpg",
+   "mode": "cover_archive",
+   "zoom": "in",
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "HOPE \u00b7 2006",
+     "title": null,
+     "sub": null,
+     "at": "in",
+     "dur": 4.0
+    }
+   ],
+   "quotes": [
+    {
+     "at": "faith love and virtue",
+     "text": "faith, love, and virtue for the modern Christian woman",
+     "dur": 4.6
+    },
+    {
+     "at": "signs of hope",
+     "text": "Signs of Hope",
+     "dur": 2.2,
+     "big": true
+    }
+   ],
+   "t0": 626.1604375000001,
+   "t1": 643.2481875000001,
+   "beat": "b35"
+  },
+  {
+   "kind": "reveal",
+   "t0": 643.2481875000001,
+   "t1": 660.5971875000001,
+   "beat": "b36",
+   "cues": {
+    "slide": 647.0081874904633,
+    "text": 655.4881872711182,
+    "labels": 648.6081874904634
+   }
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3427.JPG",
+   "mode": "cover_archive",
+   "zoom": "in",
+   "t0": 660.5971875000001,
+   "t1": 666.4371871757509,
+   "beat": "b37"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3800.JPG",
+   "at": "the legendary voice",
+   "mode": "fit",
+   "zoom": "in",
+   "cx": 0.3,
+   "tags": [
+    {
+     "kind": "tag",
+     "kicker": "FALL 2026 \u00b7 20TH ANNIVERSARY ISSUE",
+     "title": "HOPE",
+     "sub": null,
+     "at": "the legendary voice",
+     "dur": 5.0
+    }
+   ],
+   "t0": 666.4371871757509,
+   "t1": 673.0478125000001,
+   "beat": "b37"
+  },
+  {
+   "kind": "clip",
+   "ref": 148,
+   "t0": 673.0478125000001,
+   "t1": 675.6078124427796,
+   "beat": "b38"
+  },
+  {
+   "kind": "clip",
+   "ref": 36,
+   "at": "we often talk",
+   "t0": 675.6078124427796,
+   "t1": 678.967812576294,
+   "beat": "b38"
+  },
+  {
+   "kind": "clip",
+   "ref": 57,
+   "at": "cece's life",
+   "zoom": "in",
+   "t0": 678.967812576294,
+   "t1": 682.4078121566773,
+   "beat": "b38"
+  },
+  {
+   "kind": "clip",
+   "ref": 146,
+   "at": "legacy is something",
+   "t0": 682.4078121566773,
+   "t1": 691.2805000000001,
+   "beat": "b38"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3796.JPG",
+   "zoom": "in",
+   "t0": 691.2805000000001,
+   "t1": 694.720499818802,
+   "beat": "b39"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3810.JPG",
+   "at": "could not have known",
+   "t0": 694.720499818802,
+   "t1": 698.8004999809266,
+   "beat": "b39"
+  },
+  {
+   "kind": "clip",
+   "ref": 96,
+   "at": "every stage",
+   "t0": 698.8004999809266,
+   "t1": 700.160500114441,
+   "beat": "b39"
+  },
+  {
+   "kind": "clip",
+   "ref": 86,
+   "at": "every recording",
+   "t0": 700.160500114441,
+   "t1": 701.7604995422364,
+   "beat": "b39"
+  },
+  {
+   "kind": "clip",
+   "ref": 126,
+   "at": "every person",
+   "t0": 701.7604995422364,
+   "t1": 706.8804994277955,
+   "beat": "b39"
+  },
+  {
+   "kind": "clip",
+   "ref": 127,
+   "at": "but all these years",
+   "t0": 706.8804994277955,
+   "t1": 714.9605003051759,
+   "beat": "b39"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3800.JPG",
+   "at": "still becoming",
+   "mode": "fit",
+   "zoom": "in",
+   "t0": 714.9605003051759,
+   "t1": 717.0013125,
+   "beat": "b39"
+  },
+  {
+   "kind": "img",
+   "ref": "IMG_3801.JPG",
+   "mode": "fill",
+   "zoom": "in",
+   "quote_big": "A woman\u2019s age doesn\u2019t make her story less relevant.\nIt makes her story richer.",
+   "t0": 717.0013125,
+   "t1": 726.3740000000001,
+   "beat": "b40"
+  },
+  {
+   "kind": "card",
+   "ref": "triplet",
+   "t0": 726.3740000000001,
+   "t1": 731.1401250000001,
+   "cut": false,
+   "lines": [
+    {
+     "text": "HER LIFE.",
+     "t": 726.5339999964239
+    },
+    {
+     "text": "HER IMPACT.",
+     "t": 727.7340000143053
+    },
+    {
+     "text": "HER STORY.",
+     "t": 729.1739999523164
+    }
+   ],
+   "beat": "b41"
+  },
+  {
+   "kind": "card",
+   "ref": "endtitle",
+   "t0": 731.1401250000001,
+   "t1": 738.1401250000001,
+   "cut": false
+  },
+  {
+   "kind": "card",
+   "ref": "credits",
+   "t0": 738.1401250000001,
+   "t1": 745.6401250000001,
+   "cut": false
+  }
+ ],
+ "overlays": [
+  {
+   "kind": "tag",
+   "t0": 19.945749957084654,
+   "t1": 23.345749957084653,
+   "kicker": "GOSPEL ARTIST \u00b7 18 GRAMMY AWARDS",
+   "title": "CeCe Winans",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 23.6935,
+   "t1": 28.1935,
+   "kicker": "NPR TINY DESK",
+   "title": "June 13, 2025",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 83.92168744277954,
+   "t1": 85.8723125,
+   "kicker": "DETROIT, MICHIGAN",
+   "title": null,
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 85.6723125,
+   "t1": 90.4723125,
+   "kicker": "BORN OCTOBER 8, 1964",
+   "title": "Priscilla Marie Winans",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 96.15231204223633,
+   "t1": 100.35231204223633,
+   "kicker": "DAVID & DELORES WINANS",
+   "title": "\u201cPop\u201d and \u201cMom\u201d Winans",
+   "sub": null
+  },
+  {
+   "kind": "sbquote",
+   "t0": 134.1995,
+   "t1": 140.3495,
+   "chunks": [
+    {
+     "t0": 134.3095,
+     "t1": 136.9395,
+     "text": "My mom is still with me, and I\u2019m so grateful for them."
+    },
+    {
+     "t0": 136.7895,
+     "t1": 140.3495,
+     "text": "I\u2019m so grateful for the way they raised us in the church."
+    }
+   ]
+  },
+  {
+   "kind": "words",
+   "t0": 179.22012450408937,
+   "t1": 184.2260625,
+   "words": [
+    {
+     "text": "FAITH",
+     "t": 179.32012450408936
+    },
+    {
+     "text": "FAMILY",
+     "t": 180.28012454223634
+    },
+    {
+     "text": "CHURCH",
+     "t": 181.32012450408936
+    },
+    {
+     "text": "SERVICE",
+     "t": 182.3601244659424
+    }
+   ]
+  },
+  {
+   "kind": "tag",
+   "t0": 188.87606250000002,
+   "t1": 193.67606250000003,
+   "kicker": "THE PTL CLUB \u00b7 CHARLOTTE, NORTH CAROLINA",
+   "title": "1981",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 219.55281251430515,
+   "t1": 223.15281251430514,
+   "kicker": "1984",
+   "title": "Lord Lift Us Up",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 223.23281246185306,
+   "t1": 227.43281246185305,
+   "kicker": "1987",
+   "title": "BeBe & CeCe Winans \u00b7 \u201cI.O.U. Me\u201d",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 232.91281181335452,
+   "t1": 235.91281181335452,
+   "kicker": "1988",
+   "title": "Heaven",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 237.1528115844727,
+   "t1": 241.75281158447268,
+   "kicker": "1991 \u00b7 GRAMMY WINNER",
+   "title": "Different Lifestyles",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 261.6564999690056,
+   "t1": 265.25649996900563,
+   "kicker": "1995",
+   "title": "A new chapter",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 271.80712500000004,
+   "t1": 276.60712500000005,
+   "kicker": "1995 \u00b7 GRAMMY WINNER",
+   "title": "Alone in His Presence",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 294.19775000000004,
+   "t1": 298.99775000000005,
+   "kicker": "WITH WHITNEY HOUSTON",
+   "title": "\u201cCount On Me\u201d",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 303.44875,
+   "t1": 307.84875,
+   "kicker": "1999 \u00b7 PURESPRINGS GOSPEL",
+   "title": "Alabaster Box",
+   "sub": null
+  },
+  {
+   "kind": "sbquote",
+   "t0": 313.90812500000004,
+   "t1": 329.958125,
+   "chunks": [
+    {
+     "t0": 314.018125,
+     "t1": 318.968125,
+     "text": "You know, when you experience the presence of God,"
+    },
+    {
+     "t0": 319.458125,
+     "t1": 322.648125,
+     "text": "you can receive whatever you need."
+    },
+    {
+     "t0": 322.818125,
+     "t1": 328.088125,
+     "text": "If you need hope tonight, just embrace His presence,"
+    },
+    {
+     "t0": 327.938125,
+     "t1": 329.958125,
+     "text": "embrace His love."
+    }
+   ]
+  },
+  {
+   "kind": "tag",
+   "t0": 371.0446249809265,
+   "t1": 373.96462477111817,
+   "kicker": "1984",
+   "title": "Married Alvin Love II",
+   "sub": null
+  },
+  {
+   "kind": "sbquote",
+   "t0": 384.55543750000004,
+   "t1": 398.40543750000006,
+   "chunks": [
+    {
+     "t0": 384.67543750000004,
+     "t1": 387.86543750000004,
+     "text": "I think it\u2019s an automatic thing that kind of happens,"
+    },
+    {
+     "t0": 387.71543750000006,
+     "t1": 392.90543750000006,
+     "text": "you know, when you understand that your first call is to be a mom and to be a wife,"
+    },
+    {
+     "t0": 392.7554375000001,
+     "t1": 395.46543750000006,
+     "text": "and everything else is after that, you know."
+    },
+    {
+     "t0": 395.3154375000001,
+     "t1": 397.62543750000003,
+     "text": "And so that\u2019s what they knew me."
+    },
+    {
+     "t0": 397.47543750000006,
+     "t1": 398.40543750000006,
+     "text": "It was just mom."
+    }
+   ]
+  },
+  {
+   "kind": "tag",
+   "t0": 404.50543740463263,
+   "t1": 409.10543740463265,
+   "kicker": "2012",
+   "title": "Founding pastors \u00b7 Nashville Life Church",
+   "sub": null
+  },
+  {
+   "kind": "bignum",
+   "t0": 466.49650005722054,
+   "t1": 471.09650005722057,
+   "big": "40",
+   "small": "CeCe turned forty in 2004",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 473.50587500000006,
+   "t1": 477.90587500000004,
+   "kicker": "2009",
+   "title": "Still \u00b7 Two Grammys",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 486.46587503814703,
+   "t1": 490.3458743896485,
+   "kicker": "2012\u20132014",
+   "title": "Sunday Best \u00b7 Judge",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 496.05649993801126,
+   "t1": 499.8564999618531,
+   "kicker": "2017",
+   "title": "Let Them Fall in Love \u00b7 Two Grammys",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 499.6564999618531,
+   "t1": 504.0564999618531,
+   "kicker": "2021",
+   "title": "Believe for It \u00b7 Three Grammys",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 516.1973125000001,
+   "t1": 520.5973125,
+   "kicker": "LIVE RECORDING",
+   "title": "Goodness of God",
+   "sub": null
+  },
+  {
+   "kind": "tag",
+   "t0": 530.4246874856949,
+   "t1": 533.7446874904633,
+   "kicker": "2024",
+   "title": "More Than This \u00b7 No. 1, Top Gospel Albums",
+   "sub": null
+  },
+  {
+   "kind": "bignum",
+   "t0": 557.9206243133546,
+   "t1": 563.1206243133546,
+   "big": "18",
+   "small": "GRAMMY AWARDS",
+   "sub": "More than any other woman in gospel music history"
+  },
+  {
+   "kind": "sbquote",
+   "t0": 562.3212500000001,
+   "t1": 574.3212500000001,
+   "chunks": [
+    {
+     "t0": 562.4212500000001,
+     "t1": 566.3312500000001,
+     "text": "No one can deny the goodness of God."
+    },
+    {
+     "t0": 566.8212500000001,
+     "t1": 571.4512500000001,
+     "text": "You know, even non-believers have to say, you know what?"
+    },
+    {
+     "t0": 571.3012500000001,
+     "t1": 574.3212500000001,
+     "text": "There\u2019s no way I would still be here if it wasn\u2019t for Him."
+    }
+   ]
+  },
+  {
+   "kind": "tag",
+   "t0": 626.2404374982119,
+   "t1": 630.2404374982119,
+   "kicker": "HOPE \u00b7 2006",
+   "title": null,
+   "sub": null
+  },
+  {
+   "kind": "quote",
+   "t0": 635.7604369277955,
+   "t1": 640.3604369277955,
+   "text": "faith, love, and virtue for the modern Christian woman",
+   "big": false
+  },
+  {
+   "kind": "quote",
+   "t0": 641.3604373092652,
+   "t1": 643.5604373092652,
+   "text": "Signs of Hope",
+   "big": true
+  },
+  {
+   "kind": "tag",
+   "t0": 666.4371871757509,
+   "t1": 671.4371871757509,
+   "kicker": "FALL 2026 \u00b7 20TH ANNIVERSARY ISSUE",
+   "title": "HOPE",
+   "sub": null
+  },
+  {
+   "kind": "words_stack",
+   "t0": 663.0571874427797,
+   "t1": 666.7371871757508,
+   "words": [
+    {
+     "text": "FAITH.",
+     "t": 663.1571874427797
+    },
+    {
+     "text": "WELLNESS.",
+     "t": 664.1971874046327
+    },
+    {
+     "text": "LEGACY.",
+     "t": 665.2371873664857
+    }
+   ],
+   "sub": null
+  },
+  {
+   "kind": "coverline",
+   "t0": 666.3371871757508,
+   "t1": 673.0478125000001,
+   "text": "The legendary voice on faith, family, wellness & the beauty of becoming."
+  },
+  {
+   "kind": "quote_big",
+   "t0": 717.4013125,
+   "t1": 726.2740000000001,
+   "text": "A woman\u2019s age doesn\u2019t make her story less relevant.\nIt makes her story richer."
+  }
+ ],
+ "soundbites": [
+  {
+   "id": "sb1",
+   "t0": 134.1995,
+   "dur": 6.150000000000006,
+   "src": [
+    82.75,
+    88.9
+   ],
+   "text": "My mom is still with me, and I\u2019m so grateful for them. I\u2019m so grateful for the way they raised us in the church.",
+   "scene": 25
+  },
+  {
+   "id": "sb2",
+   "t0": 313.90812500000004,
+   "dur": 16.049999999999955,
+   "src": [
+    297.35,
+    313.4
+   ],
+   "text": "You know, when you experience the presence of God, you can receive whatever you need. If you need hope tonight, just embrace His presence, embrace His love.",
+   "scene": 59
+  },
+  {
+   "id": "sb3",
+   "t0": 384.55543750000004,
+   "dur": 13.850000000000023,
+   "src": [
+    399.4,
+    413.25
+   ],
+   "text": "I think it\u2019s an automatic thing that kind of happens, you know, when you understand that your first call is to be a mom and to be a wife, and everything else is after that, you know. And so that\u2019s what they knew me. It was just mom.",
+   "scene": 71
+  },
+  {
+   "id": "sb4",
+   "t0": 562.3212500000001,
+   "dur": 12.0,
+   "src": [
+    372.0,
+    384.0
+   ],
+   "text": "No one can deny the goodness of God. You know, even non-believers have to say, you know what? There\u2019s no way I would still be here if it wasn\u2019t for Him.",
+   "scene": 66
+  }
+ ],
+ "cards": [
+  {
+   "key": "title",
+   "t0": 66.26168750000001,
+   "t1": 72.76168750000001
+  },
+  {
+   "key": "c1",
+   "t0": 72.76168750000001,
+   "t1": 77.3616875,
+   "k": "CHAPTER ONE",
+   "t": "Before the World Knew Her",
+   "bg": "IMG_3810.JPG"
+  },
+  {
+   "key": "c2",
+   "t0": 184.27606250000002,
+   "t1": 188.87606250000002,
+   "k": "CHAPTER TWO",
+   "t": "Finding Her Voice",
+   "bg": "IMG_3812.JPG"
+  },
+  {
+   "key": "c3",
+   "t0": 357.5021875,
+   "t1": 362.1021875,
+   "k": "CHAPTER THREE",
+   "t": "The Woman Behind the Music",
+   "bg": "IMG_3807.webp"
+  },
+  {
+   "key": "c4",
+   "t0": 454.45650000000006,
+   "t1": 459.0565000000001,
+   "k": "CHAPTER FOUR",
+   "t": "Life After Forty",
+   "bg": "IMG_3801.JPG"
+  },
+  {
+   "key": "hope",
+   "t0": 621.22125,
+   "t1": 626.1604375000001,
+   "k": "THE HOPE CONNECTION",
+   "t": "2006  \u2014  2026",
+   "bg": "IMG_3427.JPG"
+  },
+  {
+   "key": "endtitle",
+   "t0": 731.1401250000001,
+   "t1": 738.1401250000001
+  },
+  {
+   "key": "credits",
+   "t0": 738.1401250000001,
+   "t1": 745.6401250000001
+  }
+ ]
+}
