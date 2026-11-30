@@ -171,13 +171,15 @@ class Engine:
 DISS = {"photo": .45, "clip": .40, "mog": .35, "sting": 0.0}
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--seg"); ap.add_argument("--out"); ap.add_argument("--stills"); ap.add_argument("--outdir"); ap.add_argument("--crf", default="15"); a = ap.parse_args(); eng = Engine()
+    ap = argparse.ArgumentParser(); ap.add_argument("--seg"); ap.add_argument("--range"); ap.add_argument("--out"); ap.add_argument("--stills"); ap.add_argument("--outdir"); ap.add_argument("--crf", default="15"); a = ap.parse_args(); eng = Engine()
     if a.stills:
         os.makedirs(a.outdir, exist_ok=True)
         for ts in a.stills.split(","):
             t = float(ts); cv2.imwrite(f"{a.outdir}/f_{t:07.2f}.jpg", eng.frame(t, int(round(t * 30))), [cv2.IMWRITE_JPEG_QUALITY, 88])
         return
-    N = int(round(TOTAL * FPS)); i, n = map(int, a.seg.split("/")); n0, n1 = N * i // n, N * (i + 1) // n
+    N = int(round(TOTAL * FPS))
+    if a.range: n0, n1 = map(int, a.range.split(":")); i, n = 0, 1
+    else: i, n = map(int, a.seg.split("/")); n0, n1 = N * i // n, N * (i + 1) // n
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", a.crf, "-maxrate", "30M", "-bufsize", "60M", "-pix_fmt", "yuv420p", "-g", "30", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", a.out], stdin=subprocess.PIPE)
     t0 = time.time()
     for fr in range(n0, n1):
