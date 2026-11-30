@@ -72,7 +72,7 @@ VID = {
 # ----------------------------------------------------------------------------------------------------------------------- storyboard
 # ---- A: the cold open (times in Intro B Smith.mp3)
 A = [
-    (0.0,  "V06:0:00"), (3.0, "V06:0:45"), (8.6, "V07:1:15"), (14.1, "V06:1:45"), (20.0, "V06:2:00"),
+    (0.0,  "V06:0:00.8"), (3.0, "V06:0:45"), (8.6, "V07:1:15"), (14.1, "V06:1:45"), (20.0, "V06:2:00"),
     (26.7, "M:pa"),                                       # "...grew up in Western Pennsylvania..."
     (30.9, "M:intro_title"),                              # "...celebrate the beautiful, brilliant B. Smith" - the host's voice drives the waveform
     (44.4, "M:roles"),                                    # fashion model, restaurateur, television personality, author, designer, entrepreneur
@@ -105,7 +105,7 @@ B = [
     (300.8, "V24:0:44"),
     (303.7, "M:bbb"),                                     # 2001, Bed Bath & Beyond: bedrooms, bathrooms, the table
     (312.8, "V12:2:00"),
-    (316.6, "M:doors"),                                   # a magazine photograph, a restaurant visit, a television programme, a cookbook, an item in the home
+    (316.6, "M:doors"),                                   # a magazine photograph, a restaurant visit, a television program, a cookbook, an item in the home
     (329.4, "V12:4:24"), (336.9, "V08:10:00"), (341.5, "V12:1:00"), (346.6, "P:silver_s"),
     (350.6, "C:5"),
     (354.0, "V07:30:00"), (363.4, "V06:7:00"),
@@ -148,7 +148,7 @@ MOGS = {
                  cues=dict(p0="Manhattan.", p1="Washington", p2="Sag Harbor")),
     "books": dict(rec="B", comp="Books", props=dict(titles=["Entertaining and Cooking for Friends", "Rituals and Celebrations", "B. Smith Cooks Southern-Style"]), cues=dict(b0="Entertaining and Cooking", b1="Rituals and", b2="Cook's Southern")),
     "bbb": dict(rec="B", comp="BigYear", props=dict(kicker="Her first home collection", big="2001", line="Bed Bath & Beyond", chips=["Bedrooms", "Bathrooms", "The table"]), cues=dict(big="two thousand one", line="Bed Bath", c0="bedrooms", c1="bathrooms", c2="and the table")),
-    "doors": dict(rec="B", comp="Words", props=dict(kicker="B. SMITH", heading="Each offered a different doorway into her work", items=[dict(text="a magazine photograph"), dict(text="a restaurant visit"), dict(text="a television programme"), dict(text="a cookbook"), dict(text="an item in the home")]),
+    "doors": dict(rec="B", comp="Words", props=dict(kicker="B. SMITH", heading="Each offered a different doorway into her work", items=[dict(text="a magazine photograph"), dict(text="a restaurant visit"), dict(text="a television program"), dict(text="a cookbook"), dict(text="an item in the home")]),
                   cues=dict(w0="magazine photograph", w1="restaurant visit", w2="television programme", w3="a cookbook", w4="item in the")),
     "questions": dict(rec="B", comp="Questions", props=dict(kicker="THE ART OF GATHERING", qs=["What do we want to preserve?", "What can we create?", "How do we make the people around us feel included?"]), cues=dict(q0="What do we want", q1="What can we create", q2="How do we make")),
     "smallacts": dict(rec="B", comp="Words", props=dict(kicker="THE ART OF GATHERING", heading="An expression of care", items=[dict(text="asking someone to bring a dish"), dict(text="accepting help"), dict(text="time to sit down with our guests")]),

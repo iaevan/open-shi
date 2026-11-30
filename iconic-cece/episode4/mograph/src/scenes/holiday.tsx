@@ -69,7 +69,7 @@ export type WordsProps = { kicker?: string; heading?: string; items: { text: str
 export const Words: React.FC<WordsProps> = ({ kicker = "B. SMITH", heading, items, cues, hue = "plum", lead, gold }) => {
   const { t } = useClock(); const n = items.length; const at = items.map((_, i) => cue(cues, `w${i}`, 0.9 + i * 1.3));
   const size = n <= 4 ? 112 : n <= 5 ? 96 : 84; const gap = n <= 4 ? 40 : 30; const fitW = 1000;
-  const cur = at.reduce((a, v, i) => (t >= v - 0.05 ? i : a), -1);
+  const cur = at.reduce((a, v, i) => (t >= v - 0.05 ? i : a), -1); const fsAll = Math.min(...items.map((it) => fitSize(it.text.toUpperCase(), fitW, size, SERIF, 700)));
   return (
     <Stage hue={hue}>
       <Crystal cx={1500} cy={540} r={330} at={0.4} op={0.34} />
@@ -77,7 +77,7 @@ export const Words: React.FC<WordsProps> = ({ kicker = "B. SMITH", heading, item
       <div style={{ position: "absolute", left: 140, top: 300, width: 1180, display: "flex", flexDirection: "column", gap }}>
         {lead ? <Rise at={0.7} style={{ ...TXT, fontSize: 46, fontWeight: 500, color: "rgba(250,238,214,.8)" }}>{lead}</Rise> : null}
         {items.map((it, i) => {
-          const a = prog(t, at[i], at[i] + 0.7), dim = i < cur ? 0.46 : 1; const fs = fitSize(it.text.toUpperCase(), fitW, size, SERIF, 700);
+          const a = prog(t, at[i], at[i] + 0.7), dim = i < cur ? 0.46 : 1; const fs = fsAll;
           return (
             <div key={i} style={{ opacity: a * dim, translate: `${(1 - a) * -46}px 0`, display: "flex", alignItems: "baseline", gap: 28 }}>
               <div style={{ width: 22, height: 22, borderRadius: 22, background: i === cur ? C.gold : "rgba(214,176,96,.55)", transform: "translateY(-12px)", boxShadow: i === cur ? "0 0 26px rgba(255,210,122,.8)" : "none", flex: "none" }} />

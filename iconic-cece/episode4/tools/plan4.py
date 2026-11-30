@@ -167,8 +167,8 @@ def main():
     print(f"  narration ends {end_n:.1f}; credits {T_card:.1f}; roll {T_roll:.1f}; outro sting {T_out:.1f}")
 
 def credits(used_ph, used_v, gaps):
-    photo = sorted({S.PH[k][1] for k in used_ph if S.PH[k][1] and "cover" not in S.PH[k][1].lower() and "Publishing" not in S.PH[k][1] and S.PH[k][1] not in ("ESSENCE", "Mademoiselle / Condé Nast", "B. Smith Style magazine")})
-    covers = sorted({S.PH[k][1] for k in used_ph if S.PH[k][1] and ("Publishing" in S.PH[k][1] or S.PH[k][1] in ("ESSENCE", "Mademoiselle / Condé Nast", "B. Smith Style magazine") or "cover" in S.PH[k][1].lower())})
+    photo = sorted({S.PH[k][1] for k in used_ph if S.PH[k][1] and "Book cover" not in S.PH[k][1] and "Publishing" not in S.PH[k][1] and S.PH[k][1] not in ("ESSENCE", "Mademoiselle / Condé Nast", "B. Smith Style magazine")})
+    covers = sorted({S.PH[k][1] for k in used_ph if S.PH[k][1] and ("Publishing" in S.PH[k][1] or S.PH[k][1] in ("ESSENCE", "Mademoiselle / Condé Nast", "B. Smith Style magazine"))}) + ["Book covers: Before I Forget and B. Smith Cooks Southern-Style, courtesy of their publishers"]
     foot = [S.VID[v]["credit"] for v in used_v if v in S.VID]; foot.append("NPR: Weekend Edition Sunday (Oct. 25, 2009)")
     sections = [dict(title="PHOTOGRAPHY", lines=photo + ["Additional photographs: HOPE Media Group photo archive"]), dict(title="MAGAZINE & BOOK COVERS", lines=covers),
                 dict(title="ARCHIVAL FOOTAGE & AUDIO", lines=sorted(set(foot))), dict(title="NARRATION", lines=["Recorded for HOPE Media Group"])]
