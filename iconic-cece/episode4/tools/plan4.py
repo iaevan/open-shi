@@ -112,7 +112,7 @@ def main():
     # ---- the ending: hold, credits card, credits roll, outro sting
     end_n = filmB(DUR_B); t = end_n + HOLD_END
     used_v = sorted({s["vid"] for s in shots if s["k"] == "clip"})
-    cred = credits(used_ph, used_v, gaps); T_card = t; T_roll = T_card + CARD_DUR - 0.5; T_out = T_roll + ROLL_DUR; TOTAL = T_out + STING_OUT
+    cred = credits(used_ph + ["mlle", "bif"], used_v, gaps); T_card = t; T_roll = T_card + CARD_DUR - 0.5; T_out = T_roll + ROLL_DUR; TOTAL = T_out + STING_OUT
     shots[-1]["t1"] = round(end_n + HOLD_END, 3) if shots[-1]["k"] != "mog" else shots[-1]["t1"]
     add(dict(k="mog", id="credits_card", comp="CreditsCard", t0=round(T_card, 3), t1=round(T_card + CARD_DUR, 3), props=cred["card"], cues={}))
     add(dict(k="mog", id="credits_roll", comp="CreditsRoll", t0=round(T_roll, 3), t1=round(T_out, 3), props=dict(sections=cred["sections"]), cues={}))
