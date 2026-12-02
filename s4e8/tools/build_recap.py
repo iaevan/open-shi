@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the S4E7 recap reel (9:16, ~115 s) as a HyperFrames project in s4e7/recap/.
+"""Build the S4E8 recap reel (9:16, ~120 s) as a HyperFrames project in s4e8/recap/.
 
     python3 -I tools/segdefs.py           # the cut points (set by hand on the audio)
     python3 -I tools/prepare_recap.py     # cut the montage clip (needs ffmpeg + .cache/episode.mp4)
     python3 -I tools/transcribe.py recap/assets/montage.mp4 transcripts/montage.json   # caption timing, from the cut audio
     python3 -I tools/build_recap.py       # write index.html, compositions/, backing track + sound effects
 
-Episode 7: "The Art of Simplicity", host Andrea Harrison, guest Dr. Kudzai Dombo (board certified OBGYN and menopause specialist).
+Episode 8: "The Art of Giving", host Andrea Harrison, guest Brigadier General (Ret.) Twanda Young (leadership coach, author, CEO of LT3 Leadership Solutions).
 SEGMENTS come from tools/segdefs.py. Who speaks in each was checked on the video (the tiles) and by reading the transcript.
-Dr. Kudzai's picture freezes in short stretches of the recording; every segment where she is on screen was chosen outside them (tools/freeze_scan.py).
+General Young's picture freezes in stretches of the recording; every segment where she is on screen was chosen outside them (tools/freeze_scan.py).
 """
 import json
 import os
@@ -34,16 +34,16 @@ DARK_TEAL = "#2F8FA8"
 DARK_ORANGE = "#D4601E"
 DEEP_MAGENTA = "#8E2A6F"
 CHAPTERS = [
-    dict(num="01", title="Meet Dr. Kudzai", color=MAGENTA),
-    dict(num="02", title="Your body isn't failing you", color=DARK_TEAL),
-    dict(num="03", title="What the data shows", color=BLUE),
-    dict(num="04", title="Go in prepared", color=DARK_ORANGE),
-    dict(num="05", title="At least 100 symptoms", color=ROSE),
-    dict(num="06", title="Name it out loud", color=DEEP_MAGENTA),
-    dict(num="07", title="A beautiful journey", color=SLATE),
+    dict(num="01", title="Meet General Young", color=MAGENTA),
+    dict(num="02", title="A cross, and a foundation", color=DARK_TEAL),
+    dict(num="03", title="Give yourself grace", color=BLUE),
+    dict(num="04", title="Be real", color=DARK_ORANGE),
+    dict(num="05", title="What's your name?", color=ROSE),
+    dict(num="06", title="Giving beyond money", color=DEEP_MAGENTA),
+    dict(num="07", title="Hold the key", color=SLATE),
 ]
 INK = {0: MAGENTA, 1: "#237A93", 2: BLUE, 3: "#B9500F", 4: "#C13D66", 5: DEEP_MAGENTA, 6: SLATE}
-FIXES = {"Kudze": "Kudzai"}  # the name, as the ASR spells it -> as it is written
+FIXES = {"Tawanda": "Twanda"}  # the name, as the ASR spells it -> as it is written
 
 
 def cfg_for(offs):
@@ -59,9 +59,9 @@ def cfg_for(offs):
 
 
 TEXT_FIXES = {}  # (segment, heard word) -> what was said
-FIX_NTH = {(4, "and", 1): "on"}  # (segment, heard word, n-th occurrence) -> what was said ("last longer, on average, 10 years")
-DROP = {(1, "board", 0)}  # (segment, heard word, n-th occurrence): words the ASR heard that were not said (a doubled "board" on the jump-cut file)
-MOVE_BACK = set()  # a word stamped just after the cut that is really the last word of the previous segment
+FIX_NTH = {}  # (segment, heard word, n-th occurrence) -> what was said
+DROP = set()  # (segment, heard word, n-th occurrence): words the ASR heard that were not said
+MOVE_BACK = {(8, "go.")}  # a word stamped just after the cut that is really the last word of the previous segment ("...and never let it go.")
 
 
 def map_words(segs):
@@ -124,70 +124,71 @@ def main():
     sfx = Sfx()
     b = Beats(dur, sfx)
     ch = chapters
-    S = segs  # S[0..1] Andrea introduces Dr. Kudzai, S[2..3] your body isn't failing you, S[4] the data, S[5] go in prepared, S[6..8] 30 / 100 symptoms,
-    #           S[9] name it out loud, S[10..11] a beautiful journey, S[12] Andrea signs off
+    S = segs  # S[0] Andrea introduces General Young, S[1] a cross and a foundation, S[2..3] grace, S[4] be real, S[5] what's your name, S[6] giving,
+    #           S[7] the key to your destiny, S[8] Andrea signs off
 
-    # ---- 01 Meet Dr. Kudzai: welcome sticker, then her credentials pop in as Andrea says them
+    # ---- 01 Meet General Young: welcome sticker, then her credentials pop in as Andrea says them
     t0 = ch[0]["t0"]
-    t_bo, t_me, t_gl = at(words, "certified", 1), at(words, "menopause", 1), at(words, "global", 1)
-    b.sticker(t0 + 0.25, S[0]["m1"] - 0.05, "\U0001F44B\U0001F3FE", "Welcome, <em>Dr. Kudzai Dombo</em>", MAGENTA, w=980, size=36)
-    b.confetti(t_bo - 0.1, 540, 1000, n=26, spread=380, seed=5, dur=1.5, gain=0.2)
-    b.chips(t_bo - 0.45, ch[0]["t1"] - 0.1, "She is\u2026", [(t_bo, "Board certified OBGYN"), (t_me, "Menopause specialist"), (t_gl, "A global view of care")], MAGENTA, INK[0])
+    t_re, t_sh, t_ar, t_th = at(words, "Retired", 0), at(words, "She", 0), at(words, "Army", 0), at(words, "thirty", 0)
+    b.sticker(t0 + 0.25, t_sh - 0.55, "\U0001F44B\U0001F3FE", "Welcome, <em>General Young</em>", MAGENTA, w=960, size=38)
+    b.confetti(t_re - 0.1, 540, 1000, n=26, spread=380, seed=5, dur=1.5, gain=0.2)
+    b.chips(t_sh - 0.4, ch[0]["t1"] - 0.1, "She is\u2026", [(t_ar, "A U.S. Army officer"), (t_th, "33 years of service")], MAGENTA, INK[0])
 
-    # ---- 02 your body isn't failing you
+    # ---- 02 a cross, and a foundation
     t1 = ch[1]["t0"]
-    t_body = at(words, "body", 2)
-    b.sticker(t1 + 0.25, t_body - 0.95, "\U0001F90D", "<em>Hormones aren't for everyone</em>", DARK_TEAL, w=980, size=34)
-    b.quote(t_body - 0.9, S[2]["m1"] - 0.05, "Your body <em>isn't failing you.</em>", "Dr. Kudzai Dombo", DARK_TEAL, INK[1], size=58)
-    b.sticker(S[3]["m0"] + 0.15, S[3]["m1"] - 0.05, "\U0001F33F", "No <em>doom and gloom</em>", DARK_TEAL, w=900, size=40)
-    b.confetti(ch[1]["t1"] - 1.6, 540, 1000, n=22, spread=380, seed=6, dur=1.4, gain=0.16)
+    t_cr, t_fa, t_le = at(words, "cross", 1), at(words, "foundation", 1), at(words, "you can always", 1)
+    b.sticker(t1 + 0.3, t_cr - 0.45, "\U0001F523", "One symbol <em>of who she is</em>", DARK_TEAL, w=940, size=38)
+    b.quote(t_cr - 0.4, t_le - 0.1, "Faith is <em>the foundation.</em>", "Gen. Twanda Young", DARK_TEAL, INK[1], size=58)
+    b.sticker(t_le - 0.05, S[1]["m1"] + 0.15, "\U0001F64F\U0001F3FE", "Lean back <em>on faith</em>", DARK_TEAL, w=960, size=38)
+    b.confetti(ch[1]["t1"] - 1.8, 540, 1000, n=22, spread=380, seed=6, dur=1.4, gain=0.16)
 
-    # ---- 03 what the data shows
+    # ---- 03 give yourself grace
     t2 = ch[2]["t0"]
-    t_12, t_sev, t_ten = at(words, "1.2", 4), at(words, "severe", 4), at(words, "10", 4)
-    b.sticker(t2 + 0.25, t_12 - 1.0, "\U0001F52C", "Findings from the <em>SWAN study</em>", BLUE, w=980, size=34)
-    b.stat(t_12 - 0.9, t_sev - 0.15, "\u23F3", "1.2 yrs", "earlier into menopause, on average", BLUE, INK[2], t_big=t_12 - 0.3)
-    b.stat(t_ten - 1.2, ch[2]["t1"] - 0.1, "\U0001F4CA", "10 vs 6.5", "years of symptoms, on average", BLUE, INK[2], t_big=t_ten - 0.35)
+    b.quote(S[2]["m0"] + 0.15, S[2]["m1"] - 0.03, "Don't put me <em>on a pedestal.</em>", "Gen. Twanda Young", BLUE, INK[2], size=54)
+    b.sticker(S[3]["m0"] + 0.2, S[3]["m1"] - 0.05, "\U0001F90D", "Grace for <em>yourself and others</em>", BLUE, w=940, size=38)
 
-    # ---- 04 go in prepared
+    # ---- 04 be real
     t3 = ch[3]["t0"]
-    t_imp = at(words, "important", 5)
-    b.sticker(t3 + 0.3, t_imp - 0.15, "\U0001FA7A", "At your next <em>appointment</em>", DARK_ORANGE, w=940, size=38)
-    b.quote(t_imp - 0.1, ch[3]["t1"] - 0.1, "Go in <em>as prepared as you can.</em>", "Dr. Kudzai Dombo", DARK_ORANGE, INK[3], size=52)
+    t_rl, t_rb, t_en, t_ap, t_lo = at(words, "real", 4), at(words, "reliable", 4), at(words, "encouraging", 4), at(words, "approachable", 4), at(words, "loyal", 4)
+    b.chips(t_rl - 0.5, ch[3]["t1"] - 0.1, "Her checklist:", [(t_rl, "Real"), (t_rb, "Reliable"), (t_en, "Encouraging"), (t_ap, "Approachable"), (t_lo, "Loyal")], DARK_ORANGE, INK[3])
 
-    # ---- 05 at least 100 symptoms
+    # ---- 05 what's your name?
     t4 = ch[4]["t0"]
-    b.sticker(S[6]["m0"] + 0.3, S[6]["m1"] - 0.05, "\U0001F4DD", "A friend's list: <em>30 symptoms</em>", ROSE, w=980, size=34)
-    t_least = at(words, "least", 8)
-    b.sticker(S[7]["m0"] - 0.05, t_least - 1.05, "\u2795", "Probably <em>70 more</em>", ROSE, w=900, size=40)
-    b.stat(t_least - 1.0, S[8]["m1"] - 0.05, "\U0001F4AF", "100+", "symptoms, to date", ROSE, INK[4], t_big=t_least - 0.6)
+    t_no = at(words, "No", 5)
+    b.sticker(t4 + 0.3, t_no - 0.5, "\U0001F4DE", "Her mom's answer: <em>what's your name?</em>", ROSE, w=1000, size=34)
+    b.quote(t_no - 0.45, ch[4]["t1"] - 0.1, "No one gets to <em>determine your destiny.</em>", "Gen. Twanda Young", ROSE, INK[4], size=50)
 
-    # ---- 06 name it out loud
+    # ---- 06 giving beyond money
     t5 = ch[5]["t0"]
-    t_bec = at(words, "Because", 9)
-    b.sticker(t5 + 0.3, t_bec - 1.15, "\U0001F5E3\uFE0F", "Saying it out loud <em>gives other women power</em>", DEEP_MAGENTA, w=1000, size=32)
-    b.quote(t_bec - 1.1, ch[5]["t1"] - 0.02, "You can't get help <em>if you don't name it.</em>", "Dr. Kudzai Dombo", DEEP_MAGENTA, INK[5], size=52)
+    t_co, t_sh, t_br = at(words, "Connecting", 6), at(words, "Sharing", 6), at(words, "brainstorm", 6)
+    b.chips(t_co - 0.45, ch[5]["t1"] - 0.1, "Ways to give:", [(t_co, "Connect people to resources"), (t_sh, "Share your perspective"), (t_br, "Help brainstorm an idea")], DEEP_MAGENTA, INK[5])
+    b.confetti(ch[5]["t1"] - 2.0, 540, 1000, n=26, spread=380, seed=8, dur=1.5, gain=0.18)
 
-    # ---- 07 a beautiful journey
+    # ---- 07 hold the key
     t6 = ch[6]["t0"]
-    t_it = at(words, "It", 11)
-    b.sticker(t6 + 0.3, S[10]["m1"] - 0.05, "\U0001F338", "Sis, it's <em>a beautiful journey</em>", SLATE, w=940, size=38)
-    b.sticker(S[11]["m0"] + 0.2, t_it - 0.2, "\U0001F46D\U0001F3FE", "Fun with <em>other women</em>", SLATE, w=900, size=40)
-    b.quote(t_it - 0.15, S[11]["m1"] - 0.05, "It can be <em>the best time of your life.</em>", "Dr. Kudzai Dombo", SLATE, INK[6], size=46)
-    b.sticker(S[12]["m0"] + 0.15, S[12]["m1"] - 0.05, "\u2728", "Stay <em>bold, brilliant, beautiful</em>", SLATE, w=980, size=34)
+    t_ke, t_ho = at(words, "key", 7), at(words, "hold", 7)
+    b.sticker(S[7]["m0"] + 0.2, t_ke - 1.4, "\u2728", "Never let anyone <em>take it from you</em>", SLATE, w=980, size=34)
+    b.quote(t_ke - 1.35, t_ho - 0.1, "Never give anyone <em>the key to your destiny.</em>", "Gen. Twanda Young", SLATE, INK[6], size=48)
+    b.sticker(t_ho - 0.05, S[7]["m1"] + 0.3, "\U0001F511", "You hold that key. <em>Hold it tight.</em>", SLATE, w=980, size=36)
+    b.sticker(S[8]["m0"] + 0.5, S[8]["m1"] - 0.05, "\u2728", "Stay <em>bold, brilliant, beautiful</em>", SLATE, w=980, size=34)
     b.confetti(ch[6]["t1"] - 2.2, 540, 1000, n=32, spread=380, seed=9, dur=1.5, gain=0.2)
 
-    heroes = [find_in(words, "Dr. Kudzai Dombo.", 0),
-              find_in(words, "menopause specialist.", 1),
-              find_in(words, "your body isn't failing you.", 2),
-              find_in(words, "doom and gloom.", 3),
-              find_in(words, "1.2 years earlier.", 4),
-              find_in(words, "as prepared as you can.", 5),
-              find_in(words, "at least a hundred.", 8),
-              find_in(words, "you can't get help if you don't name it.", 9),
-              find_in(words, "a beautiful journey.", 10),
-              find_in(words, "the best time of your life.", 11),
-              find_in(words, "stay bold, stay brilliant, stay beautiful.", 12)]
+    heroes = [find_in(words, "retired Brigadier General", 0),
+              find_in(words, "thirty three years of military service.", 0),
+              find_in(words, "a symbol of who I am,", 1),
+              find_in(words, "faith is the foundation", 1),
+              find_in(words, "lean back to your faith.", 1),
+              find_in(words, "don't put me on a pedestal.", 2),
+              find_in(words, "giving myself grace.", 3),
+              find_in(words, "be real.", 4),
+              find_in(words, "integrity and moral fiber", 4),
+              find_in(words, "what's your name?", 5),
+              find_in(words, "then act like one.", 5),
+              find_in(words, "determine your destiny.", 5),
+              find_in(words, "to become better.", 6),
+              find_in(words, "the key to your destiny.", 7),
+              find_in(words, "hold it tight", 7),
+              find_in(words, "stay bold, stay brilliant, stay beautiful.", 8)]
     heroes = sorted(set(heroes))
     groups = build_groups(words, heroes)
     for g in groups:
@@ -226,7 +227,7 @@ def main():
     write_index(cfg, out)
     for name in ("hyperframes.json", "AGENTS.md", "CLAUDE.md", "package.json"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, name))
-    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E7 recap reel"}))
+    open(os.path.join(out, "meta.json"), "w").write(json.dumps({"id": "recap", "name": "S4E8 recap reel"}))
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     for name in ("gsap.min.js", "logo.png"):
         shutil.copy(os.path.join(ROOT, "project_template", name), os.path.join(out, "assets", name))

@@ -1,4 +1,4 @@
-"""The S4E7 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
+"""The S4E8 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
 
 Every segment where Dr. Kudzai is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (no still frames),
 because in the stretches where it freezes the recording only refreshes it about every second or two. Host segments are solo (full frame) or the host's tile.
@@ -24,19 +24,15 @@ ROOT = os.path.dirname(HERE)
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 
 CUTS = [
-    (32.13, 36.12, "solo", 0),        # Andrea: "Joining me today is Dr. Kudzai Dombo."
-    (41.09, 56.78, "solo", 0),        # "She's a board certified OBGYN and also a menopause specialist. She's redefining menopause care through a global lens ... culture."
-    (325.36, 338.68, "guest", 1),     # "...being able to hold a space for women to understand that, you know, like your body isn't failing you. It's just a biological process."
-    (346.31, 349.54, "guest", 1),     # "It doesn't have to mean doom and gloom."
-    (673.31, 688.09, "guest", 2),     # "And what the findings revealed is that, on average, Black women enter menopause about 1.2 years earlier. They have more severe symptoms ... 10 years, compared to about 6.5 ..."
-    (930.65, 940.62, "guest", 3),     # "And I think also, when you go to your clinician, it's important to go as prepared as you can."
-    (1575.86, 1580.19, "host", 4),    # Andrea, after reading a list: "That's 30 things that are on this list."
-    (1580.97, 1582.87, "guest", 4),   # "And there are probably 70 other ones."
-    (1584.04, 1589.20, "guest", 4),   # "Just so that you know, ... to date they say that there are at least 100."
-    (2597.02, 2612.76, "guest", 5),   # "Like saying these things out loud really gives other women power ... Because you can't get help if you don't name it."
-    (3548.68, 3552.46, "guest", 6),   # "Sis, it's a beautiful journey. You know, it's a beautiful journey."
-    (3582.30, 3590.73, "guest", 6),   # "And I think it's a lot of fun when you're around other women who are also along the same path. It can be the best time of your life."
-    (3680.52, 3685.01, "solo", 6),    # Andrea: "So until next time, stay bold, stay brilliant, stay beautiful."
+    (24.80, 41.21, "solo", 0),        # Andrea: "Joining me today is Retired Brigadier General Twanda Tia Young. She is a retired U.S. Army officer with 33 years of military service."
+    (128.12, 145.31, "guest", 1),     # "If I could tell you five things about me and gave you a symbol of who I am, it would be a cross because they taught me that faith is the foundation ... You can always lean back to your faith."
+    (401.94, 407.60, "guest", 2),     # "Don't put me on a pedestal, right? I will fall. I'm imperfect."
+    (428.86, 436.77, "guest", 2),     # "Then we can roll together every day. Because that means I'm giving myself grace and, when necessary, I'm going to give you grace when needed."
+    (616.88, 634.46, "guest", 3),     # "I say be real, be real, be reliable, be encouraging, be approachable. And be loyal to those values of integrity and moral fiber and character that you know is inside of you."
+    (1412.06, 1426.60, "guest", 4),   # "She said, What's your name? I said, Twanda. Ignitia Williamson. She said, then act like one. No one gets to determine your destiny. Choose what you're going to do and whom you're going to be."
+    (2751.81, 2764.12, "guest", 5),       # "Connecting people to someone to a resource that they need. Sharing your perspective on an idea to help someone brainstorm their idea to become better."
+    (3593.90, 3606.85, "guest", 6),   # "Never let anyone take that from you. Never let anyone demean that. Never give anyone the key to your destiny. You hold that key, hold it tight, and never let it go."
+    (3871.37, 3876.71, "solo", 6),    # Andrea: "So, until next time, stay bold, stay brilliant, stay beautiful."
 ]
 
 
