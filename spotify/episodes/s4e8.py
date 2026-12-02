@@ -67,6 +67,10 @@ EPISODE = {
     # Spelling fixes for the transcript (the recogniser's usual mistakes on this recording), applied in order.
     "transcript_fixes": [
         (r"\bTawanda\b", "Twanda"),
+        (r"\bTwanda\. Tia Young\b", "Twanda Tia Young"),
         (r"\bBlack Tide Gala\b", "Black Tie Gala"),
+        (r"\bkunker burrows\b", "cockleburs"),
+        (r"\bshit diggity\b", "shiggity"),
+        (r"\bChi Won(?:g)? this\b", "Chew on this"),
     ],
 }
