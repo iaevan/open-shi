@@ -28,8 +28,8 @@ GOLD = "#C39540"
 AQUA = "#59BFD8"
 
 BIG_X, BIG_W, BIG_Y, BIG_H = 64, 886, 640, 430
-BUB_X, BUB_Y, BUB_D = 590, 878, 360    # the listener's circle: big enough that the whole face reads (it straddles the big card's bottom-right corner, clear of the speaker's face and of the captions)
-CAP_Y, CAP_H = 1230, 270
+BUB_X, BUB_Y, BUB_D = 650, 990, 300    # the listener's circle: the whole head reads, and it sits below the speaker's chin (overlapping only the big card's bottom-right corner), above the captions
+CAP_Y, CAP_H = 1335, 185
 HOOK_Y = 342
 BRAND_Y = 268
 
@@ -305,7 +305,7 @@ def write_captions(cfg, out):
 
 # ------------------------------------------------------------------------------------------------------------------ emoji stickers
 SLOTS = {   # centre x, y: stickers straddle the caption block's corners; the right side of the top row is the bubble's, so "tr" sits at the bottom right
-    "tl": (140, CAP_Y - 8), "tr": (878, CAP_Y + CAP_H + 8), "bl": (140, CAP_Y + CAP_H + 8), "br": (878, CAP_Y + CAP_H + 8),
+    "tl": (140, 1195), "tr": (500, 1215), "bl": (140, CAP_Y + CAP_H + 8), "br": (878, CAP_Y + CAP_H + 8),   # tl/tr float in the gap under the card, left of the listener's circle
     "cl": (110, CAP_Y + CAP_H // 2), "cr": (904, CAP_Y + CAP_H // 2),
 }
 

@@ -4,14 +4,14 @@
     .em { position: absolute; visibility: hidden; filter: drop-shadow(0 10px 18px rgba(20, 0, 18, 0.5)); transform-origin: 50% 60%; }
   </style>
   <div id="root" data-composition-id="emoji" data-width="1080" data-height="1920">
-    <img id="em0" class="em" src="assets/emoji/unicorn_face.png" alt="" style="left:70px;top:1152px;width:140px;height:140px" />
-    <img id="em1" class="em" src="assets/emoji/door.png" alt="" style="left:808px;top:1438px;width:140px;height:140px" />
-    <img id="em2" class="em" src="assets/emoji/briefcase.png" alt="" style="left:70px;top:1152px;width:140px;height:140px" />
-    <img id="em3" class="em" src="assets/emoji/hourglass_flowing_sand.png" alt="" style="left:808px;top:1438px;width:140px;height:140px" />
-    <img id="em4" class="em" src="assets/emoji/cricket.png" alt="" style="left:70px;top:1152px;width:140px;height:140px" />
-    <img id="em5" class="em" src="assets/emoji/compass.png" alt="" style="left:808px;top:1438px;width:140px;height:140px" />
-    <img id="em6" class="em" src="assets/emoji/mag.png" alt="" style="left:70px;top:1152px;width:140px;height:140px" />
-    <img id="em7" class="em" src="assets/emoji/dizzy_face.png" alt="" style="left:808px;top:1438px;width:140px;height:140px" />
+    <img id="em0" class="em" src="assets/emoji/unicorn_face.png" alt="" style="left:70px;top:1125px;width:140px;height:140px" />
+    <img id="em1" class="em" src="assets/emoji/door.png" alt="" style="left:430px;top:1145px;width:140px;height:140px" />
+    <img id="em2" class="em" src="assets/emoji/briefcase.png" alt="" style="left:70px;top:1125px;width:140px;height:140px" />
+    <img id="em3" class="em" src="assets/emoji/hourglass_flowing_sand.png" alt="" style="left:430px;top:1145px;width:140px;height:140px" />
+    <img id="em4" class="em" src="assets/emoji/cricket.png" alt="" style="left:70px;top:1125px;width:140px;height:140px" />
+    <img id="em5" class="em" src="assets/emoji/compass.png" alt="" style="left:430px;top:1145px;width:140px;height:140px" />
+    <img id="em6" class="em" src="assets/emoji/mag.png" alt="" style="left:70px;top:1125px;width:140px;height:140px" />
+    <img id="em7" class="em" src="assets/emoji/dizzy_face.png" alt="" style="left:430px;top:1145px;width:140px;height:140px" />
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -22,10 +22,10 @@
     tl.to("#em0", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 2.300);
     tl.set("#em0", { visibility: "hidden" }, 2.500);
     tl.set("#em1", { visibility: "visible" }, 4.040);
-    tl.fromTo("#em1", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 4.040);
+    tl.fromTo("#em1", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 4.040);
     tl.to("#em1", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 4.300);
-    tl.to("#em1", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 4.440);
-    tl.to("#em1", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 6.040);
+    tl.to("#em1", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 4.440);
+    tl.to("#em1", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 6.040);
     tl.set("#em1", { visibility: "hidden" }, 6.240);
     tl.set("#em2", { visibility: "visible" }, 8.120);
     tl.fromTo("#em2", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 8.120);
@@ -34,10 +34,10 @@
     tl.to("#em2", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 10.120);
     tl.set("#em2", { visibility: "hidden" }, 10.320);
     tl.set("#em3", { visibility: "visible" }, 13.800);
-    tl.fromTo("#em3", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 13.800);
+    tl.fromTo("#em3", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 13.800);
     tl.to("#em3", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 14.060);
-    tl.to("#em3", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 14.200);
-    tl.to("#em3", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 15.800);
+    tl.to("#em3", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 14.200);
+    tl.to("#em3", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 15.800);
     tl.set("#em3", { visibility: "hidden" }, 16.000);
     tl.set("#em4", { visibility: "visible" }, 16.520);
     tl.fromTo("#em4", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 16.520);
@@ -46,10 +46,10 @@
     tl.to("#em4", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 18.520);
     tl.set("#em4", { visibility: "hidden" }, 18.720);
     tl.set("#em5", { visibility: "visible" }, 28.120);
-    tl.fromTo("#em5", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 28.120);
+    tl.fromTo("#em5", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 28.120);
     tl.to("#em5", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 28.380);
-    tl.to("#em5", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 28.520);
-    tl.to("#em5", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 30.120);
+    tl.to("#em5", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 28.520);
+    tl.to("#em5", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 30.120);
     tl.set("#em5", { visibility: "hidden" }, 30.320);
     tl.set("#em6", { visibility: "visible" }, 29.480);
     tl.fromTo("#em6", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 29.480);
@@ -58,10 +58,10 @@
     tl.to("#em6", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 31.480);
     tl.set("#em6", { visibility: "hidden" }, 31.680);
     tl.set("#em7", { visibility: "visible" }, 34.200);
-    tl.fromTo("#em7", { scale: 0.1, rotation: -14, opacity: 0, y: 40 }, { scale: 1.14, rotation: 10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 34.200);
+    tl.fromTo("#em7", { scale: 0.1, rotation: -34, opacity: 0, y: 40 }, { scale: 1.14, rotation: -10, opacity: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, 34.200);
     tl.to("#em7", { scale: 1, duration: 0.18, ease: "sine.inOut" }, 34.460);
-    tl.to("#em7", { y: -14, rotation: 15, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 34.600);
-    tl.to("#em7", { scale: 0, rotation: 40, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 36.200);
+    tl.to("#em7", { y: -14, rotation: -5, duration: 1.20, ease: "sine.inOut", yoyo: true, repeat: 1, overwrite: "auto" }, 34.600);
+    tl.to("#em7", { scale: 0, rotation: 20, opacity: 0, duration: 0.2, ease: "back.in(2)", overwrite: "auto" }, 36.200);
     tl.set("#em7", { visibility: "hidden" }, 36.400);
     window.__timelines["emoji"] = tl;
   </script>
