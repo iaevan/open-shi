@@ -1,6 +1,6 @@
 # HOPE Chat Live · S4E8 · Eight Shorts (hook, hold, payoff)
 
-Eight 37-54 s Shorts from *The Art of Giving* (host Andrea Harrison, guest Brigadier General (Ret.) Twanda Young), in the "Spotlight" layout of the S4E6 and S4E7 Shorts: the speaker fills the width in a big card (safe zone x 64-950, y 250-1520, whole heads), the listener is a round bubble on its corner, headline on top that is swapped at every turn of the story, word-synced captions with hero lines, Apple emoji stickers. Final files: `renders/S4E8-short<N>-<slug>.mp4` (not in git; videos live on Google Drive). YouTube copy: [`youtube.md`](youtube.md).
+Eight 38-54 s Shorts from *The Art of Giving* (host Andrea Harrison, guest Brigadier General (Ret.) Twanda Young), in the "Spotlight" layout of the S4E6 and S4E7 Shorts: the speaker fills the width in a big card (safe zone x 64-950, y 250-1520, whole heads), the listener is a round bubble on its corner, headline on top that is swapped at every turn of the story, word-synced captions with hero lines, Apple emoji stickers. Final files: `renders/S4E8-short<N>-<slug>.mp4` (not in git; videos live on Google Drive). YouTube copy: [`youtube.md`](youtube.md).
 
 | # | Short | Takes (episode time) |
 |---|---|---|

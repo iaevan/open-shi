@@ -8,14 +8,14 @@ Host Andrea Harrison, guest Brigadier General (Ret.) Twanda Young (retired U.S. 
 
 | # | File | Length | Title |
 |---|---|---|---|
-| 1 | `S4E8-short1-whats-your-name-then-act-like-one.mp4` | 52 s | He Said She Had No Right to Be in the Military. Her Mom Asked One Question 🎖️ |
+| 1 | `S4E8-short1-whats-your-name-then-act-like-one.mp4` | 53 s | He Said She Had No Right to Be in the Military. Her Mom Asked One Question 🎖️ |
 | 2 | `S4E8-short2-i-flopped-taking-command-of-500-people.mp4` | 54 s | A General Admits She Flopped Her First Day Taking Command of 500 People 🎖️ |
-| 3 | `S4E8-short3-perfectionism-the-silent-killer-of-leadership.mp4` | 47 s | Perfectionism Is the Silent Killer of Leadership (Run Your Own Race) 🏁 |
-| 4 | `S4E8-short4-when-someone-demeans-you-stop-running.mp4` | 46 s | Someone Demeaned You. Do You Quit? A General's Answer: Stop Running 🛑 |
-| 5 | `S4E8-short5-giving-from-a-place-of-lack.mp4` | 53 s | How Do You Give When You Barely Have Enough? A General's Answer 💛 |
-| 6 | `S4E8-short6-who-is-your-doris-woods.mp4` | 45 s | She Got a 48 in English. Her Teacher Saw Something Else. Who Is Your Doris Woods? 📚 |
+| 3 | `S4E8-short3-perfectionism-the-silent-killer-of-leadership.mp4` | 48 s | Perfectionism Is the Silent Killer of Leadership (Run Your Own Race) 🏁 |
+| 4 | `S4E8-short4-when-someone-demeans-you-stop-running.mp4` | 47 s | Someone Demeaned You. Do You Quit? A General's Answer: Stop Running 🛑 |
+| 5 | `S4E8-short5-giving-from-a-place-of-lack.mp4` | 54 s | How Do You Give When You Barely Have Enough? A General's Answer 💛 |
+| 6 | `S4E8-short6-who-is-your-doris-woods.mp4` | 46 s | She Got a 48 in English. Her Teacher Saw Something Else. Who Is Your Doris Woods? 📚 |
 | 7 | `S4E8-short7-the-unicorn-and-the-crickets.mp4` | 43 s | The Military Called Her a Unicorn. Then Came the Crickets 🦗 |
-| 8 | `S4E8-short8-never-give-anyone-the-key-to-your-destiny.mp4` | 37 s | Never Give Anyone the Key to Your Destiny 🔑 |
+| 8 | `S4E8-short8-never-give-anyone-the-key-to-your-destiny.mp4` | 38 s | Never Give Anyone the Key to Your Destiny 🔑 |
 
 General Young's site (as shown in the stream): https://lt3leads.com
 
@@ -235,14 +235,14 @@ Timestamps are minutes:seconds in the YouTube episode, in the order they play. H
 
 | # | Length | Moments in the episode |
 |---|---|---|
-| 1 | 52 s | 22:35–23:13, 23:32–23:46 |
+| 1 | 53 s | 22:35–23:13, 23:32–23:46 |
 | 2 | 54 s | 31:56–32:05, 32:27–32:36, 32:44–32:58, 33:35–33:57 |
-| 3 | 47 s | 15:02–15:08, 15:12–15:20, 15:46–16:01, 16:03–16:16, 16:29–16:33 |
-| 4 | 46 s | 28:16–28:28, 28:29–28:37, 28:59–29:16, 29:20–29:29 |
-| 5 | 53 s | 51:55–52:09, 52:30–53:10 |
-| 6 | 45 s | 47:25–47:28, 47:33–47:56, 47:56–48:10, 48:34–48:40 |
+| 3 | 48 s | 15:02–15:08, 15:12–15:20, 15:46–16:01, 16:03–16:16, 16:29–16:33 |
+| 4 | 47 s | 28:16–28:28, 28:29–28:37, 28:59–29:16, 29:20–29:29 |
+| 5 | 54 s | 51:55–52:09, 52:30–53:10 |
+| 6 | 46 s | 47:25–47:28, 47:33–47:56, 47:56–48:10, 48:34–48:40 |
 | 7 | 43 s | 39:14–39:26, 39:38–39:44, 39:48–40:13 |
-| 8 | 37 s | 59:30–60:07 |
+| 8 | 38 s | 59:30–60:07 |
 
 ## Things to know before you publish
 
