@@ -28,8 +28,8 @@ GOLD = "#C39540"
 AQUA = "#59BFD8"
 
 BIG_X, BIG_W, BIG_Y, BIG_H = 64, 886, 640, 430
-BUB_X, BUB_Y, BUB_D = 701, 955, 230
-CAP_Y, CAP_H = 1190, 290
+BUB_X, BUB_Y, BUB_D = 590, 878, 360    # the listener's circle: big enough that the whole face reads (it straddles the big card's bottom-right corner, clear of the speaker's face and of the captions)
+CAP_Y, CAP_H = 1230, 270
 HOOK_Y = 342
 BRAND_Y = 268
 
@@ -450,9 +450,9 @@ def write_index(cfg, out):
       #bub { position: absolute; left: __UX__px; top: __UY__px; width: __UD__px; height: __UD__px; border-radius: 50%; z-index: 4; background: #1b0c18; box-shadow: 0 16px 40px rgba(10, 0, 8, 0.6); }
       #bubcam { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
       #bubcam video { position: absolute; left: 0; top: 0; width: __UD__px; height: __UD__px; object-fit: cover; opacity: 0; }
-      #bubdim { position: absolute; inset: 0; border-radius: 50%; background: rgba(46, 10, 41, 0.28); pointer-events: none; }
+      #bubdim { position: absolute; inset: 0; border-radius: 50%; background: rgba(46, 10, 41, 0.08); pointer-events: none; }
       #bubring { position: absolute; inset: -5px; border-radius: 50%; border: 5px solid __PEACH__; pointer-events: none; }
-      #bubtags .tag { left: 50%; bottom: -16px; transform: translateX(-50%); height: 36px; font-size: 19px; padding: 0 14px; }
+      #bubtags .tag { left: 50%; bottom: -22px; transform: translateX(-50%); height: 42px; font-size: 22px; padding: 0 18px; }
       #bar { position: absolute; left: 64px; top: 250px; width: 886px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); z-index: 8; overflow: hidden; }
       #bar-fill { position: absolute; inset: 0; border-radius: 4px; background: #ffffff; transform-origin: 0 50%; transform: scaleX(0); }
       #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 7; pointer-events: none; }

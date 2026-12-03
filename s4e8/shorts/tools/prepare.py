@@ -20,9 +20,9 @@ import defs  # noqa: E402
 
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 TILE = {"host": (26, 191), "guest": (653, 191)}     # top-left of each Zoom tile in the 1280x720 stream (tiles are 600x338)
-# inside a tile: the big card is the whole tile above the Zoom name label (label starts at y~290): 600x290 -> 886x430; the bubble is a face square -> 230x230
+# inside a tile: the big card is the whole tile above the Zoom name label (label starts at y~290): 600x290 -> 886x430; the bubble is a head-and-shoulders square -> 360x360
 BIG = (0, 0, 600, 290)
-SQ = {"host": (200, 0, 230, 230), "guest": (180, 0, 250, 250)}
+SQ = {"host": (188, 0, 284, 284), "guest": (188, 0, 284, 284)}   # whole head (hair to chin) centred in the circle, above the Zoom name label
 TARGET_LUFS = -19.0
 VOICE_CHAIN = ("highpass=f=85,afftdn=nr=16:nf=-44:tn=1,"
                "agate=threshold=0.008:ratio=2:range=0.5:attack=15:release=260:knee=4,"
@@ -103,7 +103,7 @@ def prepare(short, overrides=None):
             bx, by, bw, bh = BIG
             vparts.append(f"[{n}t{i}]crop={bw}:{bh}:{bx}:{by},scale=886:430:flags=lanczos,unsharp=5:5:0.8,setsar=1,format=yuv420p[{n}B{i}]")
             sx, sy, sw, sh = SQ[name]
-            vparts.append(f"[{n}u{i}]crop={sw}:{sh}:{sx}:{sy},scale=230:230:flags=lanczos,unsharp=3:3:0.6,setsar=1,format=yuv420p[{n}S{i}]")
+            vparts.append(f"[{n}u{i}]crop={sw}:{sh}:{sx}:{sy},scale=360:360:flags=lanczos,unsharp=3:3:0.6,setsar=1,format=yuv420p[{n}S{i}]")
             pins[n + "B"] += f"[{n}B{i}]"
             pins[n + "S"] += f"[{n}S{i}]"
         gain = max(-8.0, min(18.0, TARGET_LUFS - loudness(t["g0"], t["g1"])))
