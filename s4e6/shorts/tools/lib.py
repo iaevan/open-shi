@@ -399,7 +399,9 @@ def write_index(cfg, out):
         js.append(f'tl.set("#tagB{act}", {{ opacity: 1 }}, {m0:.3f}); tl.set("#tagB{lis}", {{ opacity: 0 }}, {m0:.3f}); '
                   f'tl.set("#tagS{lis}", {{ opacity: 1 }}, {m0:.3f}); tl.set("#tagS{act}", {{ opacity: 0 }}, {m0:.3f});')
         js.append(f'tl.fromTo("#cam", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {m1 - m0:.3f}, ease: "none", immediateRender: {immediate} }}, {m0:.3f});')
-        js.append(f'tl.set("#bub", {{ opacity: 1 }}, {m0:.3f}); tl.set("#vBH", {{ scale: 1 }}, {m0:.3f});')
+        # a freeze window that starts with the take: two sets at the same time resolve in the wrong order, so the bubble would stay on (showing the guest's still)
+        bub0 = 0 if any(a <= m0 + 0.001 for a, _ in t.get("freeze", [])) else 1
+        js.append(f'tl.set("#bub", {{ opacity: {bub0} }}, {m0:.3f}); tl.set("#vBH", {{ scale: 1 }}, {m0:.3f});')
         for a, b in t.get("freeze", []):
             # the guest's picture is a still here (the stream refreshes it every ~2 s): Cheryl, live, fills the big card and the guest bubble steps aside;
             # in a long stretch the shot punches in and out every ~3.4 s so it still moves like a cut
