@@ -1,0 +1,57 @@
+{
+ "dur": 42.886,
+ "groups": 46,
+ "heroes": 7,
+ "emoji": [
+  {
+   "t": 0.3,
+   "name": "unicorn_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 4.04,
+   "name": "door",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 8.12,
+   "name": "briefcase",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 13.8,
+   "name": "hourglass_flowing_sand",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 16.52,
+   "name": "cricket",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.12,
+   "name": "compass",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 29.48,
+   "name": "mag",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 34.2,
+   "name": "dizzy_face",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 37,
+ "missing": []
+}

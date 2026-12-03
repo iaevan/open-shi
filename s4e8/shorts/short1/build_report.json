@@ -1,0 +1,57 @@
+{
+ "dur": 52.48,
+ "groups": 52,
+ "heroes": 7,
+ "emoji": [
+  {
+   "t": 2.28,
+   "name": "no_entry_sign",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 19.7,
+   "name": "key",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 28.34,
+   "name": "pray",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 33.06,
+   "name": "sob",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 38.26,
+   "name": "thinking_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 42.7,
+   "name": "crown",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 45.66,
+   "name": "sparkles",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 50.06,
+   "name": "raised_hands",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 35,
+ "missing": []
+}

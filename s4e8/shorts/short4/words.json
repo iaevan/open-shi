@@ -1,0 +1,590 @@
+[
+ {
+  "id": "w0",
+  "text": "Someone",
+  "start": 0.24,
+  "end": 0.8
+ },
+ {
+  "id": "w1",
+  "text": "that",
+  "start": 0.8,
+  "end": 1.04
+ },
+ {
+  "id": "w2",
+  "text": "is,",
+  "start": 1.04,
+  "end": 1.68
+ },
+ {
+  "id": "w3",
+  "text": "you",
+  "start": 1.68,
+  "end": 1.84
+ },
+ {
+  "id": "w4",
+  "text": "know,",
+  "start": 1.84,
+  "end": 2.24
+ },
+ {
+  "id": "w5",
+  "text": "really",
+  "start": 2.24,
+  "end": 2.56
+ },
+ {
+  "id": "w6",
+  "text": "just",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "id": "w7",
+  "text": "trying",
+  "start": 2.88,
+  "end": 3.2
+ },
+ {
+  "id": "w8",
+  "text": "to",
+  "start": 3.36,
+  "end": 3.6
+ },
+ {
+  "id": "w9",
+  "text": "build.",
+  "start": 3.6,
+  "end": 4.56
+ },
+ {
+  "id": "w10",
+  "text": "And",
+  "start": 4.56,
+  "end": 4.8
+ },
+ {
+  "id": "w11",
+  "text": "every",
+  "start": 4.8,
+  "end": 5.12
+ },
+ {
+  "id": "w12",
+  "text": "time",
+  "start": 5.12,
+  "end": 5.44
+ },
+ {
+  "id": "w13",
+  "text": "they",
+  "start": 5.44,
+  "end": 5.76
+ },
+ {
+  "id": "w14",
+  "text": "come",
+  "start": 5.76,
+  "end": 6.08
+ },
+ {
+  "id": "w15",
+  "text": "up",
+  "start": 6.08,
+  "end": 6.4
+ },
+ {
+  "id": "w16",
+  "text": "against",
+  "start": 6.4,
+  "end": 7.04
+ },
+ {
+  "id": "w17",
+  "text": "someone",
+  "start": 7.04,
+  "end": 7.76
+ },
+ {
+  "id": "w18",
+  "text": "who",
+  "start": 7.76,
+  "end": 8.0
+ },
+ {
+  "id": "w19",
+  "text": "says",
+  "start": 8.0,
+  "end": 8.4
+ },
+ {
+  "id": "w20",
+  "text": "something",
+  "start": 8.4,
+  "end": 8.72
+ },
+ {
+  "id": "w21",
+  "text": "that",
+  "start": 8.72,
+  "end": 8.96
+ },
+ {
+  "id": "w22",
+  "text": "demeans",
+  "start": 8.96,
+  "end": 9.84
+ },
+ {
+  "id": "w23",
+  "text": "them,",
+  "start": 9.84,
+  "end": 10.48
+ },
+ {
+  "id": "w24",
+  "text": "they",
+  "start": 10.88,
+  "end": 11.12
+ },
+ {
+  "id": "w25",
+  "text": "quit",
+  "start": 11.12,
+  "end": 11.52
+ },
+ {
+  "id": "w26",
+  "text": "and",
+  "start": 11.52,
+  "end": 11.76
+ },
+ {
+  "id": "w27",
+  "text": "walk",
+  "start": 11.76,
+  "end": 12.0
+ },
+ {
+  "id": "w28",
+  "text": "away.",
+  "start": 12.0,
+  "end": 12.48
+ },
+ {
+  "id": "w29",
+  "text": "I",
+  "start": 12.96,
+  "end": 13.04
+ },
+ {
+  "id": "w30",
+  "text": "would",
+  "start": 13.04,
+  "end": 13.2
+ },
+ {
+  "id": "w31",
+  "text": "say",
+  "start": 13.2,
+  "end": 13.36
+ },
+ {
+  "id": "w32",
+  "text": "to",
+  "start": 13.36,
+  "end": 13.44
+ },
+ {
+  "id": "w33",
+  "text": "them,",
+  "start": 13.44,
+  "end": 13.68
+ },
+ {
+  "id": "w34",
+  "text": "stop",
+  "start": 13.68,
+  "end": 14.08
+ },
+ {
+  "id": "w35",
+  "text": "running.",
+  "start": 14.08,
+  "end": 15.04
+ },
+ {
+  "id": "w36",
+  "text": "When",
+  "start": 15.68,
+  "end": 16.0
+ },
+ {
+  "id": "w37",
+  "text": "I",
+  "start": 15.92,
+  "end": 16.08
+ },
+ {
+  "id": "w38",
+  "text": "was",
+  "start": 16.08,
+  "end": 16.24
+ },
+ {
+  "id": "w39",
+  "text": "a",
+  "start": 16.24,
+  "end": 16.4
+ },
+ {
+  "id": "w40",
+  "text": "captain",
+  "start": 16.4,
+  "end": 16.96
+ },
+ {
+  "id": "w41",
+  "text": "in",
+  "start": 16.96,
+  "end": 17.28
+ },
+ {
+  "id": "w42",
+  "text": "St.",
+  "start": 17.28,
+  "end": 17.68
+ },
+ {
+  "id": "w43",
+  "text": "Louis,",
+  "start": 17.68,
+  "end": 18.72
+ },
+ {
+  "id": "w44",
+  "text": "I",
+  "start": 18.72,
+  "end": 18.88
+ },
+ {
+  "id": "w45",
+  "text": "had",
+  "start": 18.88,
+  "end": 19.12
+ },
+ {
+  "id": "w46",
+  "text": "a",
+  "start": 19.12,
+  "end": 19.2
+ },
+ {
+  "id": "w47",
+  "text": "major",
+  "start": 19.2,
+  "end": 19.76
+ },
+ {
+  "id": "w48",
+  "text": "over",
+  "start": 19.76,
+  "end": 19.92
+ },
+ {
+  "id": "w49",
+  "text": "me.",
+  "start": 19.92,
+  "end": 20.32
+ },
+ {
+  "id": "w50",
+  "text": "And",
+  "start": 20.78,
+  "end": 21.02
+ },
+ {
+  "id": "w51",
+  "text": "I",
+  "start": 21.34,
+  "end": 21.66
+ },
+ {
+  "id": "w52",
+  "text": "ran",
+  "start": 21.98,
+  "end": 22.94
+ },
+ {
+  "id": "w53",
+  "text": "from",
+  "start": 23.26,
+  "end": 23.58
+ },
+ {
+  "id": "w54",
+  "text": "her.",
+  "start": 23.82,
+  "end": 24.46
+ },
+ {
+  "id": "w55",
+  "text": "I",
+  "start": 24.78,
+  "end": 25.02
+ },
+ {
+  "id": "w56",
+  "text": "took",
+  "start": 25.02,
+  "end": 25.42
+ },
+ {
+  "id": "w57",
+  "text": "another",
+  "start": 25.42,
+  "end": 25.66
+ },
+ {
+  "id": "w58",
+  "text": "tour",
+  "start": 25.66,
+  "end": 26.14
+ },
+ {
+  "id": "w59",
+  "text": "to",
+  "start": 26.14,
+  "end": 26.3
+ },
+ {
+  "id": "w60",
+  "text": "get",
+  "start": 26.3,
+  "end": 26.46
+ },
+ {
+  "id": "w61",
+  "text": "away",
+  "start": 26.46,
+  "end": 26.94
+ },
+ {
+  "id": "w62",
+  "text": "from",
+  "start": 26.94,
+  "end": 27.18
+ },
+ {
+  "id": "w63",
+  "text": "her.",
+  "start": 27.18,
+  "end": 27.82
+ },
+ {
+  "id": "w64",
+  "text": "I",
+  "start": 28.14,
+  "end": 28.38
+ },
+ {
+  "id": "w65",
+  "text": "should",
+  "start": 28.38,
+  "end": 28.62
+ },
+ {
+  "id": "w66",
+  "text": "have",
+  "start": 28.62,
+  "end": 28.86
+ },
+ {
+  "id": "w67",
+  "text": "stayed.",
+  "start": 28.86,
+  "end": 29.82
+ },
+ {
+  "id": "w68",
+  "text": "I",
+  "start": 30.22,
+  "end": 30.38
+ },
+ {
+  "id": "w69",
+  "text": "should",
+  "start": 30.38,
+  "end": 30.54
+ },
+ {
+  "id": "w70",
+  "text": "have",
+  "start": 30.54,
+  "end": 30.78
+ },
+ {
+  "id": "w71",
+  "text": "stayed,",
+  "start": 30.78,
+  "end": 31.5
+ },
+ {
+  "id": "w72",
+  "text": "stood",
+  "start": 31.58,
+  "end": 31.98
+ },
+ {
+  "id": "w73",
+  "text": "flat-footed,",
+  "start": 31.98,
+  "end": 32.7
+ },
+ {
+  "id": "w74",
+  "text": "learned",
+  "start": 32.78,
+  "end": 33.1
+ },
+ {
+  "id": "w75",
+  "text": "the",
+  "start": 33.1,
+  "end": 33.18
+ },
+ {
+  "id": "w76",
+  "text": "lessons",
+  "start": 33.18,
+  "end": 33.58
+ },
+ {
+  "id": "w77",
+  "text": "I",
+  "start": 33.58,
+  "end": 33.74
+ },
+ {
+  "id": "w78",
+  "text": "needed",
+  "start": 33.74,
+  "end": 33.98
+ },
+ {
+  "id": "w79",
+  "text": "to",
+  "start": 33.98,
+  "end": 34.14
+ },
+ {
+  "id": "w80",
+  "text": "have",
+  "start": 34.14,
+  "end": 34.3
+ },
+ {
+  "id": "w81",
+  "text": "learned,",
+  "start": 34.3,
+  "end": 35.1
+ },
+ {
+  "id": "w82",
+  "text": "dealt",
+  "start": 35.66,
+  "end": 36.06
+ },
+ {
+  "id": "w83",
+  "text": "with",
+  "start": 36.06,
+  "end": 36.22
+ },
+ {
+  "id": "w84",
+  "text": "her.",
+  "start": 36.22,
+  "end": 36.54
+ },
+ {
+  "id": "w85",
+  "text": "I",
+  "start": 37.52,
+  "end": 37.68
+ },
+ {
+  "id": "w86",
+  "text": "took",
+  "start": 37.68,
+  "end": 38.08
+ },
+ {
+  "id": "w87",
+  "text": "her",
+  "start": 38.08,
+  "end": 38.32
+ },
+ {
+  "id": "w88",
+  "text": "baggage",
+  "start": 38.32,
+  "end": 39.44
+ },
+ {
+  "id": "w89",
+  "text": "with",
+  "start": 39.76,
+  "end": 40.08
+ },
+ {
+  "id": "w90",
+  "text": "me.",
+  "start": 40.32,
+  "end": 41.44
+ },
+ {
+  "id": "w91",
+  "text": "Don't",
+  "start": 42.4,
+  "end": 42.8
+ },
+ {
+  "id": "w92",
+  "text": "continue",
+  "start": 42.8,
+  "end": 43.44
+ },
+ {
+  "id": "w93",
+  "text": "taking",
+  "start": 43.44,
+  "end": 43.84
+ },
+ {
+  "id": "w94",
+  "text": "people's",
+  "start": 43.84,
+  "end": 44.32
+ },
+ {
+  "id": "w95",
+  "text": "baggage",
+  "start": 44.24,
+  "end": 45.12
+ },
+ {
+  "id": "w96",
+  "text": "with",
+  "start": 45.12,
+  "end": 45.44
+ },
+ {
+  "id": "w97",
+  "text": "you.",
+  "start": 45.44,
+  "end": 46.08
+ }
+]

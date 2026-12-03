@@ -1,0 +1,51 @@
+{
+ "dur": 53.58,
+ "groups": 37,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 10.84,
+   "name": "pleading_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 15.4,
+   "name": "seedling",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 28.66,
+   "name": "money_with_wings",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 36.34,
+   "name": "gift",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 39.14,
+   "name": "zipper_mouth_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 42.76,
+   "name": "heart",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 51.88,
+   "name": "sunrise",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 38,
+ "missing": []
+}

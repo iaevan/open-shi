@@ -1,0 +1,57 @@
+{
+ "dur": 47.723,
+ "groups": 42,
+ "heroes": 8,
+ "emoji": [
+  {
+   "t": 3.24,
+   "name": "warning",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 13.4,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 16.12,
+   "name": "dart",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 19.64,
+   "name": "hourglass_flowing_sand",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 26.98,
+   "name": "mountain",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 31.22,
+   "name": "money_with_wings",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 39.46,
+   "name": "compass",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 46.2,
+   "name": "handshake",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 43,
+ "missing": []
+}
