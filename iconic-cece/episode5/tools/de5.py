@@ -119,7 +119,7 @@ def render(spec, t, readers):
         if al <= .002: continue
         cx, cy, hh = track(L["keys"], t); breathe = 1 + .006 * math.sin((t - L["t_in"]) * 2 * math.pi / 5.5)
         mask, G, box = get_shape(L["shape"], L.get("base_h", 800)); sc = hh / L.get("base_h", 800) * breathe
-        if L["shape"].startswith("text:"): sc = min(sc, 1700 / box[0] * breathe)                       # a word always fits the frame
+        if L["shape"].startswith("text:"): sc = min(sc, 1700 * W / 1920 / box[0] * breathe)               # a word always fits the frame (1700 px at the episode's 1920)
         R = _warp_into(mask, cx, cy, sc); Gs = _warp_into(G, cx, cy, sc)
         # the fill: footage frame, sized to cover the shape box, moving at 0.7 of the outline's motion
         fr = readers(L["clip"]).get((t - L["t_in"]) * 30)

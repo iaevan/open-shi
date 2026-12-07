@@ -16,7 +16,7 @@ from lt import font, sstep, sm5, eout, ramp
 from e5common import EP, KIT, STING, FPS, W, H, INK, GOLD, GOLD_DK, CREAM, PLUM, PLUM_DK, bgr
 from world5 import MUTED, tape_x, TAPE_Y, TAPE_H
 
-TL = json.load(open(f"{EP}/timeline.json")); SHOTS = TL["shots"]; TOTAL = TL["total"]
+TL = json.load(open(os.environ.get("E5_TL", f"{EP}/timeline.json"))); SHOTS = TL["shots"]; TOTAL = TL["total"]          # E5_TL: another plan (the trailer)
 lt.TABLE_RECT = [-5600, -4700, 9500, 4100]
 
 # ------------------------------------------------------------------------------------------------------------------- finishing
@@ -31,7 +31,7 @@ del _yy, _xx
 def to8(f): return np.clip(f * 255 + .5, 0, 255).astype(np.uint8)
 
 # ------------------------------------------------------------------------------------------------------------------- the light table: world, camera path, light, loupes, tags
-TAG_STY = {"head": ("Montserrat_700Bold", 30, INK, .06), "sub": ("Montserrat_500Medium", 25, MUTED, 0.0), "mono": ("JetBrainsMono-Medium", 21, MUTED, .14)}
+TAG_STY = {"big": ("Montserrat_700Bold", 40, INK, .06), "head": ("Montserrat_700Bold", 30, INK, .06), "sub": ("Montserrat_500Medium", 25, MUTED, 0.0), "mono": ("JetBrainsMono-Medium", 21, MUTED, .14)}
 class Table:
     def __init__(self):
         T = dict(TL["cues"]); cap = cv2.VideoCapture(f"{EP}/clips/cbs_ch1.mp4"); ok, fr = cap.read(); cap.release(); assert ok; T["cbs_first"] = fr
@@ -43,7 +43,8 @@ class Table:
         self.slip_names = {sl["name"] for sl in TL["slips"]}
         for sl in TL["slips"]:
             o = world5.slip(sl["name"], sl["cx"], sl["cy"], sl["rot"], sl["header"], sl["source"], sl["words"]); a, b = sl.get("slide_in", (sl["t_in"], sl["t_in"] + .6)); cx, cy, r = sl["cx"], sl["cy"], sl["rot"]
-            o.track = [(a, cx + 260, cy + 1500, r + 7), (b, cx, cy, r), (sl["t_out"], cx, cy, r), (sl["t_out"] + .9, cx - 300, cy + 1600, r - 6)]; o.visible = (a - .05, sl["t_out"] + 1.0)
+            fx, fy, fr = sl.get("from", (260, 1500, 7))                     # where it slides in from (offset); the episode: from below
+            o.track = [(a, cx + fx, cy + fy, r + fr), (b, cx, cy, r), (sl["t_out"], cx, cy, r), (sl["t_out"] + .9, cx - 300, cy + 1600, r - 6)]; o.visible = (a - .05, sl["t_out"] + 1.0)
             self.objs.append(o); self.by[o.name] = o
         # prints moved during a shot (the school photo slides out from under the family photograph)
         tshots = [s for s in SHOTS if s["k"] == "T"]
@@ -57,14 +58,17 @@ class Table:
             if s["k"] != "T": continue
             cont = i > 0 and SHOTS[i - 1]["k"] == "T"
             for j, (t, tgt, d) in enumerate(s["cam"]):
-                jump = j == 0 and not cont
-                if j == 0 and cont and d < .5: d = 1.9                         # table shot after table shot: glide, do not cut
+                jump = j == 0 and (not cont or s.get("cut", False))          # "cut": a table shot that starts with a hard cut (the trailer)
+                if j == 0 and cont and d < .5 and not s.get("cut", False): d = 1.9                         # table shot after table shot: glide, do not cut
                 keys.append((t, tgt, d, jump))
         keys.sort(key=lambda k: k[0]); self.segs = []
         for t, tgt, d, jump in keys:
             x, y, z = self.cam_target(tgt, t + d)
             if jump or not self.segs: self.segs.append((t, 0.0, (x, y, z), (x, y, z), 0.0)); continue
-            s0 = self.cam_eval(t); dist = math.hypot(x - s0[0], y - s0[1]); span = dist * min(z, s0[2])
+            s0 = self.cam_eval(t)
+            if tgt[0] == "pivot":                                              # zoom about a screen point (tgt[1] px below the centre): the table under it stays put
+                py = s0[1] + tgt[1] / s0[2]; self.segs.append((t, d, s0, (s0[0], py - tgt[1] / z, z), ("pivot", tgt[1], py))); continue
+            dist = math.hypot(x - s0[0], y - s0[1]); span = dist * min(z, s0[2])
             arc = float(np.clip((span - 900) / 6000, 0, .36)) if d >= 1.2 else 0.0
             self.segs.append((t, d, s0, (x, y, z), arc))
         self.seg_t = [s[0] for s in self.segs]
@@ -80,6 +84,7 @@ class Table:
             elif isinstance(o, world5.Thing): o.at(t_end)
             x, y = o.frac2w(tgt[2], tgt[3]); return x, y, tgt[4]
         if k == "tape": return tape_x(tgt[1]), TAPE_Y + tgt[3], tgt[2]
+        if k == "pivot": return None, None, tgt[2]
         return tgt[1], tgt[2], tgt[3]
     def anchor(self, tgt, lead_dy=-1):
         if tgt[0] == "o": return self.by[tgt[1]].frac2w(tgt[2], tgt[3])
@@ -90,7 +95,10 @@ class Table:
         if i < 0: return self.segs[0][2]
         t0, d, a, b, arc = self.segs[i]
         if d <= 0 or t >= t0 + d: return b
-        e = sm5((t - t0) / d); z = math.exp(math.log(a[2]) + (math.log(b[2]) - math.log(a[2])) * e) * (1 - arc * math.sin(math.pi * e))
+        e = sm5((t - t0) / d)
+        if isinstance(arc, tuple):                                             # pivot: log zoom, the camera slides so the pivot's table point keeps its place
+            z = math.exp(math.log(a[2]) + (math.log(b[2]) - math.log(a[2])) * e); return a[0], arc[2] - arc[1] / z, z
+        z = math.exp(math.log(a[2]) + (math.log(b[2]) - math.log(a[2])) * e) * (1 - arc * math.sin(math.pi * e))
         return a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, z
     def cam(self, t):
         x, y, z = self.cam_eval(t)
@@ -349,7 +357,7 @@ def draw_lts(f, t):
     for t0, t1, im in LTS:
         a = ramp(t, t0, t0 + .6) * (1 - ramp(t, t1 - .5, t1))
         if a <= .01: continue
-        lh, lw = im.shape[:2]; y0 = 830; x0 = int(96 - (1 - a) * 80)
+        lh, lw = im.shape[:2]; y0 = H - 250; x0 = int(96 - (1 - a) * 80)
         r = im[..., :3][..., ::-1].astype(np.float32); al = im[..., 3:4].astype(np.float32) / 255 * a; roi = f[y0:y0 + lh, x0:x0 + lw].astype(np.float32)
         f[y0:y0 + lh, x0:x0 + lw] = (roi * (1 - al) + r * al).astype(np.uint8)
     return f
@@ -365,6 +373,7 @@ class Sting:
         if ok: self.last = fr
         return self.last if self.last is not None else np.zeros((H, W, 3), np.uint8)
 
+EXTRA = {}                                                                    # more shot kinds, registered by another film (the trailer's end card)
 class Engine:
     def __init__(self): self.table = None; self.stings = {}; self.t0s = [s["t0"] for s in SHOTS]
     def idx(self, t):
@@ -380,12 +389,14 @@ class Engine:
             if self.table is None: self.table = Table()
             f = to8(self.table.render(t)); return cv2.multiply(cv2.LUT(f, LUT), VIG_T, scale=1 / 255)
         if k == "D": return cv2.multiply(cv2.LUT(to8(render_D(s, t)), LUT), VIG_D, scale=1 / 255)
-        return to8({"C": render_C, "X": render_X, "credits_card": render_card, "credits_roll": render_roll}[k](s, t))
+        fn = {"C": render_C, "X": render_X, "credits_card": render_card, "credits_roll": render_roll}.get(k) or EXTRA[k]
+        return to8(fn(s, t))
     def frame(self, t, n):
         k = self.idx(t); s = SHOTS[k]; f = self.shot_frame(k, t)
         if k > 0:
             p = SHOTS[k - 1]; pk, ck = p["k"], s["k"]
             xf = 0.0 if "sting" in (pk, ck) or (pk == ck == "T") else .7 if {pk, ck} <= {"T", "D"} else .5
+            xf = s.get("xin", xf)                                              # the trailer cuts on the beat
             if xf and t < s["t0"] + xf:
                 a = (t - s["t0"]) / xf; g = self.shot_frame(k - 1, t)
                 if {pk, ck} <= {"T", "D"}:                                   # luma dissolve: the incoming picture's light arrives first
