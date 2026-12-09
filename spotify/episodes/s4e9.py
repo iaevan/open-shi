@@ -56,11 +56,13 @@ EPISODE = {
     },
     # Spelling fixes for the transcript (the recogniser's usual mistakes on this recording), applied in order.
     "transcript_fixes": [
-        (r"\bCheryl Poland\b", "Cheryl Pullins"),
+        (r"\bCheryl (?:Poland|Polins)\b", "Cheryl Pullins"),
         (r"\bNext Fold\b", "NextFold"),
         (r"\bHyathan\b", "Hyacinth"),
-        (r"\bI'm highest and what\b", "I'm Hyacinth and what"),
-        (r"\bwant highest doing\b", "want Hyacinth doing"),
+        (r"\bHyatt is good\.", "Hyacinth."),
+        (r"\bwant His and Junior Laundry\. Now,", "want Hyacinth doing your laundry now."),
+        (r"\bHyacinth Tucker\. also known\b", "Hyacinth Tucker, also known"),
+        (r"\bthe art of living\. Well,", "the art of living well,"),
         (r"\bjust shit by shit\b", "just bit by bit"),
         (r"\bto laundry\. Basketdelivery\.com\b", "to laundrybasketdelivery.com"),
     ],
