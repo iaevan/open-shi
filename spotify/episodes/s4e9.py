@@ -1,8 +1,10 @@
 """S4E9 · The Art of Reinvention with Hyacinth Tucker: edit plan for the Spotify cut.
 
 The source is a single MP4 (downloaded from Drive into spotify/.cache/s4e9_source.mp4, git-ignored). A clean, short
-stream with no connection drops, so the cuts are two: the host pointing at the on-screen LinkedIn card, and the
-"don't go away, I'll be with you in a moment" green-room goodbye before the closing. Each cut point was test-joined and
+stream with no connection drops, so there are two content cuts: the host pointing at the on-screen LinkedIn card, and the
+"don't go away, I'll be with you in a moment" green-room goodbye before the closing. The first entry in the list is
+not a content cut but a pause trim by hand: the automatic one at 1257 s landed in the middle of the host's in-breath
+before "How did you balance" (a 25 dB step in room noise), so the quiet is trimmed just before the breath instead. Each content cut point was test-joined and
 transcribed before being chosen (the ASR word times drift), so both joins read cleanly in a transcript of the joined
 audio. The host this time is Cheryl Pullins (as in S4E2); the bumpers name both hosts.
 """
@@ -22,6 +24,8 @@ EPISODE = {
     "end_fade": 0.08,
 
     "cuts": [
+        dict(a=1257.38, b=1257.78, xf=0.012,
+             note='Pause trim by hand (no words): the quiet before the host\'s in-breath at "How did you balance, if you will", so the breath keeps its natural start.'),
         dict(a=1937.45, b=1940.00, xf=0.012, pad=0.20,
              note='On-screen reference: drops "Your LinkedIn is flashed up on the screen." so "...definitely come hang '
                   'out with me on LinkedIn as well. Absolutely. And actually, that\'s where I see you the most on '
