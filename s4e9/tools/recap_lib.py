@@ -1064,7 +1064,21 @@ def write_index(cfg, out):
     dur = cfg["dur"]
     bub_x, bub_y = CARD_X + CARD_W - BUB_D + 22, CARD_Y + CARD_H - BUB_D + 10
     bubble_js = ["tl.set(\"#bub\", { opacity: 0 }, 0);"]
-    for a, b in cfg.get("bubble", []):      # (start, end) while the guest is on the big frame: the host's face pops in, and out again
+    # the chapter-title card (write_chapters: the slam, `hold` s from each chapter's start) is wider than the space left
+    # beside the circle, so the circle waits for it to fade out and pops in right after (otherwise it cuts the title short)
+    slams = [(ch["t0"], ch["t0"] + max(1.4, 0.5 + 0.3 * len(ch["title"].split()) + 0.15)) for ch in cfg["chapters"]]
+    windows = []
+    for a, b in cfg.get("bubble", []):      # (start, end) while the guest is on the big frame, minus the title cards inside it
+        cur = a
+        for s0, s1 in slams:
+            if s1 <= cur or s0 >= b:
+                continue
+            if s0 - cur > 0.5:              # the circle runs until the title card opens
+                windows.append((cur, s0))
+            cur = max(cur, s1 + 0.25)       # the title card fades over 0.3 s after `hold`; the circle pops in once it is gone
+        if b - cur > 0.5:
+            windows.append((cur, b))
+    for a, b in windows:                    # the host's face pops in, and out again
         bubble_js.append(f'tl.fromTo("#bub", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }}, {a + 0.05:.3f});')
         bubble_js.append(f'tl.to("#bub", {{ opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }}, {b - 0.2:.3f});')
     # the speaker frame: one montage video (already cropped and cut), shown in a rounded card
