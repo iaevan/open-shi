@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ICONIC Moment of Courage · Marla Gibbs</title>
+<style>html,body{margin:0;background:#140A16;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// ICONIC: Her Story · "Moment of Courage" reel, Episode 3 (Marla Gibbs). 1080x1920, 30 fps, 30.0 s.
+// Page contract of lemo-opuscar (core/README.md): window.DUR, window.render(t), window.READY, window.TEXTS(t).
+// Picture: frames cut from the film by tools/prepare.py (.cache/frames/<seg>/NNNN.jpg). Sound: out/mix.wav, muxed after.
+const W = 1080, H = 1920;
+const C = { gold: '#D6B060', cream: '#FAEED6', plum: '#4A2048', magenta: '#B2206F', ink: '#140A16' };
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const TL = await (await fetch('timeline.json')).json();
+const CAPS = await (await fetch('captions.json')).json();
+const FPS = TL.fps;
+let acc = 0;
+const SEG = TL.segments.map(s => { const o = { ...s, t0: acc / FPS, t1: (acc + s.frames) / FPS }; acc += s.frames; return o; });
+const DUR = acc / FPS;
+const END = SEG.find(s => s.shot === 'end');
+CAPS[CAPS.length - 1].b = Math.min(CAPS[CAPS.length - 1].b, END.t0);   // the last line leaves with the interview
+
+// fonts and the logo
+const FONTS = [['PF', 'PlayfairDisplay_700Bold', 'normal'], ['PFI', 'PlayfairDisplay_700Bold_Italic', 'italic'],
+  ['PFIR', 'PlayfairDisplay_400Regular_Italic', 'italic'], ['MS5', 'Montserrat_500Medium', 'normal'], ['MS6', 'Montserrat_600SemiBold', 'normal']];
+await Promise.all(FONTS.map(async ([fam, file, style]) => {
+  const f = new FontFace(fam, `url(assets/fonts/${file}.ttf)`, { style }); await f.load(); document.fonts.add(f);
+}));
+const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('missing ' + src)); i.src = src; });
+const LOGO = await img('assets/logo.png');
+
+// frame cache: load on demand, keep a few around
+const cache = new Map();
+const frame = (seg, n) => {
+  const k = seg.id + n;
+  if (!cache.has(k)) {
+    cache.set(k, img(`.cache/frames/${seg.id}/${String(n + 1).padStart(4, '0')}.jpg`));
+    if (cache.size > 24) cache.delete(cache.keys().next().value);
+  }
+  return cache.get(k);
+};
+
+// helpers
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const fadeIn = (t, a, d = 0.35) => ease((t - a) / d);
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function spaced(text, x, y, px, track, font, color, align = 'center') {   // letter-spaced caps
+  g.font = `${px}px ${font}`; g.fillStyle = color; g.textBaseline = 'alphabetic';
+  const ws = [...text].map(ch => g.measureText(ch).width), tw = ws.reduce((a, b) => a + b, 0) + track * (ws.length - 1);
+  let cx = align === 'center' ? x - tw / 2 : x;
+  [...text].forEach((ch, i) => { g.textAlign = 'left'; g.fillText(ch, cx, y); cx += ws[i] + track; });
+  g.textAlign = 'center';
+  return tw;
+}
+
+function background(t) {
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#22102a'); lg.addColorStop(0.28, '#170a19'); lg.addColorStop(0.6, '#0e060f'); lg.addColorStop(1, '#0b050c');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const rg = g.createRadialGradient(W / 2, 330, 20, W / 2, 330, 700);   // plum glow behind the title, slowly breathing
+  rg.addColorStop(0, `rgba(74,32,72,${0.5 + 0.08 * Math.sin(t * 0.9)})`); rg.addColorStop(1, 'rgba(74,32,72,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+}
+
+function header(t, seg) {
+  const a = seg.shot === 'end' ? 1 - fadeIn(t, seg.t0, 0.25) : 1;
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a;
+  const lw = 340, lh = lw * LOGO.height / LOGO.width;
+  g.drawImage(LOGO, (W - lw) / 2, 170, lw, lh);
+  const kw = spaced('MOMENT OF COURAGE', W / 2, 282, 26, 9, 'MS6', C.gold);
+  g.fillStyle = C.gold; g.fillRect(W / 2 - kw / 2 - 70, 273, 50, 2); g.fillRect(W / 2 + kw / 2 + 20, 273, 50, 2);
+  // headline: the question until Marla answers it
+  const D = SEG.find(s => s.id === 'D');
+  const q = t < D.t0;
+  const k = q ? 1 : fadeIn(t, D.t0, 0.4);   // the question is there from frame 0 (it is the thumbnail)
+  const lines = q ? [['Is it ever too late', 'PF', C.cream], ['to begin?', 'PFI', C.gold]]
+                  : [['Marla Gibbs,', 'PF', C.cream], ['in her own words', 'PFI', C.gold]];
+  g.globalAlpha = a * k; g.textAlign = 'center';
+  const dy = (1 - k) * 18;
+  lines.forEach(([s, f, col], i) => { g.font = `68px ${f}`; g.fillStyle = col; g.fillText(s, W / 2, 392 + i * 80 + dy); });
+  g.restore();
+}
+
+// the picture box for each kind of shot (centre of the stage at y 900)
+const BOX = { mog: { w: 1000, h: 460 }, closeup: { w: 1000, h: 720 }, pbs: { w: 1000, h: 720 } };
+async function picture(t, seg, alpha = 1) {
+  const n = Math.min(seg.frames - 1, Math.round((t - seg.t0) * FPS));
+  const im = await frame(seg, n);
+  const b = BOX[seg.shot], x = (W - b.w) / 2, y = 900 - b.h / 2;
+  const p = (t - seg.t0) / (seg.t1 - seg.t0), z = 1 + 0.04 * p;   // slow push-in
+  const pop = seg.t0 === 0 ? 1 : fadeIn(t, seg.t0, 0.22), s0 = 0.985 + 0.015 * pop;
+  g.save();
+  g.translate(W / 2, 900); g.scale(s0, s0); g.translate(-W / 2, -900);
+  if (seg.shot === 'mog') {
+    // the film's own motion graphics sit on the same plum: feather the edges into the background
+    const off = new OffscreenCanvas(b.w, b.h), o = off.getContext('2d');
+    o.drawImage(im, (b.w - b.w * z) / 2, (b.h - b.h * z) / 2, b.w * z, b.h * z);
+    o.globalCompositeOperation = 'destination-in';   // elliptical feather
+    o.save(); o.translate(b.w / 2, b.h / 2); o.scale(1, b.h / b.w);
+    const rm = o.createRadialGradient(0, 0, b.w * 0.42, 0, 0, b.w * 0.5); rm.addColorStop(0, '#000'); rm.addColorStop(1, 'rgba(0,0,0,0)');
+    o.fillStyle = rm; o.fillRect(-b.w / 2, -b.w / 2, b.w, b.w); o.restore();
+    g.globalAlpha = pop * alpha; g.drawImage(off, x, y);
+  } else {
+    g.globalAlpha = pop * alpha;
+    g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 18;
+    rr(x, y, b.w, b.h, 26); g.fillStyle = '#000'; g.fill(); g.shadowColor = 'transparent';
+    g.save(); rr(x, y, b.w, b.h, 26); g.clip();
+    const ax = 0.5, ay = seg.shot === 'pbs' ? 0.42 : 0.4;   // push in toward the face
+    g.drawImage(im, x - (z - 1) * b.w * ax, y - (z - 1) * b.h * ay, b.w * z, b.h * z);
+    g.restore();
+    rr(x + 1, y + 1, b.w - 2, b.h - 2, 25); g.strokeStyle = 'rgba(214,176,96,0.75)'; g.lineWidth = 2; g.stroke();
+  }
+  g.restore();
+  if (seg.shot === 'pbs') {   // credit for the interview, as in the film
+    const k = fadeIn(t, seg.t0 + 0.4, 0.4) * alpha; g.save(); g.globalAlpha = k;
+    const ly = 900 + b.h / 2 + 30;
+    g.fillStyle = C.gold; g.fillRect(x + 6, ly, 3, 34);
+    const tw = spaced('PBS AMERICAN MASTERS, 2015', x + 24, ly + 26, 22, 5, 'MS5', 'rgba(250,238,214,0.8)', 'left');
+    g.restore();
+  }
+}
+
+function captions(t) {
+  const p = CAPS.find(c => t >= c.a && t < c.b);
+  if (!p) return;
+  const px = 62, maxW = 900, lineH = 80, cy = 1440;
+  g.font = `${px}px PF`;
+  const sp = g.measureText(' ').width;
+  const rows = [[]]; let rw = 0;   // wrap
+  for (const w of p.words) {
+    const ww = g.measureText(w.t).width;
+    if (rows[rows.length - 1].length && rw + sp + ww > maxW) { rows.push([]); rw = 0; }
+    rows[rows.length - 1].push({ ...w, ww }); rw += (rw ? sp : 0) + ww;
+  }
+  const k = p.a < 0.05 ? 1 : fadeIn(t, p.a, 0.14), y0 = cy - (rows.length - 1) * lineH / 2 + (1 - k) * 14;
+  rows.forEach((r, i) => {
+    const tw = r.reduce((s, w) => s + w.ww, 0) + sp * (r.length - 1);
+    let x = W / 2 - tw / 2;
+    for (const w of r) {
+      const on = t >= w.a - 0.03;
+      g.globalAlpha = k * (on ? 1 : 0.38);
+      g.font = `${px}px ${w.gold ? 'PFI' : 'PF'}`;
+      g.lineWidth = 10; g.strokeStyle = 'rgba(20,10,22,0.85)'; g.lineJoin = 'round';
+      g.strokeText(w.t, x, y0 + i * lineH);
+      g.fillStyle = w.gold && on ? C.gold : C.cream; g.fillText(w.t, x, y0 + i * lineH);
+      x += w.ww + sp;
+    }
+  });
+  g.globalAlpha = 1;
+}
+
+function endCard(t, seg) {
+  const u = t - seg.t0;
+  g.save(); g.textAlign = 'center';
+  const a1 = fadeIn(u, 0.05, 0.4), a2 = fadeIn(u, 0.2, 0.4), a3 = fadeIn(u, 0.35, 0.4);
+  const lw = 640, lh = lw * LOGO.height / LOGO.width;
+  g.globalAlpha = a1; g.drawImage(LOGO, (W - lw) / 2, 640 - (1 - a1) * 20, lw, lh);
+  g.globalAlpha = a2;
+  const ew = spaced('EPISODE 3  ·  MARLA GIBBS', W / 2, 820, 28, 7, 'MS6', C.gold);
+  g.font = '92px PFI'; g.fillStyle = C.cream; g.fillText("It's Never Too Late", W / 2, 950);
+  g.globalAlpha = a3;
+  const bw = 700, bh = 104, bx = (W - bw) / 2, by = 1060;
+  rr(bx, by, bw, bh, bh / 2); g.fillStyle = C.gold; g.fill();
+  g.font = '40px MS6'; g.fillStyle = C.ink; g.fillText('Full episode on YouTube', W / 2, by + 66);
+  g.globalAlpha = a3 * 0.7;
+  spaced('PRESENTED BY HOPE MEDIA GROUP', W / 2, 1250, 20, 6, 'MS5', C.cream);
+  g.restore();
+}
+
+window.DUR = DUR;
+window.render = async t => {
+  const seg = SEG.find(s => t >= s.t0 && t < s.t1) || SEG[SEG.length - 1];
+  background(t);
+  header(t, seg);
+  if (seg.shot === 'end') {
+    const prev = SEG[SEG.indexOf(seg) - 1], fo = 1 - fadeIn(t, seg.t0, 0.3);   // the last interview frame fades out under the card
+    if (fo > 0) await picture(prev.t1 - 1 / FPS, prev, fo);
+    endCard(t, seg);
+  } else {
+    await picture(t, seg);
+    captions(t);
+  }
+};
+// every text on screen at t, with its box (a pure function of t, as readcheck asks; captions are checked by their .srt)
+window.TEXTS = t => {
+  const seg = SEG.find(s => t >= s.t0 && t < s.t1) || SEG[SEG.length - 1], D = SEG.find(s => s.id === 'D'), out = [];
+  if (seg.shot !== 'end' || t < seg.t0 + 0.25) {
+    out.push({ id: 'kicker', text: 'ICONIC · MOMENT OF COURAGE', x0: 300, y0: 165, x1: 780, y1: 290 });
+    out.push(t < D.t0 ? { id: 'headline-q', text: 'Is it ever too late to begin?', x0: 200, y0: 330, x1: 880, y1: 490 }
+                      : { id: 'headline-a', text: 'Marla Gibbs, in her own words', x0: 200, y0: 330, x1: 880, y1: 490 });
+  }
+  if (seg.shot === 'pbs' && t >= seg.t0 + 0.4) out.push({ id: 'credit', text: 'PBS American Masters, 2015', x0: 64, y0: 1290, x1: 560, y1: 1324 });
+  if (seg.shot === 'end') out.push(
+    { id: 'end-ep', text: 'Episode 3 · Marla Gibbs', x0: 300, y0: 790, x1: 780, y1: 830 },
+    { id: 'end-title', text: "It's Never Too Late", x0: 140, y0: 870, x1: 940, y1: 975 },
+    { id: 'end-cta', text: 'Full episode on YouTube', x0: 190, y0: 1060, x1: 890, y1: 1164 });
+  return out;
+};
+await window.render(0);
+window.READY = true;
+</script></body></html>

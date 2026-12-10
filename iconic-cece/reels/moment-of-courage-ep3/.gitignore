@@ -1,0 +1,6 @@
+.cache/
+out/
+stills/
+events.json
+*.mp4
+*.wav

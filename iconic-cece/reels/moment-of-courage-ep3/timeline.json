@@ -1,0 +1,82 @@
+{
+ "source": "Marla Gibbs_ It's Never Too Late _ ICONIC_ Her Story, Ep. 3.mp4 (1280x720, 30 fps, 26:05; Google Drive)",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "segments": [
+  {
+   "id": "A",
+   "shot": "mog",
+   "frames": 177,
+   "audio_in": 431.95,
+   "pic_in": 432.4,
+   "note": "narration: There is a particular courage required to become a beginner when you're no longer young."
+  },
+  {
+   "id": "B",
+   "shot": "mog",
+   "frames": 110,
+   "audio_in": 442.8,
+   "pic_in": 443.0,
+   "note": "narration: To audition without knowing whether you'll be chosen."
+  },
+  {
+   "id": "C",
+   "shot": "closeup",
+   "frames": 84,
+   "audio_in": 453.98,
+   "pic_in": 454.4,
+   "note": "narration: Marla took those chances. (b-roll: Television Academy Foundation interview, 2006)"
+  },
+  {
+   "id": "D",
+   "shot": "pbs",
+   "frames": 439,
+   "audio_in": 1159.0,
+   "pic_in": 1159.0,
+   "note": "Marla Gibbs in her own words, PBS American Masters archive interview, 2015"
+  },
+  {
+   "id": "E",
+   "shot": "end",
+   "frames": 90,
+   "audio_in": 1561.8,
+   "pic_in": null,
+   "note": "end card over the last 3.0 s of the series outro sting (the theme's ending)"
+  }
+ ],
+ "crops": {
+  "mog": {
+   "x": 64,
+   "y": 180,
+   "w": 1152,
+   "h": 530,
+   "out": [
+    1000,
+    460
+   ]
+  },
+  "closeup": {
+   "x": 110,
+   "y": 0,
+   "w": 1000,
+   "h": 720,
+   "out": [
+    1000,
+    720
+   ]
+  },
+  "pbs": {
+   "x": 458,
+   "y": 86,
+   "w": 530,
+   "h": 382,
+   "out": [
+    1000,
+    720
+   ]
+  }
+ }
+}
