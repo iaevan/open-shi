@@ -85,7 +85,7 @@ Recap length 1:56.5 (116.5 s): 2.8 s title sting, 106.5 s of conversation in 10 
 | 1:28 | **07 One step this week** | "Think about what reinvention looks like for you… if you're doing the same thing that you're doing now in five years from now, is that where you want to be?" Then Cheryl's sign-off: "Until next time, we'll see you." (29:39 – 29:55, 33:43 – 33:49) |
 | 1:49 | **Call to action** | *Watch the full conversation* · Watch the live replay · Streamed live on HOPE Chat Live · myhopemag.com |
 
-**Cheryl's face is on screen the whole time.** While Hyacinth is on the big frame, Cheryl's live face rides on its bottom-right corner as a 250 px circle (named CHERYL); when Cheryl is speaking (the introduction and the sign-off) she is the big frame. I checked dense frames of every Hyacinth segment: the circle never touches Hyacinth's face (closest gap about 70 px).
+**Cheryl's face is on screen throughout.** While Hyacinth is on the big frame, Cheryl's live face rides on its bottom-right corner as a 250 px circle (named CHERYL); when Cheryl is speaking (the introduction and the sign-off) she is the big frame. The only gaps are the first ~1.5 s of each chapter, while its title card is up (the circle would otherwise cut the title short); it pops back in as the card fades. I checked dense frames of every Hyacinth segment: the circle never touches Hyacinth's face (closest gap about 70 px).
 
 **Hyacinth is never frozen in the recap.** I scanned the full recording for stretches where her picture stops refreshing: 1.5% of her frames are repeats and there are no stretches of a second or longer, so no connection-issue freeze and no indicator in this cut.
 
