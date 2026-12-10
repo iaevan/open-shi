@@ -1,0 +1,317 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .beat {
+      position: absolute;
+    }
+    .sticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(91, 19, 78, 0.35), 0 0 0 5px #F6F3E9;
+    }
+    .st-icon {
+      font-size: 60px;
+      line-height: 1;
+    }
+    .st-text {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      line-height: 1.14;
+    }
+    .st-text em {
+      font-family: "Playfair Display", serif;
+      font-style: normal;
+      font-weight: 800;
+    }
+    .cc {
+      position: relative;
+      padding: 20px 26px 22px;
+      border-radius: 28px;
+      background: #fffdf8;
+      color: #5B134E;
+      border-top: 14px solid #DE6384;
+      box-shadow: 0 16px 40px rgba(91, 19, 78, 0.38);
+    }
+    .cc-title {
+      font-family: "Playfair Display", serif;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.05;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 3px dotted rgba(91, 19, 78, 0.28);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .chip {
+      display: none;
+      align-items: center;
+      padding: 8px 22px 10px;
+      border-radius: 999px;
+      background: #FFD9EA;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .big {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.22;
+    }
+    .stat .lbl {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .quote .qm {
+      position: absolute;
+      left: 18px;
+      top: -26px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1;
+    }
+    .quote .qt {
+      padding-top: 44px;
+      font-family: "Playfair Display", serif;
+      font-style: normal;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .quote .qt em {
+      font-style: normal;
+    }
+    .quote .qw {
+      margin-top: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cf-origin {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .cf {
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+    <div id="bt-st1" class="clip beat" data-start="3.050" data-duration="2.400" data-track-index="1" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st1-in" class="sticker" style="background: #B9378D"><span class="st-icon">👋🏾</span><span class="st-text" style="font-size: 38px">Meet <em>Hyacinth Tucker</em></span></div>
+    </div>
+    <div id="bt-ch2" class="clip beat" data-start="5.650" data-duration="8.820" data-track-index="2" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch2-in" class="cc" style="border-top-color: #B9378D"><div class="cc-title" style="color: #B9378D">Also known as…</div><div class="chips"><span id="bt-ch2-c0" class="chip">The Laundry Fairy Godmother</span><span id="bt-ch2-c1" class="chip">U.S. Army veteran</span></div></div>
+    </div>
+    <div id="bt-st3" class="clip beat" data-start="14.520" data-duration="2.280" data-track-index="3" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st3-in" class="sticker" style="background: #B9378D"><span class="st-icon">🎖️</span><span class="st-text" style="font-size: 38px">Thank you <em>for your service</em></span></div>
+    </div>
+    <div id="bt-cf4" class="clip beat" data-start="9.620" data-duration="1.500" data-track-index="4" style="left: 540px; top: 1000px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf4-in" class="cf-origin"><span id="bt-cf4-p0" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p1" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf4-p2" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p3" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf4-p4" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf4-p5" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf4-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf4-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf4-p8" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p9" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf4-p10" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p12" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf4-p13" class="cf" style="width: 14px; height: 8px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf4-p14" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf4-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf4-p16" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf4-p17" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf4-p18" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf4-p19" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf4-p20" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf4-p21" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf4-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf4-p23" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf4-p24" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf4-p25" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-st5" class="clip beat" data-start="16.900" data-duration="4.517" data-track-index="5" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st5-in" class="sticker" style="background: #2F8FA8"><span class="st-icon">🧺</span><span class="st-text" style="font-size: 38px">A friend's <em>living room</em></span></div>
+    </div>
+    <div id="bt-st6" class="clip beat" data-start="21.667" data-duration="5.483" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st6-in" class="sticker" style="background: #2F8FA8"><span class="st-icon">💸</span><span class="st-text" style="font-size: 34px">A friend says: <em>“I would pay for it”</em></span></div>
+    </div>
+    <div id="bt-st7" class="clip beat" data-start="27.350" data-duration="4.633" data-track-index="1" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st7-in" class="sticker" style="background: #2F8FA8"><span class="st-icon">🧚🏾</span><span class="st-text" style="font-size: 34px">The <em>Laundry Fairy Godmother</em> is born</span></div>
+    </div>
+    <div id="bt-cf8" class="clip beat" data-start="28.980" data-duration="1.400" data-track-index="2" style="left: 540px; top: 1000px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf8-in" class="cf-origin"><span id="bt-cf8-p0" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p1" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p2" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p3" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p5" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf8-p7" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf8-p8" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf8-p9" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf8-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf8-p11" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p12" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf8-p13" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf8-p14" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf8-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf8-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf8-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf8-p18" class="cf" style="width: 14px; height: 8px; background: #C39540; border-radius: 3px"></span><span id="bt-cf8-p19" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf8-p20" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf8-p21" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span></div>
+    </div>
+    <div id="bt-qt9" class="clip beat" data-start="32.133" data-duration="1.857" data-track-index="3" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt9-in" class="cc quote" style="border-top-color: #476CAE"><div class="qm" style="color: #476CAE">&ldquo;</div><div class="qt" style="font-size: 58px">I wasn't <em>starting over.</em></div><div class="qw" style="color: #476CAE">Hyacinth Tucker</div></div>
+    </div>
+    <div id="bt-st10" class="clip beat" data-start="34.040" data-duration="2.910" data-track-index="4" style="left: 70px; width: 940px; bottom: 764px">
+      <div id="bt-st10-in" class="sticker" style="background: #476CAE"><span class="st-icon">📖</span><span class="st-text" style="font-size: 38px">Just <em>a different chapter</em></span></div>
+    </div>
+    <div id="bt-st11" class="clip beat" data-start="37.000" data-duration="4.550" data-track-index="5" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st11-in" class="sticker" style="background: #476CAE"><span class="st-icon">🧰</span><span class="st-text" style="font-size: 34px">Years of <em>accumulating capabilities</em></span></div>
+    </div>
+    <div id="bt-ch12" class="clip beat" data-start="44.840" data-duration="4.840" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-ch12-in" class="cc" style="border-top-color: #D4601E"><div class="cc-title" style="color: #B9500F">Her three categories:</div><div class="chips"><span id="bt-ch12-c0" class="chip">Identity</span><span id="bt-ch12-c1" class="chip">Capability</span><span id="bt-ch12-c2" class="chip">Environment</span></div></div>
+    </div>
+    <div id="bt-st13" class="clip beat" data-start="49.780" data-duration="2.990" data-track-index="1" style="left: 60px; width: 960px; bottom: 764px">
+      <div id="bt-st13-in" class="sticker" style="background: #D4601E"><span class="st-icon">🪞</span><span class="st-text" style="font-size: 36px">Identity: <em>how you see yourself</em></span></div>
+    </div>
+    <div id="bt-st14" class="clip beat" data-start="52.820" data-duration="2.910" data-track-index="2" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st14-in" class="sticker" style="background: #D4601E"><span class="st-icon">🛠️</span><span class="st-text" style="font-size: 33px">Capability: <em>what you're equipped to do</em></span></div>
+    </div>
+    <div id="bt-st15" class="clip beat" data-start="55.780" data-duration="6.103" data-track-index="3" style="left: 60px; width: 960px; bottom: 764px">
+      <div id="bt-st15-in" class="sticker" style="background: #D4601E"><span class="st-icon">🌱</span><span class="st-text" style="font-size: 36px">Environment: <em>room to flourish</em></span></div>
+    </div>
+    <div id="bt-st16" class="clip beat" data-start="62.033" data-duration="2.887" data-track-index="4" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st16-in" class="sticker" style="background: #DE6384"><span class="st-icon">💪🏾</span><span class="st-text" style="font-size: 38px">Her reminder <em>to herself</em></span></div>
+    </div>
+    <div id="bt-qt17" class="clip beat" data-start="64.970" data-duration="6.710" data-track-index="5" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt17-in" class="cc quote" style="border-top-color: #DE6384"><div class="qm" style="color: #DE6384">&ldquo;</div><div class="qt" style="font-size: 50px">You have lived through <em>100% of your bad days.</em></div><div class="qw" style="color: #C13D66">Hyacinth Tucker</div></div>
+    </div>
+    <div id="bt-st18" class="clip beat" data-start="71.780" data-duration="1.653" data-track-index="6" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st18-in" class="sticker" style="background: #DE6384"><span class="st-icon">✨</span><span class="st-text" style="font-size: 38px"><em>You are still here</em></span></div>
+    </div>
+    <div id="bt-cf19" class="clip beat" data-start="71.880" data-duration="1.500" data-track-index="1" style="left: 540px; top: 1000px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf19-in" class="cf-origin"><span id="bt-cf19-p0" class="cf" style="width: 10px; height: 10px; background: #DE6384; border-radius: 50%"></span><span id="bt-cf19-p1" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf19-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf19-p3" class="cf" style="width: 8px; height: 18px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf19-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf19-p5" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf19-p6" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf19-p7" class="cf" style="width: 14px; height: 8px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf19-p8" class="cf" style="width: 14px; height: 8px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf19-p9" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf19-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf19-p11" class="cf" style="width: 14px; height: 8px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf19-p12" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf19-p13" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf19-p14" class="cf" style="width: 10px; height: 10px; background: #F6F3E9; border-radius: 50%"></span><span id="bt-cf19-p15" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf19-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf19-p17" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf19-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf19-p19" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf19-p20" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf19-p21" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf19-p22" class="cf" style="width: 14px; height: 8px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf19-p23" class="cf" style="width: 12px; height: 20px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf19-p24" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf19-p25" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span></div>
+    </div>
+    <div id="bt-st20" class="clip beat" data-start="73.533" data-duration="4.917" data-track-index="2" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st20-in" class="sticker" style="background: #8E2A6F"><span class="st-icon">💼</span><span class="st-text" style="font-size: 34px">What's your <em>competitive advantage?</em></span></div>
+    </div>
+    <div id="bt-qt21" class="clip beat" data-start="78.450" data-duration="4.110" data-track-index="3" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt21-in" class="cc quote" style="border-top-color: #8E2A6F"><div class="qm" style="color: #8E2A6F">&ldquo;</div><div class="qt" style="font-size: 46px">All these parts of my story <em>are my competitive advantage.</em></div><div class="qw" style="color: #8E2A6F">Hyacinth Tucker</div></div>
+    </div>
+    <div id="bt-st22" class="clip beat" data-start="82.660" data-duration="5.307" data-track-index="4" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st22-in" class="sticker" style="background: #8E2A6F"><span class="st-icon">🔎</span><span class="st-text" style="font-size: 33px">Your uniqueness <em>may be hiding in your story</em></span></div>
+    </div>
+    <div id="bt-st23" class="clip beat" data-start="88.067" data-duration="4.463" data-track-index="5" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-st23-in" class="sticker" style="background: #454B76"><span class="st-icon">🧭</span><span class="st-text" style="font-size: 34px">Her one step: <em>picture your reinvention</em></span></div>
+    </div>
+    <div id="bt-qt24" class="clip beat" data-start="95.600" data-duration="8.017" data-track-index="6" style="left: 40px; width: 1000px; bottom: 764px">
+      <div id="bt-qt24-in" class="cc quote" style="border-top-color: #454B76"><div class="qm" style="color: #454B76">&ldquo;</div><div class="qt" style="font-size: 44px">In five years from now, <em>is that where you want to be?</em></div><div class="qw" style="color: #454B76">Hyacinth Tucker</div></div>
+    </div>
+    <div id="bt-st25" class="clip beat" data-start="103.867" data-duration="5.383" data-track-index="1" style="left: 90px; width: 900px; bottom: 764px">
+      <div id="bt-st25-in" class="sticker" style="background: #454B76"><span class="st-icon">✨</span><span class="st-text" style="font-size: 36px">See you <em>next time</em></span></div>
+    </div>
+    <div id="bt-cf26" class="clip beat" data-start="107.100" data-duration="1.500" data-track-index="2" style="left: 540px; top: 1000px; width: 2px; height: 2px" data-layout-ignore>
+      <div id="bt-cf26-in" class="cf-origin"><span id="bt-cf26-p0" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf26-p1" class="cf" style="width: 8px; height: 18px; background: #E67133; border-radius: 3px"></span><span id="bt-cf26-p2" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf26-p3" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf26-p4" class="cf" style="width: 8px; height: 18px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf26-p5" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf26-p6" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf26-p7" class="cf" style="width: 8px; height: 18px; background: #FFAE82; border-radius: 3px"></span><span id="bt-cf26-p8" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf26-p9" class="cf" style="width: 12px; height: 20px; background: #E67133; border-radius: 3px"></span><span id="bt-cf26-p10" class="cf" style="width: 10px; height: 10px; background: #C39540; border-radius: 50%"></span><span id="bt-cf26-p11" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf26-p12" class="cf" style="width: 10px; height: 10px; background: #476CAE; border-radius: 50%"></span><span id="bt-cf26-p13" class="cf" style="width: 8px; height: 18px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf26-p14" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf26-p15" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf26-p16" class="cf" style="width: 8px; height: 18px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf26-p17" class="cf" style="width: 14px; height: 8px; background: #E67133; border-radius: 3px"></span><span id="bt-cf26-p18" class="cf" style="width: 8px; height: 18px; background: #C39540; border-radius: 3px"></span><span id="bt-cf26-p19" class="cf" style="width: 12px; height: 20px; background: #59BFD8; border-radius: 3px"></span><span id="bt-cf26-p20" class="cf" style="width: 14px; height: 8px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf26-p21" class="cf" style="width: 10px; height: 10px; background: #B9378D; border-radius: 50%"></span><span id="bt-cf26-p22" class="cf" style="width: 8px; height: 18px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf26-p23" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span><span id="bt-cf26-p24" class="cf" style="width: 12px; height: 20px; background: #DE6384; border-radius: 3px"></span><span id="bt-cf26-p25" class="cf" style="width: 10px; height: 10px; background: #E67133; border-radius: 50%"></span><span id="bt-cf26-p26" class="cf" style="width: 12px; height: 20px; background: #C39540; border-radius: 3px"></span><span id="bt-cf26-p27" class="cf" style="width: 10px; height: 10px; background: #59BFD8; border-radius: 50%"></span><span id="bt-cf26-p28" class="cf" style="width: 12px; height: 20px; background: #476CAE; border-radius: 3px"></span><span id="bt-cf26-p29" class="cf" style="width: 12px; height: 20px; background: #B9378D; border-radius: 3px"></span><span id="bt-cf26-p30" class="cf" style="width: 12px; height: 20px; background: #F6F3E9; border-radius: 3px"></span><span id="bt-cf26-p31" class="cf" style="width: 10px; height: 10px; background: #FFAE82; border-radius: 50%"></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bt-st1-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 3.050);
+    tl.fromTo("#bt-st1-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 3.050);
+    tl.to("#bt-st1-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 5.210);
+    tl.fromTo("#bt-ch2-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 5.650);
+    tl.fromTo("#bt-ch2-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 5.650);
+    tl.to("#bt-ch2-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 14.230);
+    tl.set("#bt-ch2-c0", { display: "inline-flex" }, 7.280);
+    tl.fromTo("#bt-ch2-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 7.280);
+    tl.set("#bt-ch2-c1", { display: "inline-flex" }, 12.480);
+    tl.fromTo("#bt-ch2-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 12.480);
+    tl.fromTo("#bt-st3-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 14.520);
+    tl.fromTo("#bt-st3-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 14.520);
+    tl.to("#bt-st3-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 16.560);
+    [[183.8, -390.8, 681.6, 259.1, 0.111],[258.7, -386.2, 459.7, -484.0, 0.019],[-23.5, -259.2, 554.0, 79.9, 0.002],[-69.8, -243.7, 657.6, -119.4, 0.091],[-274.5, -348.2, 420.5, -538.1, 0.105],[207.9, -430.4, 433.1, -360.2, 0.038],[29.8, -362.7, 445.5, 476.3, 0.083],[-152.9, -286.7, 433.1, -382.6, 0.008],[241.2, -340.7, 570.7, 224.3, 0.008],[242.1, -315.4, 481.1, -20.3, 0.085],[-185.3, -425.4, 683.8, -153.7, 0.049],[-101.7, -338.8, 382.9, -489.5, 0.022],[-289.5, -259.1, 642.2, -40.8, 0.061],[209.5, -225.9, 619.5, 321.0, 0.103],[-50.9, -434.8, 446.7, 13.9, 0.044],[-121.6, -421.8, 554.4, -202.6, 0.038],[227.1, -350.4, 610.8, -206.0, 0.058],[-318.5, -344.2, 675.6, -505.6, 0.089],[248.0, -309.4, 515.0, -479.8, 0.11],[229.3, -280.2, 446.3, 519.8, 0.068],[99.1, -389.1, 414.1, -70.7, 0.018],[-155.9, -308.8, 699.8, 380.4, 0.117],[349.7, -365.3, 481.7, -244.0, 0.056],[-294.5, -397.3, 550.2, -346.3, 0.112],[-243.1, -318.0, 544.9, 51.9, 0.06],[217.4, -386.0, 602.3, 177.1, 0.091]].forEach(function (p, k) {
+      var el = "#bt-cf4-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.40, ease: "power2.out" }, 9.620 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 9.620 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.95, ease: "power2.in" }, 9.620 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 10.720);
+    });
+    tl.fromTo("#bt-st5-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 16.900);
+    tl.fromTo("#bt-st5-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 16.900);
+    tl.to("#bt-st5-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 21.177);
+    tl.fromTo("#bt-st6-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 21.667);
+    tl.fromTo("#bt-st6-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 21.667);
+    tl.to("#bt-st6-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 26.910);
+    tl.fromTo("#bt-st7-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 27.350);
+    tl.fromTo("#bt-st7-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 27.350);
+    tl.to("#bt-st7-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 31.743);
+    [[-11.4, -262.8, 380.1, 175.8, 0.056],[-137.3, -205.3, 536.4, -326.0, 0.105],[-233.3, -332.9, 637.6, -253.2, 0.096],[261.7, -280.5, 409.8, 324.3, 0.097],[151.7, -381.3, 604.2, 320.1, 0.012],[67.3, -248.2, 589.7, -150.8, 0.112],[11.1, -354.7, 603.3, 329.9, 0.117],[101.4, -258.8, 517.5, -154.0, 0.014],[-291.2, -359.1, 479.9, -328.1, 0.058],[74.0, -400.2, 660.3, 23.9, 0.023],[-367.0, -279.9, 669.4, 129.9, 0.037],[20.8, -269.4, 597.2, -12.1, 0.022],[-307.1, -305.9, 637.8, -443.8, 0.072],[-40.1, -399.5, 634.8, 18.0, 0.057],[335.0, -246.1, 597.7, -52.5, 0.087],[-365.9, -329.1, 460.4, 325.9, 0.023],[-129.6, -324.0, 694.1, 461.1, 0.051],[-176.4, -313.9, 533.1, -386.4, 0.045],[102.2, -312.1, 497.3, -363.9, 0.11],[147.8, -263.8, 586.8, 513.0, 0.088],[331.8, -269.8, 382.0, -54.7, 0.007],[83.6, -336.7, 598.3, -139.4, 0.118]].forEach(function (p, k) {
+      var el = "#bt-cf8-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.30, ease: "power2.out" }, 28.980 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 28.980 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.85, ease: "power2.in" }, 28.980 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 29.980);
+    });
+    tl.fromTo("#bt-qt9-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 32.133);
+    tl.fromTo("#bt-qt9-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 32.133);
+    tl.to("#bt-qt9-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 33.750);
+    tl.fromTo("#bt-st10-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 34.040);
+    tl.fromTo("#bt-st10-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 34.040);
+    tl.to("#bt-st10-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 36.710);
+    tl.fromTo("#bt-st11-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 37.000);
+    tl.fromTo("#bt-st11-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 37.000);
+    tl.to("#bt-st11-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 41.310);
+    tl.fromTo("#bt-ch12-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 44.840);
+    tl.fromTo("#bt-ch12-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 44.840);
+    tl.to("#bt-ch12-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 49.440);
+    tl.set("#bt-ch12-c0", { display: "inline-flex" }, 46.820);
+    tl.fromTo("#bt-ch12-c0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 46.820);
+    tl.set("#bt-ch12-c1", { display: "inline-flex" }, 47.700);
+    tl.fromTo("#bt-ch12-c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 47.700);
+    tl.set("#bt-ch12-c2", { display: "inline-flex" }, 48.820);
+    tl.fromTo("#bt-ch12-c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 48.820);
+    tl.fromTo("#bt-st13-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 49.780);
+    tl.fromTo("#bt-st13-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 49.780);
+    tl.to("#bt-st13-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 52.530);
+    tl.fromTo("#bt-st14-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 52.820);
+    tl.fromTo("#bt-st14-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 52.820);
+    tl.to("#bt-st14-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 55.490);
+    tl.fromTo("#bt-st15-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 55.780);
+    tl.fromTo("#bt-st15-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 55.780);
+    tl.to("#bt-st15-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 61.643);
+    tl.fromTo("#bt-st16-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 62.033);
+    tl.fromTo("#bt-st16-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 62.033);
+    tl.to("#bt-st16-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 64.680);
+    tl.fromTo("#bt-qt17-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 64.970);
+    tl.fromTo("#bt-qt17-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 64.970);
+    tl.to("#bt-qt17-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 71.440);
+    tl.fromTo("#bt-st18-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 71.780);
+    tl.fromTo("#bt-st18-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 71.780);
+    tl.to("#bt-st18-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 73.193);
+    [[-98.5, -290.1, 441.8, -492.7, 0.016],[-75.5, -207.3, 536.0, -118.3, 0.069],[-311.9, -256.2, 386.4, -251.9, 0.049],[171.8, -359.1, 411.1, 339.4, 0.046],[-298.1, -213.9, 455.0, -447.1, 0.108],[62.0, -234.1, 400.6, 481.7, 0.059],[-267.4, -406.5, 526.0, 91.1, 0.053],[269.8, -302.3, 430.7, 109.4, 0.064],[153.6, -428.0, 649.9, 3.9, 0.024],[-109.6, -268.2, 590.3, 332.8, 0.103],[-118.4, -417.9, 474.6, -302.6, 0.004],[-93.5, -400.2, 665.3, -350.7, 0.048],[328.7, -404.5, 388.2, 510.9, 0.019],[-370.0, -383.4, 489.4, -356.2, 0.052],[-274.3, -335.4, 510.3, -453.4, 0.008],[-354.1, -359.2, 624.6, 29.5, 0.018],[158.2, -435.2, 400.2, -521.7, 0.017],[120.2, -229.0, 475.8, -188.5, 0.044],[-220.3, -410.0, 390.6, 502.4, 0.091],[-244.9, -432.8, 521.3, -450.0, 0.073],[236.6, -389.7, 501.9, -422.9, 0.087],[166.7, -323.5, 408.9, 462.8, 0.068],[-33.9, -212.2, 395.7, -419.7, 0.025],[158.3, -346.8, 387.2, -146.8, 0.052],[363.8, -379.8, 572.1, 344.8, 0.068],[-133.7, -292.2, 546.3, -328.1, 0.035]].forEach(function (p, k) {
+      var el = "#bt-cf19-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.40, ease: "power2.out" }, 71.880 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 71.880 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.95, ease: "power2.in" }, 71.880 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 72.980);
+    });
+    tl.fromTo("#bt-st20-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 73.533);
+    tl.fromTo("#bt-st20-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 73.533);
+    tl.to("#bt-st20-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 78.210);
+    tl.fromTo("#bt-qt21-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 78.450);
+    tl.fromTo("#bt-qt21-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 78.450);
+    tl.to("#bt-qt21-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 82.320);
+    tl.fromTo("#bt-st22-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 82.660);
+    tl.fromTo("#bt-st22-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 82.660);
+    tl.to("#bt-st22-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 87.727);
+    tl.fromTo("#bt-st23-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 88.067);
+    tl.fromTo("#bt-st23-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 88.067);
+    tl.to("#bt-st23-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 92.290);
+    tl.fromTo("#bt-qt24-in", { y: 70, scale: 0.92, rotation: -6.0 }, { y: 0, scale: 1, rotation: -1.0, duration: 0.55, ease: "back.out(1.5)" }, 95.600);
+    tl.fromTo("#bt-qt24-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 95.600);
+    tl.to("#bt-qt24-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 103.377);
+    tl.fromTo("#bt-st25-in", { y: 70, scale: 0.92, rotation: -6.5 }, { y: 0, scale: 1, rotation: -1.5, duration: 0.55, ease: "back.out(1.5)" }, 103.867);
+    tl.fromTo("#bt-st25-in", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 103.867);
+    tl.to("#bt-st25-in", { opacity: 0, y: 30, duration: 0.22, ease: "power2.in" }, 109.010);
+    [[86.0, -264.1, 439.6, 190.8, 0.041],[302.7, -219.4, 557.4, 126.0, 0.005],[-251.2, -427.1, 684.4, -83.6, 0.02],[-295.7, -321.5, 675.6, 97.7, 0.093],[220.1, -412.9, 674.1, -318.6, 0.027],[296.1, -385.4, 671.6, -111.7, 0.041],[-228.4, -412.7, 661.4, -480.8, 0.045],[-274.3, -256.8, 615.6, 378.8, 0.116],[-287.9, -338.9, 666.5, -320.7, 0.001],[-278.8, -420.2, 540.3, 78.8, 0.065],[-60.7, -295.6, 584.4, -439.1, 0.07],[334.2, -372.7, 393.2, -248.4, 0.082],[186.3, -376.9, 564.1, -503.0, 0.104],[342.7, -256.8, 575.6, -493.5, 0.044],[279.2, -226.4, 662.1, -145.2, 0.025],[369.4, -337.9, 385.9, 323.3, 0.039],[-295.1, -253.2, 466.3, 339.9, 0.037],[-301.7, -388.2, 388.1, 303.2, 0.097],[-117.0, -386.7, 561.1, -468.4, 0.078],[352.7, -296.2, 499.4, 388.7, 0.044],[-250.0, -402.4, 462.9, -485.5, 0.117],[-180.1, -239.4, 418.5, -379.8, 0.006],[-221.5, -293.3, 575.7, 503.7, 0.043],[-14.5, -266.7, 687.8, 267.3, 0.036],[-330.1, -308.3, 605.2, 285.3, 0.046],[124.0, -265.8, 571.1, 117.2, 0.042],[-169.6, -230.8, 635.5, 346.0, 0.019],[272.9, -248.7, 531.6, 98.8, 0.065],[-248.5, -315.7, 682.9, 38.3, 0.113],[61.6, -340.5, 519.4, -206.5, 0.063],[286.8, -337.7, 685.7, -470.5, 0.027],[-301.6, -367.9, 525.1, -10.6, 0.076]].forEach(function (p, k) {
+      var el = "#bt-cf26-p" + k;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 },
+        { x: p[0], rotation: p[3], scale: 1, duration: 1.40, ease: "power2.out" }, 107.100 + p[4]);
+      tl.to(el, { y: p[1], duration: 0.45, ease: "power2.out" }, 107.100 + p[4]);
+      tl.to(el, { y: p[1] + p[2], duration: 0.95, ease: "power2.in" }, 107.100 + p[4] + 0.45);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, 108.200);
+    });
+    window.__timelines["beats"] = tl;
+  </script>
+</template>

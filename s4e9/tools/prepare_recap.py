@@ -72,8 +72,8 @@ def build(segments, out_dir):
     return offs
 
 
-# the host's face for the circle that rides on the speaker frame: a square of her tile, above the Zoom name label (tile 600x338, face near x 300)
-FACE = (155, 0, 290, 290)
+# the host's face for the circle that rides on the speaker frame: a square of her tile, above the Zoom name label (tile 600x338, Cheryl's face near x 330)
+FACE = (185, 0, 290, 290)
 
 
 def build_face(segments, out_dir, host_tile=(26, 191)):
@@ -100,7 +100,10 @@ def build_face(segments, out_dir, host_tile=(26, 191)):
 
 if __name__ == "__main__":
     from segdefs import snapped  # [(g0, g1, framing, chapter_index)]
-    build_face([(a, b, f) for a, b, f, _ in snapped()], os.path.join(ROOT, "recap"))
-    offs = build([(a, b, f) for a, b, f, _ in snapped()], os.path.join(ROOT, "recap"))
+    # every segment is a whole number of frames long: the concat filter pads a segment's audio to its last frame, so a fractional length
+    # would push every later segment late (up to ~0.17 s by the end) and the chapter / callout times, taken from the segment lengths, with it
+    segs = [(a, a + round((b - a) * 30) / 30, f) for a, b, f, _ in snapped()]
+    build_face(segs, os.path.join(ROOT, "recap"))
+    offs = build(segs, os.path.join(ROOT, "recap"))
     json.dump(offs, open(os.path.join(ROOT, "recap", "segments.json"), "w"))
     print("montage", round(offs[-1][1], 2), "s;", "gains", [o[2] for o in offs])

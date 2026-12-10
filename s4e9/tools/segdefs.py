@@ -1,7 +1,6 @@
-"""The S4E8 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
+"""The S4E9 recap's segments: (cut in, cut out, framing, chapter) on the episode timeline, in seconds.
 
-Every segment where Dr. Kudzai is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (no still frames),
-because in the stretches where it freezes the recording only refreshes it about every second or two. Host segments are solo (full frame) or the host's tile.
+Every segment where Hyacinth Tucker is on screen was checked against tools/freeze_scan.py: her picture is live in all of them (this recording has no frozen stretch longer than a second: 1.5% of the guest tile's frames are still). Host segments are solo (full frame) or the host's tile.
 
 Framing: solo = host alone, full frame (the stream starts and ends with the host alone); host / guest = that person's tile
 in the side-by-side layout.
@@ -24,15 +23,16 @@ ROOT = os.path.dirname(HERE)
 EP = os.path.join(ROOT, ".cache", "episode.mp4")
 
 CUTS = [
-    (24.80, 41.21, "solo", 0),        # Andrea: "Joining me today is Retired Brigadier General Twanda Tia Young. She is a retired U.S. Army officer with 33 years of military service."
-    (128.12, 145.31, "guest", 1),     # "If I could tell you five things about me and gave you a symbol of who I am, it would be a cross because they taught me that faith is the foundation ... You can always lean back to your faith."
-    (401.94, 407.60, "guest", 2),     # "Don't put me on a pedestal, right? I will fall. I'm imperfect."
-    (428.86, 436.77, "guest", 2),     # "Then we can roll together every day. Because that means I'm giving myself grace and, when necessary, I'm going to give you grace when needed."
-    (616.88, 634.46, "guest", 3),     # "I say be real, be real, be reliable, be encouraging, be approachable. And be loyal to those values of integrity and moral fiber and character that you know is inside of you."
-    (1412.06, 1426.60, "guest", 4),   # "She said, What's your name? I said, Twanda. Ignitia Williamson. She said, then act like one. No one gets to determine your destiny. Choose what you're going to do and whom you're going to be."
-    (2751.81, 2764.12, "guest", 5),       # "Connecting people to someone to a resource that they need. Sharing your perspective on an idea to help someone brainstorm their idea to become better."
-    (3593.90, 3606.85, "guest", 6),   # "Never let anyone take that from you. Never let anyone demean that. Never give anyone the key to your destiny. You hold that key, hold it tight, and never let it go."
-    (3871.37, 3876.71, "solo", 6),    # Andrea: "So, until next time, stay bold, stay brilliant, stay beautiful."
+    (83.85, 97.76, "solo", 0),        # Cheryl: "Hyacinth Tucker, also known as the Laundry Fairy Godmother, is a US Army veteran. Thank you so much for your service."
+    (275.24, 280.02, "guest", 1),     # "So I walked into her living room and there are clothes everywhere. And I mean everywhere."
+    (313.81, 319.55, "guest", 1),     # "But she looks at me and she says, I wish there was someone that could come and take all these clothes and do it for me, and I would pay for it."
+    (334.41, 339.235, "guest", 1),    # "And so I say, that's when I became her fairy godmother. And I said, okay, I'll help you and do that."
+    (384.61, 394.07, "guest", 2),    # "I wasn't starting over, right? I was just entering a different chapter in my life. And all I've been doing over the past 50 odd years has just been accumulating capabilities."
+    (705.885, 726.22, "guest", 3),     # "And so when I look at reinvention, I like to separate it into like three categories, right? And it's identity, capability, and environment. ..."
+    (1406.81, 1418.32, "guest", 4),   # "You know, all the things that I've lived through, and I tell people that you have lived through a hundred percent of your bad days, you're still here ... right?"
+    (1693.01, 1707.55, "guest", 5),   # "And I think for me, when I look at, you know, in business, they talk about like, what's your competitive advantage? All these parts of my story are my competitive advantage. So, your uniqueness may be hiding in the parts of your story that you've been trying to explain away."
+    (1778.93, 1794.53, "guest", 6),   # "Think about what reinvention looks like for you or what it could be. Because you could be like, you're perfectly happy where you are. But if you're doing the same thing ... five years from now, is that where you want to be? Or is that what makes you happy?"
+    (2023.00, 2028.85, "solo", 6),    # Cheryl: "Until next time, we'll see you."
 ]
 
 

@@ -885,7 +885,7 @@ def write_sting(cfg, out):
       <div id="st-card" data-layout-ignore></div>
       <img id="st-logo" src="assets/logo.png" alt="HOPE Chat Live" />
       <div id="st-recap">THE RECAP</div>
-      <div id="st-title">The Art of<br /><em>Giving</em></div>
+      <div id="st-title">The Art of<br /><em>Reinvention</em></div>
       <div id="st-ep">Season 4 &middot; Episode 9</div>
     </div>
   </div>
@@ -1057,7 +1057,7 @@ def write_cta(cfg, out):
 
 # --------------------------------------------------------------------------- index.html
 
-BUB_D = 200   # the host's circle, riding on the speaker frame's bottom-right corner
+BUB_D = 250   # the host's circle, riding on the speaker frame's bottom-right corner (bigger than in the S4E8 recap, so her whole face reads)
 
 
 def write_index(cfg, out):
@@ -1154,10 +1154,10 @@ def write_index(cfg, out):
       #bubtag {
         position: absolute;
         left: 50%;
-        bottom: -14px;
+        bottom: -16px;
         transform: translateX(-50%);
-        height: 34px;
-        padding: 0 16px;
+        height: 38px;
+        padding: 0 18px;
         border-radius: 18px;
         background: __PLUM__;
         color: __CREAM__;
@@ -1165,7 +1165,7 @@ def write_index(cfg, out):
         align-items: center;
         font-family: "Montserrat", sans-serif;
         font-weight: 800;
-        font-size: 20px;
+        font-size: 24px;
         letter-spacing: 0.06em;
         white-space: nowrap;
       }
