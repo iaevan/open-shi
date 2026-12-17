@@ -1,4 +1,4 @@
-"""Audio for Episode Seven -> $EP/mix.wav (48 kHz stereo, -14 LUFS integrated, true peak <= -1.5 dBTP).
+"""Audio for Episode Seven -> $EP/mix.wav (48 kHz stereo, -14 LUFS integrated, true peak <= -1.5 dBTP after the AAC encode).
 Layers: the narration paragraphs (a free offline stand-in voice until the real take arrives) placed at the times in plan7 with one cleaning chain and a short synthetic room;
 the series' official instrumental, edited at bar lines (librosa beat grid) so a downbeat lands on every chapter card, ducked under the voice, with three planned near-silences
 (the WORK stamp, the empty chair, the last line); the series stings as delivered; the real audio of one television excerpt, low; sound effects from sfx-kit (CC0), each placed by
@@ -269,7 +269,7 @@ mix = dlg + music + sfx + rt; mix = np.tanh(mix * .9) / np.tanh(.9); mix = mix[:
 raw = f"{EP}/mix_raw.wav"; wavfile.write(raw, SR, (np.clip(mix.T, -1, 1) * 32767).astype(np.int16))
 m = subprocess.run(["ffmpeg", "-v", "info", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 j = json.loads(m[m.rindex("{"):m.rindex("}") + 1]); print("measured:", {k_: j[k_] for k_ in ("input_i", "input_tp", "input_lra")})
-af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.79:attack=5:release=60:level=disabled"        # a light limiter keeps the true peak under -1.5 dBTP after the AAC encode, which adds up to 0.4 dB
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", f"{EP}/mix.wav"], check=True)
 chk = subprocess.run(["ffmpeg", "-v", "info", "-i", f"{EP}/mix.wav", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; print(chk[chk.rindex("Summary:"):])
 # a report for the README: the loudest sound effects against the narration around them (peak of the effect vs the narration's RMS over +-1.5 s)
