@@ -9,6 +9,7 @@ The words of every episode, in one place and organised by episode: a timestamped
 | 3 | Marla Gibbs · *It's Never Too Late* | 26:05 | [md](episode-03-marla-gibbs/transcript.md) | [txt](episode-03-marla-gibbs/transcript.txt) | [captions/](episode-03-marla-gibbs/captions) | [trailer/](episode-03-marla-gibbs/trailer) | 4 |
 | 4 | B. Smith · *A Place at the Table* (holiday episode) | 12:27 | [md](episode-04-b-smith/transcript.md) | [txt](episode-04-b-smith/transcript.txt) | [captions/](episode-04-b-smith/captions) | [trailer/](episode-04-b-smith/trailer) | 4 |
 | 5 | Tina Knowles · *The Woman Behind the Matriarch* | 17:53 | [md](episode-05-tina-knowles/transcript.md) | [txt](episode-05-tina-knowles/transcript.txt) | [captions/](episode-05-tina-knowles/captions) | [trailer/](episode-05-tina-knowles/trailer) | 8 |
+| 7 | Ms. Pat · *Finding Joy in the Life She Built* | 8:10 | [md](episode-07-ms-pat/transcript.md) | [txt](episode-07-ms-pat/transcript.txt) | [captions/](episode-07-ms-pat/captions) | none yet | 0 |
 
 Runtimes are the episode READMEs'. Each `captions/` folder also holds the film's YouTube chapter list (`chapters.txt`); Episode 1's holds its narration script instead. Trailer folders hold the SRT and WebVTT of the 30-second trailer.
 
@@ -26,6 +27,7 @@ transcripts/
 ## How these were made, and what to know
 
 - **Times** are on the finished film, as `m:ss`: the start of each paragraph. **Unlabelled paragraphs are the narration.** Interview clips carry the speaker's name, for example `**[3:16] Viola Davis (interview):**`.
+- **Episode 7** is built from its caption file, which is the approved narration script itself, timed from a stand-in narration voice (no recording was supplied); there is no interview audio, so every paragraph is narration. There is no Episode 6 in the library.
 - **Episodes 2-5** are built from the film's caption files. The captions were machine-transcribed from the recordings, with names and numbers corrected by rule. **They are not proof-read**, so expect the odd recogniser slip. Cues are joined into paragraphs, and chapter title cards become the `##` headings (the YouTube chapter titles). The film's own words are all there: every caption word appears in the transcript except title cards, the speaker labels, and a title shown twice in a row.
 - **Episode 1** is built from its narration script, which is the source its captions were made from and which already marks the four interview lines. Its headings are the script's section names, placed at the chapter-card times.
 - **Interview windows.** The caption files do not mark where a guest's own voice plays: Episodes 4 and 5 label only the first caption of each clip, and Episodes 2 and 3 label none. Each clip's window is in `SPEAKERS` in `make_transcripts.py`, with where it came from: the episode READMEs and `MEDIA_USED.md` for Episodes 2 and 3, the cue labels and the point where the narration resumes for Episode 4, the build timeline for Episode 5. Check that file if a clip's start or end looks wrong.

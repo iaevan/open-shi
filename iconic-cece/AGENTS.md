@@ -2,12 +2,12 @@
 
 This repo is worked on by **three separate Claude sessions**, each on its own branch. This guide comes from the one that **builds ICONIC: HER STORY**, the documentary series from HOPE Media Group, and it covers `iconic-cece/` only. If your new session is about HER STORY (an episode, a trailer, a thumbnail, captions, transcripts), **use the specifics below** instead of re-deriving them: the paths, the toolchain, the delivery steps, the rules the user has set and the open items. The other two sessions' areas are listed at the end; leave them alone unless the user says otherwise.
 
-State of play is as of **2026-12-10**. Check it with `git fetch && git branch -r && git log origin/main..origin/<branch>` before you trust it.
+State of play is as of **2026-12-17**. Check it with `git fetch && git branch -r && git log origin/main..origin/<branch>` before you trust it.
 
 ## 1. What this is for
 
 - **Series:** *ICONIC: HER STORY*, "Bold. Brilliant. Beautiful.", an original series from HOPE Media Group (HOPE Magazine, myhopemag.com). Executive Producers Angelia Stone and Cheryl Pullins. Each episode is a documentary profile of one woman, 12–26 minutes, 16:9, plus a 30-second trailer in three shapes.
-- **Episodes:** 1 CeCe Winans (12:27) · 2 Viola Davis, *The Power of Being Seen* (21:42) · 3 Marla Gibbs, *It's Never Too Late* (26:05) · 4 B. Smith, the holiday episode (12:27 per its README) · 5 Tina Knowles, *The Woman Behind the Matriarch* (17:53). Trailers exist for Episodes 2–5 (Episode 1 has none).
+- **Episodes:** 1 CeCe Winans (12:27) · 2 Viola Davis, *The Power of Being Seen* (21:42) · 3 Marla Gibbs, *It's Never Too Late* (26:05) · 4 B. Smith, the holiday episode (12:27 per its README) · 5 Tina Knowles, *The Woman Behind the Matriarch* (17:53) · 7 Ms. Pat, *Finding Joy in the Life She Built* (8:10; **there is no Episode 6 in the repo**, the user skipped the number, so follow the number the user gives). Trailers exist for Episodes 2–5 (Episode 1 has none; the Episode 7 trailer is still to do).
 - **Everything is made in code** (Python, NumPy, OpenCV, ffmpeg; Node, Playwright and Remotion for type and motion graphics). No video editor, no generated imagery.
 - **The repo holds code, captions, transcripts, docs, thumbnails and small audio. It does not hold video**: `*.mp4`, `*.mov` and similar are git-ignored. Source media lives on Google Drive, and finished films go to the user through `agentdrive` (section 8).
 
@@ -16,7 +16,7 @@ State of play is as of **2026-12-10**. Check it with `git fetch && git branch -r
 | Path | What |
 |---|---|
 | `iconic-cece/README.md`, `tools/`, `script/`, `narration/`, `renders/` | **Episode 1** (its tools sit at the top level, not in an `episode1/` folder). `script/script.md` is its narration with sources. |
-| `iconic-cece/episode2/` … `episode5/` | One folder per episode: `README.md` (what it is, the cut, how it was made, **"Please check before publishing"**), `youtube.md` (title, description, chapters, credits), `captions/`, `trailer/`, `tools/` (the whole build). Episodes 2–3 add `storyboard.md` and `MEDIA_USED.md`; 3–4 add `mograph/` (Remotion). |
+| `iconic-cece/episode2/` … `episode5/`, `episode7/` | One folder per episode: `README.md` (what it is, the cut, how it was made, **"Please check before publishing"**), `youtube.md` (title, description, chapters, credits), `captions/`, `trailer/`, `tools/` (the whole build). Episodes 2–3 add `storyboard.md` and `MEDIA_USED.md`; 3–4 add `mograph/` (Remotion); Episode 7 adds `TREATMENT.md` and has no Remotion, its whole picture is drawn in NumPy/OpenCV (`tools/glass7.py`, `wood7.py`, `half7.py`, `silk7.py`, `coll7.py`). |
 | `iconic-cece/renders/` | Thumbnails (`epN_thumbnail*.jpg/png/_16bit.png`, `epN_trailer_thumbnail*`), Episode 1's captions. MP4s are ignored by git. |
 | `iconic-cece/transcripts/` | **The transcript library**, one folder per episode, with `make_transcripts.py` and an index README. Read its README before touching it. |
 | `iconic-cece/brand/` | The brand kit: `kit/` (logos PNG/SVG, lower-third plate, bug, title/chapter/end cards, plum background, thumbnail overlays, YouTube banner) and the scripts that build it. |
@@ -26,7 +26,7 @@ State of play is as of **2026-12-10**. Check it with `git fetch && git branch -r
 
 **Branches (verify; this will go stale):**
 - `main`: Episodes 1–3 with the Episode 2 and 3 trailers, the brand kit, the stings, `transcripts/` (all five episodes), and the HOPE Chat Live material.
-- `claude/lucid-hopper-0mx2sl` (the HER STORY session's branch): everything above **plus Episodes 4 and 5 and their trailers, which are not on `main`**. PR #1 (Episodes 2–3) is merged and closed. **No PR is open for Episodes 4–5; do not create one unless the user asks.**
+- `claude/lucid-hopper-0mx2sl` (the HER STORY session's branch): everything above **plus Episodes 4, 5 and 7 and the Episode 4 and 5 trailers, which are not on `main`**. PR #1 (Episodes 2–3) is merged and closed. **No PR is open for Episodes 4–5; do not create one unless the user asks.**
 - Other branches hold other sessions' work (section 10). `iconic/` on `claude/modest-tesla-rf5ynv` is an **older 14:49 pilot of Episode 1**. The series version of Episode 1 is `iconic-cece/`.
 
 ## 3. Setting up a fresh container
@@ -40,7 +40,7 @@ The container is **ephemeral**: the work directory, downloaded sources and rende
 
 ## 4. How an episode is built
 
-Each episode's `tools/` folder is a complete build; the entry point is its build script. File names follow `<step>N.py` but vary a little (Episode 3 reuses Episode 2's `render2.py` and `e2common.py`; Episodes 2–3 name theirs `make_captions.py`), so list the folder first (`tools/build_all.sh` for Episode 1; `episode2/tools/build_ep2.sh`, `episode3/tools/build_ep3.sh`, `episode4/tools/build4.sh`, `episode5/tools/build5.sh`). The shape is the same every time:
+Each episode's `tools/` folder is a complete build; the entry point is its build script. File names follow `<step>N.py` but vary a little (Episode 3 reuses Episode 2's `render2.py` and `e2common.py`; Episodes 2–3 name theirs `make_captions.py`), so list the folder first (`tools/build_all.sh` for Episode 1; `episode2/tools/build_ep2.sh`, `episode3/tools/build_ep3.sh`, `episode4/tools/build4.sh`, `episode5/tools/build5.sh`, `episode7/tools/build7.sh`). The shape is the same every time:
 
 1. **Transcribe** the narration with Parakeet (`asr_long.py`) to get word timings.
 2. **Story data** (`storyN.py`): scenes, cards, tags and interview inserts, each anchored to a spoken word. Facts come from the narration script and the brief; keep a source for every claim.
@@ -61,7 +61,7 @@ Each episode's `tools/` folder is a complete build; the entry point is its build
 - Standard credits block: *ICONIC: HER STORY | Bold. Brilliant. Beautiful. · Presented by HOPE Media Group · Executive Producers: Angelia Stone & Cheryl Pullins · Music: "She Is Unapologetically Iconic," the official ICONIC: Her Story theme · Read more at myhopemag.com.*
 - **The two theme files are different arrangements and are never layered.** Join them only at bar lines, each join with a short equal-power crossfade (Episode 5's `mix_trailer5.py` does this; 85.99 bpm).
 - Sound effects: **sfx-kit (CC0) first**, placed by each sound's own sync point. ElevenLabs only for a sound the kit lacks. It costs the user's credits, so **never repeat a generation call to retry**.
-- Narration: Episodes 2–3 use Cheryl Pullins's recordings. Episode 1's narration is an **AI voice clone** (a Higgsfield custom voice), flagged in its README, with no "Narrated by" credit until real takes replace it. Episodes 4–5 use supplied recordings; see their READMEs.
+- Narration: Episodes 2–3 use Cheryl Pullins's recordings. Episode 1's narration is an **AI voice clone** (a Higgsfield custom voice), flagged in its README, with no "Narrated by" credit until real takes replace it. Episodes 4–5 use supplied recordings; see their READMEs. **Episode 7 uses a temporary stand-in voice** (Kokoro-82M, Apache-2.0, speaker `af_heart`, speed .84) because no recording was supplied; the 6.5 s slot at 1:14.8–1:21.3 is held for Cheryl's own take, and her real recordings should replace the stand-in (re-run `build7.sh`; the narration timing drives everything).
 
 ## 6. Rules the user has set (follow them)
 
@@ -70,6 +70,7 @@ Each episode's `tools/` folder is a complete build; the entry point is its build
 - **Never invent facts.** Facts come from the narration or the brief; keep sources (see `script/script.md`'s fact table).
 - Check every frame set for **clipped or overlapping text** and for **banding**. Look at contact sheets at full size; do not trust one downscaled sheet (overlapping tiles once faked a clipping bug).
 - **Follow any layout you are given exactly.**
+- **A very dark frame looks brighter in the image viewer than it is** (it stretches contrast). Measure pixel values before calling a dark shot "pale" or "flat", and brighten a copy with a gamma lift to inspect it. When a render step uses `cv2.warpPerspective` with a reflected border, check for NaNs (`RuntimeWarning: invalid value encountered in cast` in a log means a bad frame); Episode 7's `glass7.py` pads its floor texture instead.
 - Thumbnail first, then the video.
 - Say so when you could not listen. You cannot play audio here: measure loudness and read envelopes, then list the spots the user should hear (each README's "Checked" section does this).
 - Credit every photograph and clip in `youtube.md`; flag rights questions in the README. The user's own words for the stance: the material is shown for commentary and promotion, all rights belong to owners, and some images are "approval reported by owner", not independently licensed.
@@ -80,9 +81,10 @@ Each episode's `tools/` folder is a complete build; the entry point is its build
 1. **Episode 4 caption artifact:** `episode4/captions/*.srt` and `.vtt` carry a garbled `CRETING` at the start of the 4:46 caption ("CRETING In 1986 B opened…"), a fragment of the spoken chapter title. Fix it in `make_captions4.py` (the skip windows in `drop_titles`), regenerate, then refresh the transcripts. The transcript library already corrects it in its own output.
 2. **Nobody has listened to Episode 4, Episode 5 or the Episode 5 trailer.** For the trailer: the silence and drop at 0:11–0:13.5, Tina Knowles's line at 0:19, and the sewing machine under the end card.
 3. **Episode 5 trailer, before posting:** add the premiere date or link in `episode5/trailer/youtube.md` (marked spot; the trailer states none), and confirm rights for the *Vanity Fair* (Destiny's Child), *Matriarch* cover (Penguin Random House) and Harper's Bazaar images.
-4. **Episodes 4–5 (and the Episode 4–5 trailers) are only on `claude/lucid-hopper-0mx2sl`**, not merged. Ask before opening a PR.
+4. **Episodes 4, 5 and 7 (and the Episode 4–5 trailers) are only on `claude/lucid-hopper-0mx2sl`**, not merged. Ask before opening a PR.
 5. Episode 1: no trailer; "Narrated by" credit pending real narration takes.
-6. Each episode README's **"Please check before publishing"** lists that episode's remaining rights and fact checks. Read it before saying an episode is ready.
+7. **Episode 7:** nobody has listened to it. Its README lists the spots to hear. It runs 8:10, not the 15 minutes of the brief, because the supplied script is about 1,060 words and the brief says not to stretch it; the stand-in voice, the held Cheryl slot, the pending rights (BET+ key art and clip, the book jacket) and the captions (timed to the stand-in voice, to be re-timed) are all in `episode7/README.md` under "Please check before publishing". The Episode 7 30-second trailer has not been made.
+8. Each episode README's **"Please check before publishing"** lists that episode's remaining rights and fact checks. Read it before saying an episode is ready.
 
 ## 8. Delivering to the user
 
