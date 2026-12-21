@@ -56,7 +56,7 @@ Ms. American Dream: book jacket (permission pending)
 
 NARRATION
 Cheryl Pullins: the opening and the series sign-off, in the voice model supplied by the team.
-Chapters one to five: a temporary stand-in voice (Kokoro-82M, Apache-2.0) until the recorded narration is delivered.
+Chapters two to six: a temporary stand-in voice (Kokoro-82M, Apache-2.0) until the recorded narration is delivered.
 
 MUSIC
 "She Is Unapologetically Iconic," the official ICONIC: Her Story theme (instrumental)
