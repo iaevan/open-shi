@@ -280,39 +280,4 @@ def build_silk(sh):
             return fr
         return f
 
-# ================================================================================================ engraving collage
-def build_collage(sh):
-    import coll7 as c
-    p = sh["p"]; items = p["items"]; tb = p.get("table", [1, (200, 156, 104)])
-    def f(t):
-        fr = c.table_base(tb[0], tuple(tb[1]))
-        for it in items:
-            ty = it["k"]; t0 = it["t0"]; t_out = it.get("t_out", 1e9)
-            if t < t0 or t > t_out + .01: continue
-            e = clamp((t - t0) / it.get("ent", .35)); x_o = 1 - clamp((t - t_out) / .3) if t_out < 1e8 else 1.0
-            if ty == "paper":
-                d = it.get("from", (0, -900)); k_ = 1 - eout(e); dx, dy = d[0] * k_, d[1] * k_
-                c.torn(fr, it["pts"], tuple(it["col"]), seed=it.get("seed", 3), dx=dx, dy=dy, alpha=x_o)
-            elif ty == "sprite":
-                sp = c.Sprite(it["name"], it["col"], seed=it.get("seed", 3), scale=it.get("sc", .8)); jx, jy, jr = c.jit(t, it.get("seed", 3) + int(it["x"]))
-                s = it.get("s", 1.0); ent = it.get("enter", "pop")
-                if ent == "pop": sc = s * (.55 + .45 * back(e)); ox, oy = 0, 0
-                elif ent == "drop": sc = s; ox, oy = 0, -(1 - eout(e)) * 640
-                else: sc = s; d = it.get("from", (-700, 0)); ox, oy = d[0] * (1 - eout(e)), d[1] * (1 - eout(e))
-                mv = it.get("move"); mx = my = 0
-                if mv: u2 = clamp((t - mv[0]) / (mv[1] - mv[0])); mx = (mv[2]) * eio(u2); my = (mv[3]) * eio(u2)
-                c.blit(fr, sp.rgb, sp.a, it["x"] + ox + jx + mx, it["y"] + oy + jy + my, scale=sc, rot=it.get("rot", 0) + jr * 3 + (1 - e) * it.get("spin", 0), alpha=min(1, e * 3) * x_o, shadow=(10, 14))
-            elif ty == "slip":
-                c.typed_slip(fr, it["text"], it["x"], it["y"], t, t0, it["t_end"], size=it.get("size", 46), rot=it.get("rot", -1.5), wmax=it.get("wmax", 900), fname=it.get("font", "CourierPrime_Bold"))
-            elif ty == "ransom":
-                c.ransom(fr, it["text"], it["x"], it["y"], t, t0, step=it.get("step", .14), size=it.get("size", 120))
-            elif ty == "clip":
-                r = clamp((t - it["r0"]) / (it["r1"] - it["r0"])) ** 1.2; dy = -(1 - eout(e)) * 700 + (ramp(t, t_out - .6, t_out) ** 2 * 1100 if t_out < 1e8 else 0)          # it is pulled away downward before t_out
-                c.clipping(fr, it["pid"], tuple(it["crop"]), it["x"], it["y"] + dy, it["w"], it["h"], r, t, rot=it.get("rot", -2))
-            elif ty == "text":
-                a = ramp(t, t0, t0 + .35) * x_o; put_text(fr, it["text"], it.get("font", "PlayfairDisplay_700Bold_Italic"), it.get("size", 60), it["x"], it["y"], tuple(it.get("col", (40, 22, 36))), a, it.get("track", 0), "c")
-        if p.get("vig", True): fr = fr * vignette(H, W, .30)
-        return np.clip(fr, 0, 1)
-    return f
-
-BUILD = {"glass": build_glass, "incised": build_incised, "wood": build_wood, "half": build_half, "silk": build_silk, "collage": build_collage}
+BUILD = {"glass": build_glass, "incised": build_incised, "wood": build_wood, "half": build_half, "silk": build_silk}
