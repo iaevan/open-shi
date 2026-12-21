@@ -39,3 +39,12 @@ for b in beats:
         words.append([w, round(float(t[i]), 3), round(float(min(t1, t[i] + 1.2)), 3)])
     out.append(dict(i=b["i"], chapter=b["chapter"], dur=b["dur"], words=words)); print(b["i"], "words", len(script), "asr", len(asr), "unmatched", len(miss), flush=True)
 json.dump(dict(beats=out), open(f"{nd}/words.json", "w")); print("total unmatched", bad)
+# keep beats.json's per-sentence times in step with the recorded audio (first word start to the end of the last word's sound)
+bj = json.load(open(f"{nd}/beats.json"))
+for b, o in zip(bj["beats"], out):
+    sents = []; k = 0
+    for s in re.split(r"(?<=[.?!])\s+", b["text"].strip()):
+        n = len(s.split()); ws = o["words"][k:k + n]; k += n
+        if ws: sents.append(dict(text=s, t0=ws[0][1], t1=round(min(ws[-1][2], ws[-1][1] + .35 + .06 * len(ws[-1][0])), 3)))
+    b["sentences"] = sents
+json.dump(bj, open(f"{nd}/beats.json", "w"), indent=1)

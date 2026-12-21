@@ -9,6 +9,9 @@ from e7common import EP, W, H, FPS
 from e7lib import ramp, sstep
 import cards7 as cd
 from shots7 import BUILD
+from v2shots import BUILD2
+BUILD.update(BUILD2)
+import treat7 as T
 
 TL = json.load(open(f"{EP}/timeline.json")); SHOTS = TL["shots"]; TOTAL = TL["total"]; LTS = TL["lower_thirds"]
 def to8(f): return np.clip(f * 255 + .5, 0, 255).astype(np.uint8)
@@ -27,10 +30,13 @@ class Engine:
             return self.stings[i].render(t - s["t0"])
         if k in ("C", "X", "credits_card", "credits_roll"):
             fn = {"C": cd.render_C, "X": cd.render_X, "credits_card": cd.render_card, "credits_roll": cd.render_roll}[k]; return to8(fn(s, t))
+        return to8(self.shot_float(i, t))
+    def shot_float(self, i, t):
+        s = SHOTS[i]
         if i not in self.built:
-            if len(self.built) > 3: self.built.pop(next(iter(self.built)))
-            self.built[i] = BUILD[k](s)
-        return to8(self.built[i](t))
+            if len(self.built) > 4: self.built.pop(next(iter(self.built)))
+            self.built[i] = BUILD[s["k"]](s)
+        return self.built[i](t)
     def frame(self, t, n):
         k = self.idx(t); s = SHOTS[k]; f = self.shot_frame(k, t)
         if k > 0:
@@ -39,6 +45,10 @@ class Engine:
             if ck == "credits_roll": xf = 0.0
             if xf and t < s["t0"] + xf:
                 a = sstep((t - s["t0"]) / xf); g = self.shot_frame(k - 1, t); f = cv2.addWeighted(g, 1 - a, f, a, 0)
+            tr = s.get("tr")
+            if tr and pk not in cardish and pk != "sting" and ck not in cardish and t < s["t0"] + tr["dur"]:
+                A_ = np.clip(self.shot_float(k - 1, t), 0, 1).astype(np.float32); B_ = np.clip(self.shot_float(k, t), 0, 1).astype(np.float32)
+                f = to8(T.wipe(A_, B_, (t - s["t0"]) / tr["dur"], tr["kind"], seed=k))
         if s["k"] != "sting" and s["k"] not in ("credits_card", "credits_roll"):
             gp, gn = GRAIN[n % 6]; f = cv2.subtract(cv2.add(f, gp), gn)
         f = cd.draw_lts(f, t, LTS)

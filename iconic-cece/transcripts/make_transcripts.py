@@ -10,7 +10,7 @@ Each episode folder gets
   trailer/        the 30-second trailer's SRT and WebVTT (Episodes 2-5; Episode 7's is not made yet)
 
 Where the words come from.  Episodes 2-5: the finished film's captions (machine-transcribed from the recordings, names and numbers corrected by
-rule, not proof-read).  Episode 7: its captions, which are the approved narration script itself (stand-in voice, no interview audio).  Episode 1: its narration script, the single source its captions were made from, which already marks the four interview
+rule, not proof-read).  Episode 7: its captions, which are the approved narration script itself (the recorded opening, then a stand-in voice; no interview audio).  Episode 1: its narration script, the single source its captions were made from, which already marks the four interview
 lines.  The only hand-entered data are the speaker windows below, which say where each interview clip sits on the film."""
 import argparse, os, re, shutil
 
@@ -32,7 +32,7 @@ EPISODES = [
     dict(n=5, slug="episode-05-tina-knowles", guest="Tina Knowles", title="The Woman Behind the Matriarch", runtime="17:53", word="Five",
          cap="iconic-cece/episode5/captions/ICONIC-Her-Story-E05-Tina-Knowles.en", chap="iconic-cece/episode5/captions/chapters.txt",
          trailer="iconic-cece/episode5/trailer/ICONIC-E05-trailer-30s.en"),
-    dict(n=7, slug="episode-07-ms-pat", guest="Ms. Pat", title="Finding Joy in the Life She Built", runtime="8:10", word="Seven",
+    dict(n=7, slug="episode-07-ms-pat", guest="Ms. Pat", title="Finding Joy in the Life She Built", runtime="8:13", word="Seven",
          cap="iconic-cece/episode7/captions/ICONIC-Her-Story-E07-Ms-Pat.en", chap="iconic-cece/episode7/captions/chapters.txt", trailer=None),
 ]
 
@@ -48,7 +48,7 @@ SPEAKERS = {
     4: [(494.2, 511.2, "B. Smith"), (516.6, 525.0, "B. Smith"), (575.9, 584.2, "B. Smith"), (626.7, 640.2, "B. Smith")],
     5: [(212.8, 223.7, "Tina Knowles"), (301.2, 311.5, "Tina Knowles"), (401.5, 411.5, "Tina Knowles"), (531.2, 542.4, "Tina Knowles"),
         (564.7, 573.0, "Tina Knowles"), (784.6, 789.6, "Tina Knowles"), (805.5, 816.2, "Tina Knowles"), (962.6, 973.1, "Tina Knowles")],
-    7: [],                                      # Episode 7 has no interview audio: narration only (a stand-in voice), plus 3.6 s of television excerpt sound that is not captioned
+    7: [],                                      # Episode 7 has no interview audio: narration only (the recorded opening, then a stand-in voice), plus a few seconds of television excerpt sound that is not captioned
 }
 # The few places where the captions carry an obvious artifact, corrected here and listed in the README (episode, exact text, replacement)
 CORRECTIONS = [(4, "CRETING In 1986", "In 1986")]            # the spoken chapter title "Creating Her Own Table" left a garbled fragment in front of the first line of its chapter
@@ -112,7 +112,7 @@ def from_script(path):
 
 def render(ep, items):
     source = ("the narration script (`captions/narration-script.md`), from which this episode's captions were made; times are the start of each line." if ep["n"] == 1 else
-              "the finished film's caption file (`captions/`): the approved narration script itself, timed from the stand-in narration voice (re-time when the recorded narration replaces it). Chapter titles are the YouTube chapters." if ep["n"] == 7 else
+              "the finished film's caption file (`captions/`): the approved narration script itself, timed from the narration as it stands: the recorded opening and sign-off, then the stand-in voice (re-time when recordings replace it). Chapter titles are the YouTube chapters." if ep["n"] == 7 else
               "the finished film's caption file (`captions/`): machine-transcribed from the recordings, names and numbers corrected by rule, **not proof-read**. Chapter titles are the YouTube chapters.")
     md = [f"""# ICONIC: HER STORY · Episode {ep['word']} · {ep['guest']}: transcript
 

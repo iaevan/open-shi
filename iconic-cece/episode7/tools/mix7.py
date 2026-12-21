@@ -1,9 +1,9 @@
-"""Audio for Episode Seven -> $EP/mix.wav (48 kHz stereo, -14 LUFS integrated, true peak <= -1.5 dBTP after the AAC encode).
-Layers: the narration paragraphs (a free offline stand-in voice until the real take arrives) placed at the times in plan7 with one cleaning chain and a short synthetic room;
-the series' official instrumental, edited at bar lines (librosa beat grid) so a downbeat lands on every chapter card, ducked under the voice, with three planned near-silences
-(the WORK stamp, the empty chair, the last line); the series stings as delivered; the real audio of one television excerpt, low; sound effects from sfx-kit (CC0), each placed by
-its own sync point and anchored to a word or a drawn event; a synthesised room tone (stone hall for the glass, quiet air for the paper chapters).
-The slot reserved for Cheryl Pullins's own opening line is left without a voice.
+"""Audio for Episode Seven (second cut) -> $EP/mix.wav (48 kHz stereo, -14 LUFS integrated, true peak <= -1.5 dBTP after the AAC encode).
+Layers: the narration paragraphs and the series title line, each levelled on its own and placed at the times in plan7 with one cleaning chain and a short synthetic room (the opening and
+the sign-off are the voice model supplied by the team; the rest is a temporary stand-in voice until recorded takes arrive); the series' official instrumental, edited at bar lines
+(librosa beat grid) so a downbeat lands on every chapter card, ducked under the voice, with three planned near-silences (the WORK stamp, the empty chair, the last line); the series
+stings as delivered; the real audio of one television excerpt, low; sound effects from sfx-kit (CC0), each placed by its own sync point and driven by the plan's own events (every
+transition, every word that lands on screen, every ink pass, glass assembling, poster layer and stamp); a synthesised room tone (stone hall for the glass, quiet air for the paper chapters).
   python3 -I mix7.py"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, subprocess, math
@@ -50,15 +50,19 @@ def trap(t, a, b, tin, tout):
 # ================================================================================================ narration
 BEATS = json.load(open(f"{EP}/narr/beats.json"))["beats"]
 dlg = np.zeros((2, N), np.float32)
-for b in BEATS: place(dlg, fade(load(f"{EP}/narr/b{b['i']:02d}.wav", chain=VOICE_CHAIN), .01, .03), BS[b["i"]])
-g = float(np.clip(VOICE_DB - active_rms_db(dlg), -12, 12)); dlg *= 10 ** (g / 20); print(f"narration: {len(BEATS)} paragraphs, gain {g:+.1f} dB")
+def put_voice(path, t0):
+    x = fade(load(path, chain=VOICE_CHAIN), .01, .03); g_ = float(np.clip(VOICE_DB - active_rms_db(x), -10, 10)); place(dlg, x * 10 ** (g_ / 20), t0); return g_     # each take levelled on its own: two different voices
+gains = [put_voice(f"{EP}/narr/b{b['i']:02d}.wav", BS[b["i"]]) for b in BEATS]
+TLINE = P.build()["title_line"]; gains.append(put_voice(f"{EP}/narr/title.wav", TLINE["t0"]))
+print(f"narration: {len(BEATS)} paragraphs and the title line at {TLINE['t0']:.2f} s, per-take gain {min(gains):+.1f} to {max(gains):+.1f} dB")
 # a short synthetic room: more of it in the stone hall (glass) than in the paper chapters
 n_ir = int(.9 * SR); ir = rng.standard_normal(n_ir) * np.exp(-np.arange(n_ir) / (.22 * SR)); ir = sosfilt(butter(2, 5200, "low", fs=SR, output="sos"), ir); ir = sosfilt(butter(2, 160, "high", fs=SR, output="sos"), ir)
 ir = np.concatenate([np.zeros(int(.012 * SR)), ir]); ir /= np.sqrt((ir ** 2).sum())
 wet = fftconvolve(dlg.mean(0), ir)[:N].astype(np.float32)
 SHOTS = {s["id"]: s for s in P.build()["shots"]}
 hall = np.zeros(N, np.float32); tt = np.arange(N) / SR
-for sid in ("gl1", "inc", "gl2", "gl6"): s = SHOTS[sid]; hall = np.maximum(hall, trap(tt, s["t0"], s["t1"], .8, .8).astype(np.float32))
+for sid, s in SHOTS.items():
+    if s["k"] in ("glass", "gphoto", "gbank", "incised"): hall = np.maximum(hall, trap(tt, s["t0"], s["t1"], .8, .8).astype(np.float32))
 wet_gain = (10 ** (-23 / 20) + (10 ** (-16 / 20) - 10 ** (-23 / 20)) * hall).astype(np.float32); dlg += np.stack([wet * wet_gain, np.roll(wet, 37) * wet_gain])
 hop = SR // 20; nfr = N // hop; vm = np.array([np.sqrt(np.mean(dlg[:, i * hop:(i + 1) * hop].mean(0) ** 2)) for i in range(nfr)]); vad = (20 * np.log10(vm + 1e-9) > -48).astype(np.float32)
 k = int(.5 * 20); vad = np.maximum.reduce([np.roll(vad, s_) for s_ in range(-k, k + 1)])
@@ -127,7 +131,7 @@ def room(kind, n):
     return pk * 10 ** (-47 / 20)
 rt = np.zeros((2, N), np.float32); hall_env = hall.copy(); air_env = np.zeros(N, np.float32)
 for sid, s in SHOTS.items():
-    if s["k"] in ("wood", "half", "silk", "collage"): air_env = np.maximum(air_env, trap(tt, s["t0"], s["t1"], .9, .9).astype(np.float32))
+    if s["k"] in ("wood", "half", "silk", "silkp", "reduct", "cmyk", "clipfx", "typecard", "checklist"): air_env = np.maximum(air_env, trap(tt, s["t0"], s["t1"], .9, .9).astype(np.float32))
 rt = room("hall", N) * hall_env[None] + room("air", N) * air_env[None]
 # the room tone also covers the slot and the credits' first seconds a little, so that nothing is ever dead air
 rt += room("hall", N) * (trap(tt, P.SLOT0, P.SLOT1, .8, .8)[None] * .6).astype(np.float32)
@@ -141,110 +145,134 @@ clip_audio = load(sk4["clip"], ss=sk4["clip_src"], t=sk4["clip_t1"] - sk4["clip_
 cg = (VOICE_DB - 11.0) - active_rms_db(clip_audio); clip_audio *= 10 ** (cg / 20); place(dlg, fade(clip_audio, .25, .5), sk4["clip_t0"]); print(f"television excerpt audio: {clip_audio.shape[1] / SR:.1f} s at film {sk4['clip_t0']:.1f}, 11 dB under the narration")
 music *= (1 - (1 - 10 ** (-4 / 20)) * trap(tt, sk4["clip_t0"], sk4["clip_t1"], .3, .5)).astype(np.float32)
 
-# ================================================================================================ sound effects (sfx-kit, CC0)
+# ================================================================================================ sound effects (sfx-kit, CC0), driven by the plan's own events
 KIT = {s["id"]: s for s in json.load(open(f"{SFXKIT}/sounds.json"))["sounds"]}
-def chapter_cards():
-    for c in CH:
-        t0 = c["card0"]; cue(t0 + .08, "foley-fabric-slide", -27, .9); cue(t0 + .45, "whoosh-medium-soft", -31, .95); cue(t0 + .92, "shimmer-medium-soft", -29); cue(t0 + 1.05, "mechanical-latch-light", -27)
-def title_slot():
-    s0 = P.SLOT0; cue(s0 + .05, "boom-hit-soft", -14); cue(s0 + .3, "shimmer-long-bright", -23); cue(s0 + .3, "whoosh-slow-soft", -27); cue(s0 + 1.0, "tone-ding-low", -25); cue(s0 + 1.12, "shimmer-short-soft", -28)
-def ch1_glass():
-    a_l = A(0, "laugh"); cue(a_l + .1, "shimmer-medium-soft", -27); cue(a_l + .2, "tone-ding-low", -31)
-    cue(BS[1] + 1.7, "shimmer-medium-soft", -29, pan=-.55); cue(BS[1] + 1.8, "shimmer-medium-soft", -29, 1.05, .55)
-    r = A(1, "recognizes") + .3; cue(r, "shimmer-short-sparkle", -29, pan=-.8); cue(r + .08, "shimmer-short-sparkle", -29, 1.06, .8)
-    cue(BS[2] + .05, "boom-hit-soft", -21); cue(BS[2] + .12, "shimmer-long-bright", -28); cue(BS[2] + .9, "tone-ding-mid", -29)
-    words = [A(3, "stand-up"), A(3, "books"), A(3, "television"), A(3, "conversations")]
-    cue(words[0] - 1.1, "whoosh-slow-soft", -29)
-    for i, w in enumerate(words):
-        cue(w, "shimmer-short-sparkle", -26, pan=-.7 + .47 * i); cue(w + .02, "pop-medium-in", -30, 1.0 - .04 * i, -.7 + .47 * i)
-        if i: cue((words[i - 1] + w) / 2, "whoosh-medium-soft", -31, pan=-.3 + .2 * i)
-    t0, t1 = BS[4] + .4, BE[4] - 1.8
-    for i in range(12): cue(t0 + i * (t1 - t0) / 12 + .1, "mechanical-ratchet-light", -32, 1.0 + .015 * i, pan=-.5 + i * .09)
-    cue(t1 + .5, "shimmer-long-soft", -26)
-    ch = A(5, "changes"); jo = A(5, "joy"); cue(ch + .1, "bass-sub-drop-short", -27); cue(ch + .9, "foley-glass-slide", -33, .8); cue(jo - .2, "shimmer-long-soft", -25, 1.0); cue(jo + .6, "tone-ding-mid", -30)
-    inc_end = BS[7] + 2.4; cue(BS[6] - .02, "impact-deep-firm", -19); cue(BS[6] + .02, "boom-hit-medium", -25)
-    for i, dt in enumerate((.35, 1.05, 1.7)): cue(BS[6] + dt, "foley-wood-slide", -31, .78 + .08 * i)
-    g = A(6, "laughter"); cue(g - .12, "riser-1s-soft", -28); cue(g + .05, "shimmer-long-bright", -22); cue(g + .08, "tone-ding-high", -28)
-    cue(inc_end - .5, "whoosh-slow-soft", -27); cue(inc_end + .15, "shimmer-long-soft", -27)
-def ch2_wood():
-    tf = A(8, "Ms."); cue(tf + .02, "whoosh-medium-soft", -28); cue(tf + .95, "impact-heavy-firm", -22); cue(tf + .95, "foley-wood-touch", -28)
-    cue(A(8, "Patricia") + .12, "foley-paper-touch", -28)
-    for sid in ("wd2", "wd3", "wd4", "wd5", "wd6", "wd7"):
-        s = SHOTS[sid]; p = s["p"]; r0 = p.get("rev", s["t0"] + .05); rd = p.get("rev_dur", 1.4)
-        for i, dt in enumerate((.1, .1 + rd * .33, .1 + rd * .66)): cue(r0 + dt, "foley-wood-slide", -31, .8 + .07 * i, pan=-.3 + .3 * i)
-        cue(r0 + rd, "impact-heavy-soft", -23); cue(r0 + rd + .05, "foley-paper-touch", -29)
-    cue(A(9, "Atlanta") + .1, "foley-paper-touch", -28)
-    pe = A(16, "public"); cue(pe + .1, "foley-paper-slide", -27, .75); cue(pe + .7, "props-tape", -29, .8); cue(pe + 2.2, "shimmer-medium-soft", -28)
-def ch3_half():
-    s = SHOTS["ht1"]; cue(s["t0"] + .3, "impact-medium-firm", -21); cue(s["t0"] + .31, "foley-card-touch", -27)
-    for w in ("rhythm", "emphasis", "moment"): h = A(17, w); cue(h, "impact-heavy-hard", -19); cue(h + .01, "foley-card-touch", -27)
-    cue(BS[18] + .2, "transform-grow", -31, .9)
-    rec = A(19, "recognize") + .1; cue(rec - .05, "riser-4s-soft", -31); cue(rec, "boom-hit-medium", -21); cue(rec + .08, "shimmer-long-bright", -25)
-    bt0 = CH[2]["card0"]; t = bt0
-    while t < BS[21]: t += BAR
-    while t < BS[23] - .2: cue(t, "bass-808-short", -30); t += BAR
-    cue(BS[23] + .05, "foley-paper-slide", -31, .9)
-    cue(hit_work - .02, "impact-deep-hard", -13); cue(hit_work + .02, "boom-hit-strong", -21); cue(hit_work + .05, "foley-wood-touch", -26)
+R = np.random.default_rng(11)
+def pan_x(x): return float(np.clip((x - 960) / 1100, -.8, .8))
+TRANS = {                                              # transition kind -> (fraction of its length, sound, dB, rate)
+    "ink": [(0.0, "foley-paper-slide", -29, .85), (.75, "foley-paper-touch", -32, .9)],
+    "dots": [(.08, "pop-medium-in", -29, 1.0), (.45, "shimmer-short-soft", -34, 1.0)],
+    "bars": [(0.0, "swish-medium", -29, 1.0), (1.0, "mechanical-switch-light", -36, 1.0)],
+    "shards": [(0.0, "foley-glass-slide", -29, .9), (.35, "shimmer-short-sparkle", -32, 1.0)],
+    "flash": [(0.0, "shimmer-medium-bright", -27, 1.0), (.04, "impact-light-soft", -31, 1.0)]}
+SLAM = {"reduct": ("foley-wood-touch", -31), "typecard": ("impact-light-firm", -28), "cmyk": ("foley-card-touch", -30), "clipfx": ("foley-card-touch", -31),
+        "silkp": ("impact-light-firm", -31), "gphoto": ("shimmer-short-soft", -33), "gbank": ("shimmer-short-soft", -35), "half": ("foley-card-touch", -30), "silk": ("impact-light-firm", -32)}
+def text_cues(kind, texts):
+    for tx_ in texts or []:
+        m = tx_.get("mode", "slam"); t = tx_["t0"]; pn = pan_x(tx_.get("x", 960)); word = tx_["text"]
+        if m == "type":
+            for i in range(0, len(word), 3):
+                if word[i] != " ": cue(t + .05 * i, "keyboard-letter-soft", -37, .95 + .1 * R.random(), pn)
+        elif m == "rise": cue(t, "shimmer-short-soft", -35, 1.0, pn)
+        elif m == "wipe": cue(t, "swish-soft", -34, 1.0, pn)
+        else: nm, db = SLAM.get(kind, ("impact-light-soft", -33)); cue(t + .03, nm, db, .9 + .2 * R.random(), pn)
+def first_peak(keys, v=1.2):
+    for t, x in keys:
+        if x >= v: return t
 def layers_at(prog_keys, L, tmax):
     out = []; ts = np.linspace(prog_keys[0][0], tmax, 4000); ps = np.interp(ts, [k[0] for k in prog_keys], [k[1] for k in prog_keys])
     for k in range(1, L + 1):
         j = np.argmax(ps >= k - .001) if (ps >= k - .001).any() else None
         if j is not None and ps[j] >= k - .001: out.append(ts[j])
     return out
-def ch4_silk():
-    import shots7 as S7
-    Ps = S7.posters()
-    for sid, nm, tmax in (("sk1", "rabbit", None), ("sk2", "show", None), ("sk4", "settles", None)):
-        s = SHOTS[sid]; p = s["p"]; L = len(Ps[nm].layers); ts = layers_at(p["prog"], L, p["prog"][-1][0])
-        for i, t in enumerate(ts): cue(t + .06, "swish-soft", -33, .85 + .3 * rng.random(), pan=float(rng.uniform(-.3, .3))); cue(t + .17, "impact-light-soft", -37, .9 + .2 * rng.random())
-        cue(p["settle"], "shimmer-short-soft", -29)
-    ar = A(26, "Rabbit,"); cue(ar - .4, "whoosh-slow-soft", -29)
-    sh = SHOTS["sk2"]["p"]; cue(sh["art"], "foley-card-touch", -22); cue(sh["art"] + .02, "impact-light-firm", -26); cue(sh["art"] + .1, "shimmer-medium-soft", -29)
-    s3 = SHOTS["sk3"]["p"]; L3 = len(Ps["show"].layers)
-    for k in range(L3): cue(s3["t_open"] + k * .09 + .1, "foley-card-touch", -34, .8 + .4 * rng.random(), pan=float(rng.uniform(-.7, .7)))
-    cue(s3["t_close"] + .55, "whoosh-medium-soft", -26); cue(s3["t_close"] + 1.5, "impact-medium-firm", -21); cue(s3["t_close"] + 1.55, "foley-paper-touch", -27)
-    st = SHOTS["sk4"]["p"]; push = st["scale"][1][0]
-    cue((push + st["clip_t0"]) / 2, "whoosh-slow-medium", -26, .95); cue(st["clip_t0"] - .02, "mechanical-switch-heavy", -24); cue(st["clip_t0"] + .02, "shimmer-short-soft", -33)
-    cue(st["clip_t1"] - .05, "mechanical-switch-light", -30); cue(st["clip_t1"] + .1, "whoosh-medium-soft", -30, .9)
-    fm, cn = A(34, "forms"), A(34, "continued")
-    for t in (fm, cn): cue(t, "mechanical-switch-heavy", -29); cue(t + .04, "shimmer-medium-bright", -29); cue(t + .06, "swish-medium", -31)
-    cue(SHOTS["sk5"]["t0"] + .3, "whoosh-slow-soft", -29, .95)
-def ch5_collage():
-    for sid in ("cl1", "cl2", "cl3", "cl4", "cl5", "cl6", "cl7", "cl8"):
-        for it in SHOTS[sid]["p"]["items"]:
-            ty = it["k"]; t0 = it["t0"]
-            if ty == "paper":
-                d = it.get("from", (0, -900)); pan = float(np.clip(-d[0] / 1000, -.8, .8)); cue(t0 + .04, "foley-paper-slide", -29, .8 + .25 * rng.random(), pan); cue(t0 + .32, "foley-paper-touch", -32, .9 + .2 * rng.random(), pan)
-            elif ty == "sprite":
-                ent = it.get("enter", "pop"); pan = float(np.clip((it["x"] - 960) / 1100, -.8, .8)); nm = it["name"]
-                if ent == "pop": cue(t0 + .1, "pop-medium-in" if nm not in ("clock", "lamp", "calendar") else "pop-large-in", -29, .9 + .25 * rng.random(), pan)
-                elif ent == "drop": cue(t0 + .3, "impact-light-hard" if nm != "kettle" else "impact-medium-hard", -27, .9 + .2 * rng.random(), pan); cue(t0 + .02, "swish-soft", -36, .9, pan)
-                else: cue(t0 + .08, "foley-card-slide" if nm != "chair" else "foley-wood-slide", -28, .9, pan); cue(t0 + .36, "impact-light-firm", -33, 1.0, pan)
-                mv = it.get("move")
-                if mv: cue(mv[0], "foley-wood-slide", -27, .8, pan)
-            elif ty == "ransom":
-                for i in range(len(it["text"])): cue(t0 + i * it.get("step", .14) + .05, "foley-card-touch", -27, .85 + .35 * rng.random(), pan=-.3 + .15 * i)
-            elif ty == "slip":
-                text = it["text"]; n_ = len(text.replace(" ", ""))
-                for i in range(n_): cue(t0 + (i + .5) / n_ * (it["t_end"] - t0), "keyboard-letter-soft" if i % 5 else "keyboard-letter-medium", -34, .95 + .12 * rng.random(), pan=0.0)
-                cue(it["t_end"] + .05, "keyboard-return-medium", -29)
-            elif ty == "clip":
-                cue(t0 + .05, "foley-paper-slide", -28, .8); cue(it["r0"], "shimmer-long-soft", -29); cue(it["r1"], "foley-paper-touch", -30)
-            elif ty == "text": cue(t0 + .02, "writing-marker-write", -33, .95)
-    cue(BS[36] + .02, "whoosh-medium-soft", -32); cue(A(36, "story"), "impact-medium-firm", -24, pan=0)         # the two bubbles meet
-    cue(A(41, "enjoyment") - .05, "writing-pencil-write", -34)
-def ch6_glass():
-    c = CH[5]; am = A(45, "American")
-    cue(c["card1"] + .1, "shimmer-long-soft", -28); cue(am - .2, "foley-glass-slide", -26, .72); cue(am + 3.9, "foley-glass-touch", -27); cue(am + 4.0, "tone-ding-mid", -32)
-    cue(BS[45] + 1.0, "whoosh-slow-soft", -31)
-    cue(BS[47] + .15, "boom-hit-soft", -19); cue(BS[47] + .25, "shimmer-long-soft", -25); cue(BS[47] - .6, "whoosh-slow-soft", -30)
-    for i in range(14): cue(BS[49] + 6.6 * (i + rng.random()) / 14, "foley-fabric-touch", -35, .9 + .2 * rng.random(), float(rng.uniform(-.8, .8)))
-    cue(BS[49] - .1, "whoosh-slow-soft", -31, .9)
-    e = BS[53] - .5; cue(e, "shimmer-medium-bright", -24); cue(e + .05, "tone-ding-high", -30); cue(BS[53] - .35, "whoosh-medium-soft", -29)
-    cue(BS[55] - .6, "whoosh-slow-soft", -31); cue(BE[56] - 1.2, "celebration-applause-small", -18); cue(BE[56] + 1.6, "shimmer-long-soft", -29)
+import shots7 as S7
+POSTERS = S7.posters()
+
+def chapter_cards():
+    for c in CH:
+        t0 = c["card0"]; cue(t0 + .08, "foley-fabric-slide", -27, .9); cue(t0 + .45, "whoosh-medium-soft", -31, .95); cue(t0 + .92, "shimmer-medium-soft", -29); cue(t0 + 1.05, "mechanical-latch-light", -27)
+def title_slot():
+    s0 = P.SLOT0; cue(s0 + .05, "boom-hit-soft", -15); cue(s0 + .3, "shimmer-long-bright", -24); cue(s0 + .3, "whoosh-slow-soft", -28)      # the voice enters at s0 + .8
+    nm = s0 + P.NAME_AT_OFF; cue(nm - .05, "boom-hit-soft", -24); cue(nm, "shimmer-long-bright", -25); cue(nm + .1, "tone-ding-low", -30)
+def transitions():
+    for s in SHOTS.values():
+        tr = s.get("tr")
+        if not tr: continue
+        for f, nm, db, rate in TRANS[tr["kind"]]: cue(s["t0"] + f * tr["dur"], nm, db, rate)
+def shot_events():
+    for sid, s in SHOTS.items():
+        k = s["k"]; p = s.get("p") or {}; t0, t1 = s["t0"], s["t1"]
+        text_cues(k, p.get("texts"))
+        if k == "gphoto":
+            if p.get("assemble"): cue(p["assemble"][0], "foley-glass-slide", -30, .8); cue(p["assemble"][1], "shimmer-medium-soft", -30)
+            if p.get("clear"): cue(p["clear"][0], "shimmer-long-soft", -27); cue(p["clear"][1], "tone-ding-mid", -32)
+            pk = first_peak(p.get("light") or [], 1.4)
+            if pk: cue(pk, "shimmer-medium-bright", -30)
+        elif k == "gbank":
+            ps_ = p["panels"]; n = len(ps_)
+            for i, d in enumerate(ps_):
+                pn = -.7 + 1.4 * i / max(1, n - 1)
+                if d.get("assemble"): cue(d["assemble"][0], "foley-glass-slide", -29, .72, pn); cue(d["assemble"][1], "tone-ding-mid", -33, 1.0, pn)
+                pk = first_peak(d.get("light") or [], 1.15)
+                if pk: cue(pk, "shimmer-short-sparkle", -29, 1.0 + .03 * i, pn)
+                if d.get("clear"): cue(d["clear"][0], "shimmer-long-soft", -28, 1.0, pn)
+                if d.get("label"): cue(d["label"][1], "tone-ding-high", -35, 1.0 - .04 * i, pn)
+        elif k == "reduct":
+            for i, t in enumerate(p.get("passes") or []): cue(t + .05, "foley-paper-touch", -34, .85 + .25 * R.random(), -.4 + .8 * R.random())
+            if p.get("peel"): cue(p["peel"][0] - .05, "foley-paper-slide", -29, .8); cue(p["peel"][1], "shimmer-long-soft", -30)
+            if p.get("drain"): cue(p["drain"][0], "whoosh-slow-soft", -31, .8)
+        elif k == "silkp":
+            for t in p.get("passes") or []: cue(t + .04, "swish-soft", -34, .85 + .3 * R.random(), float(R.uniform(-.4, .4))); cue(t + .15, "impact-light-soft", -39, .9 + .2 * R.random())
+        elif k == "cmyk":
+            if p.get("swell"): cue(p["swell"][0], "transform-grow", -34, 1.0)
+        elif k == "clipfx":
+            cue(t0 + .02, "mechanical-switch-heavy" if p.get("fx") == "silk" else "mechanical-switch-light", -33)
+        elif k == "half":
+            kd = p.get("kind")
+            if kd == "numerals":
+                for h in p["hits"]: cue(h, "impact-heavy-hard", -19); cue(h + .01, "foley-card-touch", -27)
+            elif kd == "zoom": cue(p["ignite"] - .05, "riser-1s-soft", -30); cue(p["ignite"], "boom-hit-soft", -24); cue(p["ignite"] + .06, "shimmer-medium-bright", -28)
+            elif kd == "proofs": cue(t0 + .2, "foley-paper-slide", -31, .9); cue(p["pan"][-1][0] - 1.2, "mechanical-latch-light", -33)
+            elif kd == "stamp": cue(p["hit"] - .02, "impact-deep-hard", -13); cue(p["hit"] + .02, "boom-hit-strong", -21); cue(p["hit"] + .05, "foley-wood-touch", -26)
+        elif k == "wood":
+            kd = p.get("kind")
+            if kd == "name":
+                tf = p["flip"]; cue(tf + .02, "whoosh-medium-soft", -28); cue(tf + .95, "impact-heavy-firm", -22); cue(tf + .95, "foley-wood-touch", -28)
+            elif p.get("rev"):
+                r0 = p["rev"]; rd = p.get("rev_dur", 1.4)
+                for i, dt in enumerate((.1, .1 + rd * .33, .1 + rd * .66)): cue(r0 + dt, "foley-wood-slide", -31, .8 + .07 * i, -.3 + .3 * i)
+                cue(r0 + rd, "impact-heavy-soft", -23); cue(r0 + rd + .05, "foley-paper-touch", -29)
+            if p.get("cap"): cue(p["cap"]["t"] + .1, "foley-paper-touch", -28)
+        elif k == "incised":
+            cue(t0 - .02 + .3, "impact-deep-firm", -19); cue(t0 + .3 + .04, "boom-hit-medium", -25)
+            for i, dt in enumerate((.65, 1.35, 2.0)): cue(t0 + dt, "foley-wood-slide", -31, .78 + .08 * i)
+            g = p["gild"]; cue(g - .12, "riser-1s-soft", -28); cue(g + .05, "shimmer-long-bright", -22); cue(g + .08, "tone-ding-high", -28)
+        elif k == "typecard": pass
+        elif k == "checklist":
+            for r in p["rows"]:
+                cue(r["t"], "foley-card-touch", -33, .9 + .2 * R.random())
+                if r.get("tick"): cue(r["tick"], "writing-marker-tick", -30, .95 + .1 * R.random())
+                if r.get("sink"): cue(r["sink"][0], "bass-sub-drop-short", -29); cue(r["sink"][0] + .35, "foley-paper-slide", -35, .8)
+        elif k == "silk":
+            kd = p.get("kind")
+            if kd in ("rabbit", "show", "settles"):
+                L = len(POSTERS[kd].layers); ts = layers_at(p["prog"], L, p["prog"][-1][0])
+                for t in ts: cue(t + .06, "swish-soft", -33, .85 + .3 * R.random(), float(R.uniform(-.3, .3))); cue(t + .17, "impact-light-soft", -37, .9 + .2 * R.random())
+                cue(p["settle"], "shimmer-short-soft", -29)
+                if kd == "show": cue(p["art"], "foley-card-touch", -22); cue(p["art"] + .02, "impact-light-firm", -26); cue(p["art"] + .1, "shimmer-medium-soft", -29)
+                if kd == "settles":
+                    push = p["scale"][1][0]; cue((push + p["clip_t0"]) / 2, "whoosh-slow-medium", -26, .95); cue(p["clip_t0"] - .02, "mechanical-switch-heavy", -24); cue(p["clip_t0"] + .02, "shimmer-short-soft", -33)
+                    cue(p["clip_t1"] - .05, "mechanical-switch-light", -30); cue(p["clip_t1"] + .1, "whoosh-medium-soft", -30, .9)
+            elif kd == "exploded":
+                L3 = len(POSTERS[p["name"]].layers)
+                for q in range(L3): cue(p["t_open"] + q * .09 + .1, "foley-card-touch", -34, .8 + .4 * R.random(), float(R.uniform(-.7, .7)))
+                cue(p["t_close"] + .55, "whoosh-medium-soft", -26); cue(p["t_close"] + 1.5, "impact-medium-firm", -21); cue(p["t_close"] + 1.55, "foley-paper-touch", -27)
+            elif kd == "wall": cue(t0 + .3, "whoosh-slow-soft", -29, .95)
+        elif k == "glass":
+            if sid == "gl2": cue(t0 + .1, "shimmer-long-soft", -26); cue(t0 + .2, "boom-hit-soft", -21)
+            elif sid == "gl3": cue(t0 + .15, "boom-hit-soft", -19); cue(t0 + .25, "shimmer-long-soft", -25); cue(t0 - .6, "whoosh-slow-soft", -30)
+            else: cue(t0 + .1, "whoosh-slow-soft", -31)
+def moments():
+    cue(A(0, "laugh") + .1, "shimmer-medium-soft", -27); cue(A(0, "laugh") + .2, "tone-ding-low", -31)                        # the opening line
+    bt0 = CH[2]["card0"]; t = bt0
+    while t < BS[21]: t += BAR
+    while t < BS[23] - .2: cue(t, "bass-808-short", -32); t += BAR                                                              # a low pulse on the bar through the halftone chapter's middle
+    cue(A(34, "forms"), "mechanical-switch-heavy", -29); cue(A(34, "forms") + .04, "shimmer-medium-bright", -29)
+    cue(A(34, "continued"), "mechanical-switch-heavy", -29); cue(A(34, "continued") + .04, "shimmer-medium-bright", -29)
+    cue(BE[56] - 1.2, "celebration-applause-small", -18); cue(BE[56] + 1.6, "shimmer-long-soft", -29)                          # the empty hall answers the last line
 def credits():
     cue(P.CRED0 + .1, "whoosh-medium-soft", -27); cue(P.CRED0 + .35, "shimmer-medium-soft", -30)
-for f in (chapter_cards, title_slot, ch1_glass, ch2_wood, ch3_half, ch4_silk, ch5_collage, ch6_glass, credits): f()
+for f in (chapter_cards, title_slot, transitions, shot_events, moments, credits): f()
 
 missing = sorted({c["name"] for c in CUES} - set(KIT)); assert not missing, missing
 cache = {}

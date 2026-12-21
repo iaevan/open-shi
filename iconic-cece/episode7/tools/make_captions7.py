@@ -1,6 +1,6 @@
 """Captions (SRT + WebVTT) and the YouTube chapter list for Episode Seven, at film times.
 The text is the approved narration script itself (not a machine transcript), cut into cues at its sentences; each word is timed from the narration's own word timings (plan7).
-Chapter titles are on screen and are not spoken, so they are not captioned; the slot held for Cheryl Pullins's opening line has no caption until her take exists.
+Chapter titles are on screen and are not spoken, so they are not captioned.  The series title line in the slot after the opening chapter is captioned from the word times Parakeet found in it (offsets in seconds from the start of the line).
   python3 -I make_captions7.py <out_dir>"""
 import os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan7 as P
@@ -20,6 +20,8 @@ for b in P.BEATS:
             if commas:
                 mid = len(s) / 2; k = min(commas, key=lambda k: abs(k + 1 - mid)); parts = [s[:k + 1], s[k + 1:]]
         for q in parts: cues.append([q[0][1] - .05, q[-1][2] + .3, " ".join(w for w, _, _ in q)])
+TL0 = P.build()["title_line"]["t0"]
+for a, b, t in ((-.05, 1.5, "I'm Cheryl Pullins."), (1.63, 4.4, "This is ICONIC: HER STORY."), (4.43, 7.1, "And this is the story of Ms. Pat.")): cues.append([TL0 + a, TL0 + b, t])
 cues.sort(key=lambda c: c[0])
 for a, b in zip(cues, cues[1:]):
     if a[1] > b[0] - .03: a[1] = b[0] - .03
