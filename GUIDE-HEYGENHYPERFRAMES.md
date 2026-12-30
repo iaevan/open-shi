@@ -135,6 +135,8 @@ The newest pipeline is `s4e8/shorts/` (README there is the reference). Copy it t
 
 The owner watches in the Claude app. Send files with `SendUserFile` (MP4 with `display: "render"`, `youtube.md` as `attach`), a few lines of honest explanation: what's in it, what you checked, what you want confirmed, what you did *not* do. If something failed a check, say so. Commit and push code/docs to the working branch; **only push to `main` when the owner explicitly says to.** Don't add videos to git.
 
+**To the owner's own drive** ("spacend drive"): see [`GUIDE-spacend-drive.md`](GUIDE-spacend-drive.md).
+
 ## 10. Lessons and traps (all hit for real)
 
 - ASR drift is ±0.5 s: cuts on the envelope, then re-transcribe the cut and compare. Clipped first words and leaked last words are the usual bugs.
