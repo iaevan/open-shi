@@ -19,8 +19,9 @@ Clone the repository to `/home/user/agent-file-saas`, then:
 ```bash
 cd /home/user/agent-file-saas
 npm ci
-npm pack --workspace agentdrive --pack-destination /tmp/agentdrive-pack
-npm install -g /tmp/agentdrive-pack/agentdrive-0.1.0.tgz
+mkdir -p "$HOME/agentdrive-pack"
+npm pack --workspace agentdrive --pack-destination "$HOME/agentdrive-pack"
+npm install -g "$HOME/agentdrive-pack/agentdrive-0.1.0.tgz"
 agentdrive --version
 ```
 
