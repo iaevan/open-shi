@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cta { position: absolute; left: 64px; top: 268px; width: 886px; height: 58px; border-radius: 18px; background: #F6F3E9; display: flex; align-items: center; justify-content: center; gap: 16px;
+           font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 25px; letter-spacing: 0.03em; color: #5B134E; text-transform: uppercase; box-shadow: 0 14px 34px rgba(0,0,0,0.4); opacity: 0; }
+    #cta img { height: 38px; width: auto; }
+    #cta b { color: #2F8FA8; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta" data-layout-allow-overlap data-layout-allow-occlusion><img src="assets/emoji/arrow_forward.png" alt="" /><span>Full episode &middot; <b>link below</b></span><img src="assets/emoji/point_down.png" alt="" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cta", { opacity: 0, y: -40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 38.482);
+    tl.to("#cta", { scale: 1.04, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 39.082);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

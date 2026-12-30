@@ -1,0 +1,69 @@
+{
+ "dur": 53.83,
+ "groups": 55,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 2.04,
+   "name": "grimacing",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 5.4,
+   "name": "crown",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 7.96,
+   "name": "mega",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 10.04,
+   "name": "door",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 16.84,
+   "name": "mag",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 18.92,
+   "name": "face_with_rolling_eyes",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 31.0,
+   "name": "warning",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 35.9,
+   "name": "heart",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 47.34,
+   "name": "mirror",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 51.98,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 39,
+ "missing": []
+}

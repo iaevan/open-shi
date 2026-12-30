@@ -1,0 +1,57 @@
+{
+ "dur": 37.37,
+ "groups": 25,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 1.4,
+   "name": "muscle",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 4.92,
+   "name": "pray",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 7.88,
+   "name": "baby",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 15.8,
+   "name": "hourglass_flowing_sand",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 20.28,
+   "name": "sparkles",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 27.14,
+   "name": "no_entry_sign",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 30.18,
+   "name": "key",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 35.78,
+   "name": "lock",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 29,
+ "missing": []
+}

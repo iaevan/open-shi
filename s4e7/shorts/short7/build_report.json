@@ -1,0 +1,51 @@
+{
+ "dur": 37.431,
+ "groups": 41,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 1.48,
+   "name": "dizzy_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 4.36,
+   "name": "thinking_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 10.44,
+   "name": "computer",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 18.8,
+   "name": "shield",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 22.56,
+   "name": "mega",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 33.6,
+   "name": "key",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 36.32,
+   "name": "sparkles",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 40,
+ "missing": []
+}

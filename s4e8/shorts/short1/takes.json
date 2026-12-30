@@ -1,0 +1,35 @@
+{
+ "id": 1,
+ "dur": 52.23,
+ "takes": [
+  {
+   "a": 267,
+   "b": 273,
+   "who": "guest",
+   "g0": 1355.79,
+   "g1": 1393.48,
+   "flags": [
+    "no pause after last word (1393.02-1393.50)"
+   ],
+   "m0": 0.0,
+   "m1": 37.69,
+   "gain": -3.0,
+   "freeze": []
+  },
+  {
+   "a": 281,
+   "b": 286,
+   "who": "guest",
+   "g0": 1412.06,
+   "g1": 1426.6,
+   "flags": [
+    "no pause before first word (1412.12)",
+    "no pause after last word (1425.98-1426.62)"
+   ],
+   "m0": 37.69,
+   "m1": 52.23,
+   "gain": -5.0,
+   "freeze": []
+  }
+ ]
+}

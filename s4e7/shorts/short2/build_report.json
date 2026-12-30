@@ -1,0 +1,57 @@
+{
+ "dur": 36.43,
+ "groups": 38,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 5.96,
+   "name": "100",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 8.12,
+   "name": "test_tube",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 14.84,
+   "name": "hourglass_flowing_sand",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 17.94,
+   "name": "hot_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 21.38,
+   "name": "calendar",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 22.82,
+   "name": "scales",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 28.82,
+   "name": "eyes",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 34.82,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 41,
+ "missing": []
+}

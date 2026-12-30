@@ -1,0 +1,16 @@
+{
+  "model": "nano_banana_pro", "resolution": "4k", "aspect_ratio": "9:16",
+  "references": {
+    "michelle_smile": "e04b0964-c915-4efc-8a04-1feccd26fa90", "michelle_neutral": "e1d29192-20a7-4332-83c6-909ac4b945a4",
+    "cheryl_smile": "f56fa073-f283-422b-be00-23cacd4c531a", "cheryl_talk": "e5fdf7ee-261d-4ef1-9708-ad203f69f3af"
+  },
+  "note": "References are 1024x1024 face crops cut from episode frames (guest tile at 260 s and 1400 s, host tile at 420 s and 2040 s). Every prompt: photoreal editorial portrait, Identity Lock to the references, space for type at the top, 'no text, letters, numbers, logos'.",
+  "covers": {
+    "1": {"concept": "doom-scrolling awake in bed at night, phone glow on her face", "job": "665cc16e-3b6a-4c0e-8e0b-7afd42b31a6c", "file": "c1b.png"},
+    "2": {"concept": "holding a lab report full of green ticks, sceptical eyebrow, pointing at herself", "job": "4590e7c5-1db2-4a0b-957d-51b22d3f725a", "file": "c2.png"},
+    "3": {"concept": "cheek on fist at a desk, coffee and a doughnut, wall clock, comically wiped out", "job": "600788c6-72f1-4757-825c-2e30c583bb24", "file": "c3.png"},
+    "4": {"concept": "ice water held out, coffee mug pushed away, aqua splash", "job": "7011c583-b6b7-48c5-821b-752acf875b58", "file": "c4.png"},
+    "5": {"concept": "host and guest side by side: 'How are you?' / 'Maintaining.'", "job": "8958444e-3e54-47ae-9378-862acd0d6b7c", "file": "c5.png"},
+    "6": {"concept": "close-up, tired and serious, phone showing an empty red battery", "job": "8929d727-ec59-41ea-982b-1dee4beeb8ec", "file": "c6b.png"}
+  }
+}

@@ -1,0 +1,602 @@
+[
+ {
+  "id": "w0",
+  "text": "So",
+  "start": 0.48,
+  "end": 0.8
+ },
+ {
+  "id": "w1",
+  "text": "frozen",
+  "start": 1.84,
+  "end": 2.48
+ },
+ {
+  "id": "w2",
+  "text": "shoulder,",
+  "start": 2.48,
+  "end": 3.04
+ },
+ {
+  "id": "w3",
+  "text": "joint",
+  "start": 3.04,
+  "end": 3.36
+ },
+ {
+  "id": "w4",
+  "text": "pain,",
+  "start": 3.36,
+  "end": 3.68
+ },
+ {
+  "id": "w5",
+  "text": "night",
+  "start": 3.68,
+  "end": 3.92
+ },
+ {
+  "id": "w6",
+  "text": "sweats,",
+  "start": 3.92,
+  "end": 4.4
+ },
+ {
+  "id": "w7",
+  "text": "broken",
+  "start": 4.4,
+  "end": 4.8
+ },
+ {
+  "id": "w8",
+  "text": "sleep,",
+  "start": 4.8,
+  "end": 5.28
+ },
+ {
+  "id": "w9",
+  "text": "mood",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "id": "w10",
+  "text": "swings,",
+  "start": 5.6,
+  "end": 6.08
+ },
+ {
+  "id": "w11",
+  "text": "low",
+  "start": 6.08,
+  "end": 6.32
+ },
+ {
+  "id": "w12",
+  "text": "libido.",
+  "start": 6.32,
+  "end": 7.2
+ },
+ {
+  "id": "w13",
+  "text": "Well,",
+  "start": 7.44,
+  "end": 7.68
+ },
+ {
+  "id": "w14",
+  "text": "we",
+  "start": 7.68,
+  "end": 7.76
+ },
+ {
+  "id": "w15",
+  "text": "talked",
+  "start": 7.76,
+  "end": 7.92
+ },
+ {
+  "id": "w16",
+  "text": "about",
+  "start": 7.92,
+  "end": 8.08
+ },
+ {
+  "id": "w17",
+  "text": "vaginal",
+  "start": 8.08,
+  "end": 8.64
+ },
+ {
+  "id": "w18",
+  "text": "dryness,",
+  "start": 8.64,
+  "end": 9.28
+ },
+ {
+  "id": "w19",
+  "text": "itchy",
+  "start": 9.28,
+  "end": 9.76
+ },
+ {
+  "id": "w20",
+  "text": "ears,",
+  "start": 9.76,
+  "end": 10.48
+ },
+ {
+  "id": "w21",
+  "text": "itchy",
+  "start": 10.48,
+  "end": 10.96
+ },
+ {
+  "id": "w22",
+  "text": "skin,",
+  "start": 10.96,
+  "end": 11.68
+ },
+ {
+  "id": "w23",
+  "text": "hair",
+  "start": 11.68,
+  "end": 12.0
+ },
+ {
+  "id": "w24",
+  "text": "loss,",
+  "start": 12.0,
+  "end": 12.32
+ },
+ {
+  "id": "w25",
+  "text": "vertigo,",
+  "start": 12.32,
+  "end": 13.04
+ },
+ {
+  "id": "w26",
+  "text": "headaches,",
+  "start": 13.04,
+  "end": 13.68
+ },
+ {
+  "id": "w27",
+  "text": "heart",
+  "start": 13.68,
+  "end": 14.0
+ },
+ {
+  "id": "w28",
+  "text": "palpitations.",
+  "start": 14.0,
+  "end": 14.96
+ },
+ {
+  "id": "w29",
+  "text": "I've",
+  "start": 15.2,
+  "end": 15.52
+ },
+ {
+  "id": "w30",
+  "text": "experienced",
+  "start": 15.52,
+  "end": 16.08
+ },
+ {
+  "id": "w31",
+  "text": "that.",
+  "start": 16.08,
+  "end": 16.4
+ },
+ {
+  "id": "w32",
+  "text": "That's",
+  "start": 16.82,
+  "end": 17.22
+ },
+ {
+  "id": "w33",
+  "text": "30",
+  "start": 17.22,
+  "end": 17.94
+ },
+ {
+  "id": "w34",
+  "text": "things",
+  "start": 17.94,
+  "end": 18.18
+ },
+ {
+  "id": "w35",
+  "text": "that",
+  "start": 18.5,
+  "end": 18.82
+ },
+ {
+  "id": "w36",
+  "text": "are",
+  "start": 18.82,
+  "end": 19.14
+ },
+ {
+  "id": "w37",
+  "text": "on",
+  "start": 19.14,
+  "end": 19.38
+ },
+ {
+  "id": "w38",
+  "text": "this",
+  "start": 19.7,
+  "end": 20.02
+ },
+ {
+  "id": "w39",
+  "text": "list.",
+  "start": 20.02,
+  "end": 20.82
+ },
+ {
+  "id": "w40",
+  "text": "And",
+  "start": 21.14,
+  "end": 21.3
+ },
+ {
+  "id": "w41",
+  "text": "there",
+  "start": 21.3,
+  "end": 21.38
+ },
+ {
+  "id": "w42",
+  "text": "are",
+  "start": 21.38,
+  "end": 21.54
+ },
+ {
+  "id": "w43",
+  "text": "probably",
+  "start": 21.54,
+  "end": 21.86
+ },
+ {
+  "id": "w44",
+  "text": "70",
+  "start": 21.86,
+  "end": 22.34
+ },
+ {
+  "id": "w45",
+  "text": "other",
+  "start": 22.34,
+  "end": 22.5
+ },
+ {
+  "id": "w46",
+  "text": "ones.",
+  "start": 22.5,
+  "end": 23.22
+ },
+ {
+  "id": "w47",
+  "text": "Wow.",
+  "start": 23.22,
+  "end": 23.86
+ },
+ {
+  "id": "w48",
+  "text": "Just",
+  "start": 24.1,
+  "end": 24.26
+ },
+ {
+  "id": "w49",
+  "text": "so",
+  "start": 24.26,
+  "end": 24.42
+ },
+ {
+  "id": "w50",
+  "text": "that",
+  "start": 24.42,
+  "end": 24.58
+ },
+ {
+  "id": "w51",
+  "text": "you",
+  "start": 24.58,
+  "end": 24.74
+ },
+ {
+  "id": "w52",
+  "text": "know,",
+  "start": 24.74,
+  "end": 25.06
+ },
+ {
+  "id": "w53",
+  "text": "like",
+  "start": 25.06,
+  "end": 25.22
+ },
+ {
+  "id": "w54",
+  "text": "there",
+  "start": 25.38,
+  "end": 25.62
+ },
+ {
+  "id": "w55",
+  "text": "are,",
+  "start": 25.62,
+  "end": 25.94
+ },
+ {
+  "id": "w56",
+  "text": "I",
+  "start": 26.26,
+  "end": 26.42
+ },
+ {
+  "id": "w57",
+  "text": "think",
+  "start": 26.42,
+  "end": 26.58
+ },
+ {
+  "id": "w58",
+  "text": "that",
+  "start": 26.58,
+  "end": 26.74
+ },
+ {
+  "id": "w59",
+  "text": "to",
+  "start": 26.82,
+  "end": 27.06
+ },
+ {
+  "id": "w60",
+  "text": "date",
+  "start": 27.06,
+  "end": 27.38
+ },
+ {
+  "id": "w61",
+  "text": "they",
+  "start": 27.46,
+  "end": 27.7
+ },
+ {
+  "id": "w62",
+  "text": "say",
+  "start": 27.7,
+  "end": 27.86
+ },
+ {
+  "id": "w63",
+  "text": "that",
+  "start": 27.86,
+  "end": 28.02
+ },
+ {
+  "id": "w64",
+  "text": "there",
+  "start": 28.02,
+  "end": 28.1
+ },
+ {
+  "id": "w65",
+  "text": "are",
+  "start": 28.1,
+  "end": 28.26
+ },
+ {
+  "id": "w66",
+  "text": "at",
+  "start": 28.26,
+  "end": 28.34
+ },
+ {
+  "id": "w67",
+  "text": "least",
+  "start": 28.34,
+  "end": 28.58
+ },
+ {
+  "id": "w68",
+  "text": "100.",
+  "start": 28.58,
+  "end": 29.7
+ },
+ {
+  "id": "w69",
+  "text": "So,",
+  "start": 30.02,
+  "end": 30.82
+ },
+ {
+  "id": "w70",
+  "text": "yes,",
+  "start": 30.82,
+  "end": 31.54
+ },
+ {
+  "id": "w71",
+  "text": "I'll",
+  "start": 31.54,
+  "end": 31.94
+ },
+ {
+  "id": "w72",
+  "text": "answer",
+  "start": 31.94,
+  "end": 32.34
+ },
+ {
+  "id": "w73",
+  "text": "that",
+  "start": 32.34,
+  "end": 32.58
+ },
+ {
+  "id": "w74",
+  "text": "question",
+  "start": 32.58,
+  "end": 32.9
+ },
+ {
+  "id": "w75",
+  "text": "and",
+  "start": 32.9,
+  "end": 33.14
+ },
+ {
+  "id": "w76",
+  "text": "say.",
+  "start": 33.14,
+  "end": 33.46
+ },
+ {
+  "id": "w77",
+  "text": "These",
+  "start": 34.22,
+  "end": 34.78
+ },
+ {
+  "id": "w78",
+  "text": "all",
+  "start": 34.86,
+  "end": 35.18
+ },
+ {
+  "id": "w79",
+  "text": "can",
+  "start": 35.5,
+  "end": 35.82
+ },
+ {
+  "id": "w80",
+  "text": "be",
+  "start": 36.14,
+  "end": 36.46
+ },
+ {
+  "id": "w81",
+  "text": "related",
+  "start": 36.46,
+  "end": 37.34
+ },
+ {
+  "id": "w82",
+  "text": "to",
+  "start": 37.34,
+  "end": 37.58
+ },
+ {
+  "id": "w83",
+  "text": "changes",
+  "start": 37.58,
+  "end": 38.06
+ },
+ {
+  "id": "w84",
+  "text": "in",
+  "start": 38.06,
+  "end": 38.22
+ },
+ {
+  "id": "w85",
+  "text": "estrogen.",
+  "start": 38.22,
+  "end": 38.78
+ },
+ {
+  "id": "w86",
+  "text": "And",
+  "start": 38.78,
+  "end": 38.94
+ },
+ {
+  "id": "w87",
+  "text": "the",
+  "start": 38.94,
+  "end": 39.02
+ },
+ {
+  "id": "w88",
+  "text": "reason",
+  "start": 39.02,
+  "end": 39.26
+ },
+ {
+  "id": "w89",
+  "text": "why",
+  "start": 39.26,
+  "end": 39.5
+ },
+ {
+  "id": "w90",
+  "text": "is",
+  "start": 39.5,
+  "end": 39.74
+ },
+ {
+  "id": "w91",
+  "text": "because",
+  "start": 39.74,
+  "end": 39.9
+ },
+ {
+  "id": "w92",
+  "text": "we",
+  "start": 39.9,
+  "end": 40.06
+ },
+ {
+  "id": "w93",
+  "text": "have",
+  "start": 40.06,
+  "end": 40.22
+ },
+ {
+  "id": "w94",
+  "text": "estrogen",
+  "start": 40.22,
+  "end": 41.02
+ },
+ {
+  "id": "w95",
+  "text": "receptors",
+  "start": 41.02,
+  "end": 41.9
+ },
+ {
+  "id": "w96",
+  "text": "all",
+  "start": 41.9,
+  "end": 42.14
+ },
+ {
+  "id": "w97",
+  "text": "throughout",
+  "start": 42.14,
+  "end": 42.46
+ },
+ {
+  "id": "w98",
+  "text": "our",
+  "start": 42.46,
+  "end": 42.54
+ },
+ {
+  "id": "w99",
+  "text": "body.",
+  "start": 42.54,
+  "end": 42.86
+ }
+]

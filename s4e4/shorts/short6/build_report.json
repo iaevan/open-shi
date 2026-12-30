@@ -1,0 +1,45 @@
+{
+ "dur": 29.31,
+ "groups": 26,
+ "heroes": 4,
+ "emoji": [
+  {
+   "t": 0.84,
+   "name": "weary",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 4.52,
+   "name": "crown",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 6.92,
+   "name": "warning",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 9.8,
+   "name": "low_battery",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 13.56,
+   "name": "muscle",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.02,
+   "name": "fire",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 21,
+ "missing": []
+}

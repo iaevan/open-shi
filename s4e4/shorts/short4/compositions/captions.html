@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cap-layer { position: absolute; inset: 0; }
+    .cg { position: absolute; left: 0; width: 1080px; top: 967px; height: 252px; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+    .cs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+    .cl { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; max-width: 1040px; }
+    .cw { position: relative; display: inline-block; margin: 0 9px; padding: 0 16px 4px; border-radius: 20px; font-family: "Montserrat", sans-serif; font-weight: 900;
+          line-height: 1.12; text-transform: uppercase; letter-spacing: 0.005em; color: #ffffff; text-shadow: 0 4px 16px rgba(30, 0, 26, 0.6); background: rgba(0,0,0,0); }
+    .hero .cw { color: #D9F3FA; text-shadow: 0 6px 24px rgba(30, 0, 26, 0.7); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-layer"></div>
+  </div>
+  <script>
+    (function () {
+      var T = [{"text": "But", "start": 0.24, "end": 0.48}, {"text": "very", "start": 0.48, "end": 0.8}, {"text": "specifically", "start": 0.8, "end": 1.84}, {"text": "water", "start": 2.0, "end": 2.48}, {"text": "before", "start": 2.48, "end": 2.8}, {"text": "coffee", "start": 2.8, "end": 3.76}, {"text": "water", "start": 3.76, "end": 4.24}, {"text": "before", "start": 4.24, "end": 4.48}, {"text": "whatever", "start": 4.64, "end": 5.04}, {"text": "it", "start": 5.04, "end": 5.12}, {"text": "is", "start": 5.12, "end": 5.28}, {"text": "that", "start": 5.36, "end": 5.6}, {"text": "morning", "start": 5.6, "end": 5.92}, {"text": "drink", "start": 6.0, "end": 6.16}, {"text": "that", "start": 6.32, "end": 6.48}, {"text": "you", "start": 6.48, "end": 6.64}, {"text": "reach", "start": 6.64, "end": 7.04}, {"text": "for", "start": 7.04, "end": 7.84}, {"text": "Water", "start": 7.84, "end": 8.48}, {"text": "water", "start": 8.48, "end": 9.04}, {"text": "water", "start": 9.04, "end": 9.6}, {"text": "because", "start": 9.6, "end": 9.84}, {"text": "you", "start": 9.84, "end": 10.0}, {"text": "are", "start": 10.0, "end": 10.24}, {"text": "dehydrated", "start": 10.24, "end": 11.12}, {"text": "from", "start": 11.12, "end": 11.36}, {"text": "sleeping", "start": 11.36, "end": 11.84}, {"text": "all", "start": 11.84, "end": 12.08}, {"text": "night", "start": 12.08, "end": 12.72}, {"text": "You", "start": 12.72, "end": 12.88}, {"text": "already", "start": 12.88, "end": 13.36}, {"text": "know", "start": 13.36, "end": 13.52}, {"text": "it", "start": 13.52, "end": 13.84}, {"text": "Solomon", "start": 13.84, "end": 14.32}, {"text": "said", "start": 14.32, "end": 14.48}, {"text": "there's", "start": 14.56, "end": 14.8}, {"text": "nothing", "start": 14.72, "end": 15.04}, {"text": "new", "start": 15.04, "end": 15.28}, {"text": "under", "start": 15.28, "end": 15.52}, {"text": "the", "start": 15.52, "end": 15.76}, {"text": "sun", "start": 15.76, "end": 17.04}, {"text": "but", "start": 17.04, "end": 17.28}, {"text": "hydrate", "start": 17.36, "end": 18.16}, {"text": "Water", "start": 18.32, "end": 18.88}, {"text": "first", "start": 19.2, "end": 19.44}, {"text": "thing", "start": 19.6, "end": 19.84}, {"text": "in", "start": 19.84, "end": 20.0}, {"text": "the", "start": 20.0, "end": 20.16}, {"text": "morning", "start": 20.16, "end": 20.56}, {"text": "when", "start": 20.56, "end": 20.72}, {"text": "you", "start": 20.72, "end": 20.8}, {"text": "wake", "start": 20.8, "end": 21.2}, {"text": "up", "start": 21.2, "end": 21.84}, {"text": "Oh", "start": 21.84, "end": 22.24}, {"text": "that's", "start": 22.24, "end": 22.72}, {"text": "good", "start": 22.72, "end": 23.2}, {"text": "That's", "start": 23.2, "end": 23.68}, {"text": "really", "start": 23.6, "end": 23.84}, {"text": "good", "start": 24.0, "end": 24.4}];
+      var G = [{"s": 0, "e": 2, "start": 0.2, "end": 1.97, "hero": false}, {"s": 3, "e": 5, "start": 1.96, "end": 3.73, "hero": true}, {"s": 6, "e": 8, "start": 3.72, "end": 5.01, "hero": false}, {"s": 9, "e": 11, "start": 5.0, "end": 5.57, "hero": false}, {"s": 12, "e": 14, "start": 5.56, "end": 6.45, "hero": false}, {"s": 15, "e": 17, "start": 6.44, "end": 7.81, "hero": false}, {"s": 18, "e": 18, "start": 7.8, "end": 8.45, "hero": false}, {"s": 19, "e": 19, "start": 8.44, "end": 9.01, "hero": false}, {"s": 20, "e": 20, "start": 9.0, "end": 9.57, "hero": false}, {"s": 21, "e": 23, "start": 9.56, "end": 10.21, "hero": false}, {"s": 24, "e": 28, "start": 10.2, "end": 12.69, "hero": true}, {"s": 29, "e": 31, "start": 12.68, "end": 13.49, "hero": false}, {"s": 32, "e": 32, "start": 13.48, "end": 13.81, "hero": false}, {"s": 33, "e": 35, "start": 13.8, "end": 14.69, "hero": false}, {"s": 36, "e": 38, "start": 14.68, "end": 15.49, "hero": false}, {"s": 39, "e": 40, "start": 15.48, "end": 17.01, "hero": false}, {"s": 41, "e": 42, "start": 17.0, "end": 18.29, "hero": true}, {"s": 43, "e": 43, "start": 18.28, "end": 19.17, "hero": false}, {"s": 44, "e": 46, "start": 19.16, "end": 19.97, "hero": false}, {"s": 47, "e": 48, "start": 19.96, "end": 20.53, "hero": false}, {"s": 49, "e": 52, "start": 20.52, "end": 21.81, "hero": true}, {"s": 53, "e": 53, "start": 21.8, "end": 22.21, "hero": false}, {"s": 54, "e": 55, "start": 22.2, "end": 23.17, "hero": false}, {"s": 56, "e": 58, "start": 23.16, "end": 24.8, "hero": false}];
+      var HOT = "#2F8FA8";
+      function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp) + 44 * (sp + 1); }
+      function fit(text, base, maxw) { for (var s = base; s > 40; s -= 2) { if (est(text.toUpperCase(), s) <= maxw) return s; } return 40; }
+      var layer = document.getElementById("cap-layer");
+      var tl = gsap.timeline({ paused: true });
+      G.forEach(function (g, gi) {
+        var el = document.createElement("div");
+        el.className = "cg" + (g.hero ? " hero" : "");
+        el.id = "cg-" + gi;
+        var ws = T.slice(g.s, g.e + 1);
+        var text = ws.map(function (w) { return w.text; }).join(" ");
+        var base = g.hero ? 124 : 100;
+        var rows = [ws];
+        if (fit(text, base, 1010) < (g.hero ? 92 : 78) && ws.length > 1) {   // too long for one big line: balance two lines
+          var best = 1, bestd = 1e9;
+          for (var c = 1; c < ws.length; c++) {
+            var l1 = ws.slice(0, c).map(function (w) { return w.text; }).join(" "), l2 = ws.slice(c).map(function (w) { return w.text; }).join(" ");
+            var d = Math.abs(l1.length - l2.length);
+            if (d < bestd) { bestd = d; best = c; }
+          }
+          rows = [ws.slice(0, best), ws.slice(best)];
+        }
+        var size = Math.min.apply(null, rows.map(function (r) { return fit(r.map(function (w) { return w.text; }).join(" "), rows.length > 1 ? base * 0.86 : base, 1010); }));
+        var holder = document.createElement("div");
+        holder.className = "cs";
+        holder.id = "cl-" + gi;
+        el.appendChild(holder);
+        var line = holder;
+        var wi0 = g.s;
+        rows.forEach(function (r) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "cl";
+          r.forEach(function (w) {
+            var sp = document.createElement("span");
+            sp.className = "cw";
+            sp.id = "cw-" + wi0;
+            sp.style.fontSize = size + "px";
+            sp.textContent = w.text;
+            rowEl.appendChild(sp);
+            wi0++;
+          });
+          holder.appendChild(rowEl);
+        });
+        layer.appendChild(el);
+        tl.set(el, { visibility: "visible" }, g.start);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power1.out" }, g.start);
+        if (g.hero) {
+          tl.fromTo(line, { scale: 1.45, rotation: -3 }, { scale: 1, rotation: -1.2, duration: 0.42, ease: "back.out(2.2)" }, g.start);
+        } else {
+          tl.fromTo(line, { y: 22, scale: 0.9 }, { y: 0, scale: 1, duration: 0.2, ease: "back.out(2.2)" }, g.start);
+        }
+        // the spoken word lights up: a box jumps in behind it, the word pops
+        ws.forEach(function (w, k) {
+          var id = "#cw-" + (g.s + k);
+          var on = g.hero ? "rgba(0,0,0,0)" : HOT;
+          tl.fromTo(id, { backgroundColor: "rgba(0,0,0,0)", scale: 1 }, { backgroundColor: on, scale: g.hero ? 1.06 : 1.1, duration: 0.07, ease: "power2.out" }, w.start);
+          var off = Math.max(w.end - 0.02, w.start + 0.12);
+          tl.to(id, { backgroundColor: "rgba(0,0,0,0)", scale: 1, duration: 0.1, ease: "power1.in" }, off);
+        });
+        tl.to(el, { opacity: 0, duration: 0.08, ease: "power1.in" }, g.end - 0.08);
+        tl.set(el, { opacity: 0, visibility: "hidden" }, g.end);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,51 @@
+{
+ "dur": 46.6,
+ "groups": 36,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 11.0,
+   "name": "door",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 13.56,
+   "name": "no_entry_sign",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 21.22,
+   "name": "weary",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.02,
+   "name": "pleading_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 32.66,
+   "name": "bulb",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 38.2,
+   "name": "briefcase",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 44.12,
+   "name": "sparkles",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 41,
+ "missing": []
+}

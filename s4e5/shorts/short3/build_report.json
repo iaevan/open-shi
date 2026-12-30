@@ -1,0 +1,69 @@
+{
+ "dur": 34.62,
+ "groups": 53,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 4.52,
+   "name": "dizzy_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 7.08,
+   "name": "face_with_rolling_eyes",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 10.6,
+   "name": "fire",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 13.16,
+   "name": "yellow_heart",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 17.12,
+   "name": "weary",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 24.88,
+   "name": "hushed",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 26.48,
+   "name": "car",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 28.08,
+   "name": "relieved",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 30.08,
+   "name": "bulb",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 32.8,
+   "name": "double_vertical_bar",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 34,
+ "missing": []
+}

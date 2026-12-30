@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #brand { position: absolute; left: 40px; top: 116px; width: 1000px; height: 84px; display: flex; align-items: center; gap: 16px; }
+    #pill { width: 292px; height: 84px; border-radius: 22px; background: #F6F3E9; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #pill img { width: 262px; height: auto; }
+    #ep { flex: 1; height: 84px; border-radius: 22px; background: rgba(91, 19, 78, 0.9); padding: 0 24px; display: flex; flex-direction: column; justify-content: center;
+          font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #ep .l1 { font-size: 28px; color: #F6F3E9; }
+    #ep .l2 { font-size: 28px; color: #FFAE82; }
+    #hook { position: absolute; left: 40px; top: 205px; width: 1000px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hrow { display: flex; align-items: center; gap: 0 22px; white-space: nowrap; }
+    .hw { font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.005em; line-height: 1.04; display: inline-block;
+          text-shadow: 0 6px 22px rgba(30, 0, 26, 0.55); }
+    .hl { background: #B9378D; color: #ffffff; padding: 0 20px 4px; border-radius: 18px; text-shadow: none; box-shadow: 0 10px 26px rgba(0,0,0,0.3); transform-origin: 50% 60%; }
+    .hemo { height: 1.0em; width: auto; display: inline-block; }
+    #shine { position: absolute; left: 0; top: 0; width: 160px; height: 340px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0)); transform: skewX(-18deg); opacity: 0; mix-blend-mode: overlay; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="brand">
+      <div id="pill"><img src="assets/logo.png" alt="HOPE Chat Live" /></div>
+      <div id="ep"><div class="l1">Season 4 &middot; Episode 4</div><div class="l2">Restoring Your Energy</div></div>
+    </div>
+    <div id="hook">
+      <div id="hr-0" class="hrow" data-line="0"><span id="hk-0-0" class="hw">LABS ARE</span><span id="hk-0-1" class="hw hl">NORMAL</span></div>
+      <div id="hr-1" class="hrow" data-line="1"><span id="hk-1-0" class="hw">BUT YOU STILL</span></div>
+      <div id="hr-2" class="hrow" data-line="2"><span id="hk-2-0" class="hw">FEEL OFF?</span><img id="hk-2-1" class="hw hemo" src="assets/emoji/test_tube.png" alt="" /></div>
+      <div id="shine" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // Montserrat 900 capitals average ~0.80 em, a space ~0.30 em (an estimate, so it does not depend on the font having loaded)
+      function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp); }
+      var LINES = [["LABS ARE", "NORMAL"], ["BUT YOU STILL"], ["FEEL OFF?", "WW"]];
+      var size = 108;
+      LINES.forEach(function (words) {
+        var s = 108;
+        for (; s > 60; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 980) break; }
+        size = Math.min(size, s);
+      });
+      document.querySelectorAll(".hw").forEach(function (el) { el.style.fontSize = size + "px"; });
+      // frame 0 is complete; the headline settles, then a shine sweeps across it
+      tl.fromTo("#hook .hw", { y: 14, scale: 1.035 }, { y: 0, scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.035 }, 0);
+      tl.fromTo("#brand", { y: -10 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.9, ease: "power2.inOut" }, 0.55);
+      
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

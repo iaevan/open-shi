@@ -1,0 +1,63 @@
+{
+ "dur": 44.428,
+ "groups": 51,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 1.88,
+   "name": "alarm_clock",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 7.96,
+   "name": "thought_balloon",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 13.48,
+   "name": "thought_balloon",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 17.48,
+   "name": "sunrise",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 18.6,
+   "name": "crescent_moon",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 22.52,
+   "name": "iphone",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 29.24,
+   "name": "brain",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 32.2,
+   "name": "see_no_evil",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 39.72,
+   "name": "zzz",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 30,
+ "missing": []
+}

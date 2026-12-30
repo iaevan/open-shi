@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #brand { position: absolute; left: 64px; top: 268px; width: 886px; height: 58px; display: flex; align-items: center; gap: 14px; }
+    #pill { width: 220px; height: 58px; border-radius: 18px; background: #F6F3E9; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #pill img { width: 196px; height: auto; }
+    #ep { flex: 1; height: 58px; border-radius: 18px; background: rgba(91, 19, 78, 0.9); padding: 0 20px; display: flex; flex-direction: column; justify-content: center;
+          font-family: "Montserrat", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    #ep .l1 { font-size: 21px; line-height: 1.15; color: #F6F3E9; }
+    #ep .l2 { font-size: 21px; line-height: 1.15; color: #FFAE82; }
+    #hook { position: absolute; left: 64px; top: 342px; width: 886px; height: 250px; }
+    .hv { position: absolute; left: 0; top: 0; width: 886px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hrow { display: flex; align-items: center; gap: 0 22px; white-space: nowrap; }
+    .hw { font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; color: #ffffff; letter-spacing: -0.005em; line-height: 1.04; display: inline-block;
+          text-shadow: 0 6px 22px rgba(30, 0, 26, 0.55); }
+    .hl { background: #B9378D; color: #ffffff; padding: 0 20px 4px; border-radius: 18px; text-shadow: none; box-shadow: 0 10px 26px rgba(0,0,0,0.3); transform-origin: 50% 60%; }
+    .hemo { height: 1.0em; width: auto; display: inline-block; }
+    #shine { position: absolute; left: 0; top: 0; width: 160px; height: 260px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0)); transform: skewX(-18deg); opacity: 0; mix-blend-mode: overlay; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="brand">
+      <div id="pill"><img src="assets/logo.png" alt="HOPE Chat Live" /></div>
+      <div id="ep"><div class="l1">Season 4 &middot; Episode 8</div><div class="l2">The Art of Giving</div></div>
+    </div>
+    <div id="hook">
+      <div id="hv0" class="hv" style="opacity:1"><div class="hrow"><span id="hk0-0-0" class="hw">WHO SAW SOMETHING</span></div><div class="hrow"><span id="hk0-1-0" class="hw hl">IN YOU THAT YOU</span></div><div class="hrow"><span id="hk0-2-0" class="hw">COULDN'T SEE?</span><img id="hk0-2-1" class="hw hemo" src="assets/emoji/thinking_face.png" alt="" /></div></div>
+      <div id="hv1" class="hv" style="opacity:0"><div class="hrow"><span id="hk1-0-0" class="hw">HER ENGLISH</span></div><div class="hrow"><span id="hk1-1-0" class="hw hl">TEACHER</span></div><div class="hrow"><span id="hk1-2-0" class="hw">SAW SOMETHING</span><img id="hk1-2-1" class="hw hemo" src="assets/emoji/eyes.png" alt="" /></div></div>
+      <div id="hv2" class="hv" style="opacity:0"><div class="hrow"><span id="hk2-0-0" class="hw">HER LAST GRADE:</span></div><div class="hrow"><span id="hk2-1-0" class="hw hl">A WHOPPING 48</span></div><div class="hrow"><span id="hk2-2-0" class="hw">NOT THE BRIGHTEST CANDLE</span><img id="hk2-2-1" class="hw hemo" src="assets/emoji/bulb.png" alt="" /></div></div>
+      <div id="hv3" class="hv" style="opacity:0"><div class="hrow"><span id="hk3-0-0" class="hw">THEN A FOUR-YEAR</span></div><div class="hrow"><span id="hk3-1-0" class="hw hl">SCHOLARSHIP</span></div><div class="hrow"><span id="hk3-2-0" class="hw">AND AN ENGLISH MAJOR</span><img id="hk3-2-1" class="hw hemo" src="assets/emoji/tada.png" alt="" /></div></div>
+      <div id="hv4" class="hv" style="opacity:0"><div class="hrow"><span id="hk4-0-0" class="hw">THAT'S</span></div><div class="hrow"><span id="hk4-1-0" class="hw hl">GIVING</span></div><div class="hrow"><span id="hk4-2-0" class="hw">WITH SOME LEGS ON IT</span><img id="hk4-2-1" class="hw hemo" src="assets/emoji/raised_hands.png" alt="" /></div></div>
+      <div id="shine" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      function est(text, size) { var sp = (text.match(/ /g) || []).length; return size * (0.80 * (text.length - sp) + 0.30 * sp); }
+      var ALL = [[["WHO SAW SOMETHING"], ["IN YOU THAT YOU"], ["COULDN'T SEE?", "WW"]], [["HER ENGLISH"], ["TEACHER"], ["SAW SOMETHING", "WW"]], [["HER LAST GRADE:"], ["A WHOPPING 48"], ["NOT THE BRIGHTEST CANDLE", "WW"]], [["THEN A FOUR-YEAR"], ["SCHOLARSHIP"], ["AND AN ENGLISH MAJOR", "WW"]], [["THAT'S"], ["GIVING"], ["WITH SOME LEGS ON IT", "WW"]]];
+      ALL.forEach(function (lines, v) {
+        var size = 80;
+        lines.forEach(function (words) {
+          var s = 80;
+          for (; s > 52; s -= 2) { if (est(words.join(" ").toUpperCase(), s) + 24 * words.length <= 870) break; }
+          size = Math.min(size, s);
+        });
+        document.querySelectorAll("#hv" + v + " .hw").forEach(function (el) { el.style.fontSize = size + "px"; });
+      });
+      tl.fromTo("#brand", { y: -10 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.9, ease: "power2.inOut" }, 0.55);
+      tl.fromTo("#hv0 .hw", { y: 14, scale: 1.035 }, { y: 0, scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.035 }, 0);
+      tl.to("#hv0", { opacity: 0, duration: 0.1, ease: "power1.in" }, 2.650);
+      tl.set("#hv1", { opacity: 1 }, 2.680);
+      tl.fromTo("#hv1 .hw", { y: 34, scale: 1.12, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.2)", stagger: 0.05, immediateRender: false }, 2.680);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 2.780);
+      tl.to("#hv1", { opacity: 0, duration: 0.1, ease: "power1.in" }, 8.350);
+      tl.set("#hv2", { opacity: 1 }, 8.380);
+      tl.fromTo("#hv2 .hw", { y: 34, scale: 1.12, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.2)", stagger: 0.05, immediateRender: false }, 8.380);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 8.480);
+      tl.to("#hv2", { opacity: 0, duration: 0.1, ease: "power1.in" }, 25.700);
+      tl.set("#hv3", { opacity: 1 }, 25.730);
+      tl.fromTo("#hv3 .hw", { y: 34, scale: 1.12, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.2)", stagger: 0.05, immediateRender: false }, 25.730);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 25.830);
+      tl.to("#hv3", { opacity: 0, duration: 0.1, ease: "power1.in" }, 39.595);
+      tl.set("#hv4", { opacity: 1 }, 39.625);
+      tl.fromTo("#hv4 .hw", { y: 34, scale: 1.12, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.2)", stagger: 0.05, immediateRender: false }, 39.625);
+      tl.fromTo("#shine", { x: -200, opacity: 0.9 }, { x: 1100, opacity: 0.9, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 39.725);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

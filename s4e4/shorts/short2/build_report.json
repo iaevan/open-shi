@@ -1,0 +1,63 @@
+{
+ "dur": 41.728,
+ "groups": 36,
+ "heroes": 5,
+ "emoji": [
+  {
+   "t": 2.04,
+   "name": "thinking_face",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 10.28,
+   "name": "weary",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 12.72,
+   "name": "test_tube",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 19.56,
+   "name": "x",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 22.84,
+   "name": "mag",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 24.36,
+   "name": "white_check_mark",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 30.12,
+   "name": "pray",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 37.32,
+   "name": "sparkles",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 39.08,
+   "name": "hushed",
+   "slot": "tl",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 28,
+ "missing": []
+}

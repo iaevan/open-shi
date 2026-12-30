@@ -1,0 +1,63 @@
+{
+ "dur": 35.485,
+ "groups": 50,
+ "heroes": 6,
+ "emoji": [
+  {
+   "t": 2.6,
+   "name": "raised_hand",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 5.0,
+   "name": "exploding_head",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 9.24,
+   "name": "eight",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 12.52,
+   "name": "dizzy",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 15.88,
+   "name": "scales",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 18.36,
+   "name": "compass",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 25.66,
+   "name": "anatomical_heart",
+   "slot": "tl",
+   "hold": 2.0
+  },
+  {
+   "t": 31.1,
+   "name": "nauseated_face",
+   "slot": "tr",
+   "hold": 2.0
+  },
+  {
+   "t": 33.82,
+   "name": "brain",
+   "slot": "tr",
+   "hold": 2.0
+  }
+ ],
+ "sfx": 32,
+ "missing": []
+}

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #2E0A29 0%, #5B134E 52%, #2E0A29 100%); }
+    .blob { position: absolute; border-radius: 50%; }
+    .spark { position: absolute; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.55); }
+    #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,0,18,0.55) 100%); }
+  </style>
+  <div id="root" data-composition-id="backdrop" data-width="1080" data-height="1920">
+    <div id="b1" class="blob" style="width:760px;height:760px;left:-180px;top:120px;background:radial-gradient(circle,#B9378D 0%,rgba(0,0,0,0) 68%);opacity:0.55"></div>
+    <div id="b2" class="blob" style="width:700px;height:700px;left:620px;top:1120px;background:radial-gradient(circle,#DE6384 0%,rgba(0,0,0,0) 68%);opacity:0.35"></div>
+    <div id="b3" class="blob" style="width:820px;height:820px;left:340px;top:1650px;background:radial-gradient(circle,#B9378D 0%,rgba(0,0,0,0) 68%);opacity:0.45"></div>
+    <div id="b4" class="blob" style="width:520px;height:520px;left:820px;top:380px;background:radial-gradient(circle,#FFAE82 0%,rgba(0,0,0,0) 68%);opacity:0.22"></div>
+    <div id="sp0" class="spark" style="left:571px;top:1031px;width:14px;height:14px"></div>
+    <div id="sp1" class="spark" style="left:933px;top:1096px;width:10px;height:10px"></div>
+    <div id="sp2" class="spark" style="left:343px;top:998px;width:8px;height:8px"></div>
+    <div id="sp3" class="spark" style="left:385px;top:1550px;width:8px;height:8px"></div>
+    <div id="sp4" class="spark" style="left:92px;top:1056px;width:10px;height:10px"></div>
+    <div id="sp5" class="spark" style="left:849px;top:1092px;width:8px;height:8px"></div>
+    <div id="sp6" class="spark" style="left:420px;top:942px;width:8px;height:8px"></div>
+    <div id="sp7" class="spark" style="left:164px;top:1473px;width:14px;height:14px"></div>
+    <div id="sp8" class="spark" style="left:730px;top:529px;width:14px;height:14px"></div>
+    <div id="sp9" class="spark" style="left:317px;top:1149px;width:8px;height:8px"></div>
+    <div id="sp10" class="spark" style="left:445px;top:1000px;width:10px;height:10px"></div>
+    <div id="sp11" class="spark" style="left:877px;top:1271px;width:10px;height:10px"></div>
+    <div id="sp12" class="spark" style="left:311px;top:587px;width:8px;height:8px"></div>
+    <div id="sp13" class="spark" style="left:336px;top:1358px;width:8px;height:8px"></div>
+    <div id="sp14" class="spark" style="left:262px;top:1135px;width:10px;height:10px"></div>
+    <div id="sp15" class="spark" style="left:654px;top:1232px;width:8px;height:8px"></div>
+    <div id="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#b1", { x: 130, y: -160, scale: 1.18, duration: 5.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+    tl.to("#b2", { x: -130, y: 160, scale: 1.18, duration: 6.5, ease: "sine.inOut", yoyo: true, repeat: 8 }, 0);
+    tl.to("#b3", { x: 130, y: -160, scale: 1.18, duration: 7.5, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+    tl.to("#b4", { x: -130, y: 160, scale: 1.18, duration: 8.5, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0);
+    tl.fromTo("#sp0", { y: 0, opacity: 0 }, { y: -198, opacity: 0.85, duration: 5.11, ease: "sine.inOut", yoyo: true, repeat: 9 }, 2.70);
+    tl.fromTo("#sp1", { y: 0, opacity: 0 }, { y: -156, opacity: 0.85, duration: 8.82, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.27);
+    tl.fromTo("#sp2", { y: 0, opacity: 0 }, { y: -179, opacity: 0.85, duration: 7.34, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0.29);
+    tl.fromTo("#sp3", { y: 0, opacity: 0 }, { y: -274, opacity: 0.85, duration: 8.11, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0.26);
+    tl.fromTo("#sp4", { y: 0, opacity: 0 }, { y: -320, opacity: 0.85, duration: 7.96, ease: "sine.inOut", yoyo: true, repeat: 6 }, 2.52);
+    tl.fromTo("#sp5", { y: 0, opacity: 0 }, { y: -302, opacity: 0.85, duration: 7.36, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0.93);
+    tl.fromTo("#sp6", { y: 0, opacity: 0 }, { y: -277, opacity: 0.85, duration: 5.82, ease: "sine.inOut", yoyo: true, repeat: 8 }, 0.54);
+    tl.fromTo("#sp7", { y: 0, opacity: 0 }, { y: -248, opacity: 0.85, duration: 6.57, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0.71);
+    tl.fromTo("#sp8", { y: 0, opacity: 0 }, { y: -159, opacity: 0.85, duration: 7.69, ease: "sine.inOut", yoyo: true, repeat: 6 }, 2.43);
+    tl.fromTo("#sp9", { y: 0, opacity: 0 }, { y: -190, opacity: 0.85, duration: 7.32, ease: "sine.inOut", yoyo: true, repeat: 6 }, 2.37);
+    tl.fromTo("#sp10", { y: 0, opacity: 0 }, { y: -163, opacity: 0.85, duration: 8.46, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.56);
+    tl.fromTo("#sp11", { y: 0, opacity: 0 }, { y: -232, opacity: 0.85, duration: 8.46, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.39);
+    tl.fromTo("#sp12", { y: 0, opacity: 0 }, { y: -219, opacity: 0.85, duration: 5.63, ease: "sine.inOut", yoyo: true, repeat: 8 }, 0.21);
+    tl.fromTo("#sp13", { y: 0, opacity: 0 }, { y: -216, opacity: 0.85, duration: 7.34, ease: "sine.inOut", yoyo: true, repeat: 6 }, 1.22);
+    tl.fromTo("#sp14", { y: 0, opacity: 0 }, { y: -230, opacity: 0.85, duration: 8.05, ease: "sine.inOut", yoyo: true, repeat: 6 }, 2.90);
+    tl.fromTo("#sp15", { y: 0, opacity: 0 }, { y: -152, opacity: 0.85, duration: 5.29, ease: "sine.inOut", yoyo: true, repeat: 8 }, 1.01);
+    window.__timelines["backdrop"] = tl;
+  </script>
+</template>
