@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Episode Seven, end to end (sources under $ICONIC_WORK/ep7: the Drive folder "Episode 07 - Ms. Pat", the two Dropbox folders named in its source guide, the series stings;
 # toolkits under $ICONIC_WORK/ext; see ../README.md).  Run from anywhere; ICONIC_WORK must be set.
-#   prep_photos7.py -> ep7/photos      glass_bake7.py -> ep7/cache/glass      lexfix7.py + tts7.py -> ep7/narr (stand-in narration, beats 0-56)
-#   voice7.py -> cuts the supplied recording of the opening (ep7/newvoice/cheryl_voice.mp3, the supplied "Opening Voiceover" recording) into narr/b00..b07.wav + narr/title.wav (Cheryl's voice), over the stand-in
+#   prep_photos7.py -> ep7/photos      glass_bake7.py -> ep7/cache/glass
+#   voice7.py -> cuts Cheryl's two recordings (ep7/newvoice/cheryl_full.mp3, the full read; ep7/newvoice/cheryl_voice.mp3, the opening voiceover, for its sign-off)
+#                into ep7/narr: b00.wav.. (paragraphs), ch0..ch5.wav (spoken chapter titles), title.wav (sign-off)
 #   asr7.py -> word timings            plan7.py -> timeline.json     mix7.py -> mix.wav     render7.py x12 (four at a time) -> picture parts     join + mux -> ICONIC-Her-Story-E07-Ms-Pat.mp4
-# The narration step is skipped when ep7/narr/beats.json exists: replace more bNN.wav files with recorded takes (same names), then run asr7.py and this script again.
+# The narration step is skipped when ep7/narr/beats.json exists.
 set -euo pipefail
 : "${ICONIC_WORK:?set ICONIC_WORK}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; EP="$ICONIC_WORK/ep7"; NARR="$EP/drive/Ms. Pat — Narration Script — 15-Minute Episode Draft.txt"; OUT="${1:-$EP/out/ICONIC-Her-Story-E07-Ms-Pat.mp4}"; PARTS=12
@@ -12,10 +13,9 @@ cd "$HERE"
 [ -d "$EP/photos" ] || python3 -I prep_photos7.py "$EP/dbx_headshots/x" "$EP/drive/Photos — Collection" "$EP/s5art/f" "$EP/photos"
 [ -f "$EP/cache/glass/meta.json" ] || python3 -I glass_bake7.py "$EP/cache/glass"
 if [ ! -f "$EP/narr/beats.json" ]; then
-  python3 -I lexfix7.py "$NARR" "$ICONIC_WORK/tts_model/kokoro-multi-lang-v1_0/lexicon-us-en.txt" "$EP/narr_lexicon_extra.txt"
-  KOKORO_EXTRA_LEXICON="$EP/narr_lexicon_extra.txt" python3 -I tts7.py "$NARR" "$ICONIC_WORK/tts_model/kokoro-multi-lang-v1_0" "$EP/narr" 3 0.84
-  [ -f "$EP/newvoice/cheryl_voice.mp3" ] && python3 -I voice7.py "$EP/newvoice/cheryl_voice.mp3" "$EP/narr"
-  PARAKEET_DIR="$ICONIC_WORK/work/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8" python3 -I asr7.py "$EP/narr"
+  export PARAKEET_DIR="$ICONIC_WORK/work/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
+  python3 -I voice7.py "$EP/newvoice/cheryl_full.mp3" "$EP/newvoice/cheryl_voice.mp3" "$NARR" "$EP/narr"
+  python3 -I asr7.py "$EP/narr"
 fi
 python3 -I plan7.py | tail -n 3
 python3 -I mix7.py | tail -n 12

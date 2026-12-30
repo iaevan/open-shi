@@ -1,6 +1,6 @@
 """Audio for Episode Seven (second cut) -> $EP/mix.wav (48 kHz stereo, -14 LUFS integrated, true peak <= -1.5 dBTP after the AAC encode).
-Layers: the narration paragraphs and the series title line, each levelled on its own and placed at the times in plan7 with one cleaning chain and a short synthetic room (the opening and
-the sign-off are the voice model supplied by the team; the rest is a temporary stand-in voice until recorded takes arrive); the series' official instrumental, edited at bar lines
+Layers: the narration paragraphs and the series title line, each levelled on its own and placed at the times in plan7 with one cleaning chain and a short synthetic room (Cheryl's voice,
+from the supplied recordings); the series' official instrumental, edited at bar lines
 (librosa beat grid) so a downbeat lands on every chapter card, ducked under the voice, with three planned near-silences (the WORK stamp, the empty chair, the last line); the series
 stings as delivered; the real audio of one television excerpt, low; sound effects from sfx-kit (CC0), each placed by its own sync point and driven by the plan's own events (every
 transition, every word that lands on screen, every ink pass, glass assembling, poster layer and stamp); a synthesised room tone (stone hall for the glass, quiet air for the paper chapters).

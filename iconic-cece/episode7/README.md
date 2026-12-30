@@ -6,6 +6,10 @@
 
 > **Two voices, and only the first is Cheryl's.** The Drive folder now holds a recording of the **opening voiceover** (a voice made for Cheryl Pullins in ElevenLabs): chapter 1 up to the sign-off, *"I'm Cheryl Pullins. This is ICONIC: HER STORY. And this is the story of Ms. Pat."* (beats 0–7 and the title-slot line). **Chapters 2–6 (beats 8–56) are still the free, open-source Kokoro-82M stand-in** (Apache-2.0), because no recording of them exists and the connected ElevenLabs account has neither that voice nor credit to make it. So there is a voice change at about 1:30 (the last paragraph of chapter 1 and the sign-off are Cheryl's; the first paragraph of chapter 2 is the stand-in). About 65 s of the speech is the recording; the other 5:17 is the stand-in. Each paragraph is its own file (`b00.wav … b56.wav`), so recordings can replace the stand-in one by one: drop them in, run `asr7.py` for the word timings, then `build7.sh`. The credits roll says so.
 
+> **Update, 2026-12-30: the full narration has arrived; the film has not been rebuilt yet.** A second recording in the voice folder (`ElevenLabs_Ms_Pat.mp3`, 7:41) reads the whole script, chapter titles included, in the same voice as the opening. `tools/voice7.py` now cuts it (with the sign-off from the opening file) and the stand-in scripts are removed. The description below is still of the delivered second cut, with its two voices.
+>
+> **To finish:** the episode's Drive folder (photographs, script, source guide) and the two Dropbox folders it names; then wire the spoken chapter titles (`narr/ch0.wav … ch5.wav`) onto the chapter cards in `plan7.py`/`mix7.py`, rebuild, and regenerate captions, `youtube.md` and transcripts.
+
 ## The second cut (v2)
 
 The first cut (8:10) was rejected as "lazy, low effort, not engaging", and the collage style was dropped. v2 is **photo-and-footage-first**: nearly every shot is a real photograph or the real excerpt, run through a treatment that moves, instead of drawn scenery with a face tucked in a corner. 111 shots, 100 of them pictures, **4.2 s on average, 9.3 s at the longest** (the hall camera move), each anchored to a spoken word; cuts are the five transitions below, not dissolves.
@@ -62,12 +66,13 @@ Chapter titles are unnumbered. There is no added voiced series introduction or o
 
 ## Rebuild
 ```bash
-# sources: the Drive folder into $ICONIC_WORK/ep7/drive (and the opening recording as ep7/newvoice/cheryl_voice.mp3), the two Dropbox folders into ep7/dbx_headshots
-#          and ep7/dbx_clips, the series stings into ep7/sting, sfx-kit / lemo-opuscar / video-shotcraft into $ICONIC_WORK/ext, Kokoro-82M and Parakeet models (see build7.sh)
+# sources: the Drive folder into $ICONIC_WORK/ep7/drive, the two recordings as ep7/newvoice/cheryl_full.mp3 (full read) and cheryl_voice.mp3 (opening, for the sign-off), the two
+#          Dropbox folders into ep7/dbx_headshots and ep7/dbx_clips, the series stings into ep7/sting, sfx-kit / lemo-opuscar / video-shotcraft into $ICONIC_WORK/ext,
+#          and the Parakeet model (see build7.sh)
 export ICONIC_WORK=<work dir>
 tools/build7.sh                                              # photos, glass bake, narration + timings, plan, mix, 12-part render (four at a time), join + mux
 python3 -I tools/make_captions7.py captions                  # SRT + VTT + chapters.txt
 python3 -I tools/make_youtube7.py                            # youtube.md with the credit list and the rights table
 python3 -I tools/make_thumb7.py ../renders/ep7_thumbnail.jpg # the thumbnail
 ```
-`tools/plan7.py` is the whole edit as data (every card, paragraph and shot, each anchored to a spoken word) and writes `timeline.json`; `tools/treat7.py` (the photo treatments) and `tools/v2shots.py` (the shot builders) hold the picture; `tools/voice7.py` cuts the supplied opening recording; `tools/render7.py --stills t1,t2 --outdir d` renders single frames for checking.
+`tools/plan7.py` is the whole edit as data (every card, paragraph and shot, each anchored to a spoken word) and writes `timeline.json`; `tools/treat7.py` (the photo treatments) and `tools/v2shots.py` (the shot builders) hold the picture; `tools/voice7.py` cuts the supplied recordings; `tools/render7.py --stills t1,t2 --outdir d` renders single frames for checking.

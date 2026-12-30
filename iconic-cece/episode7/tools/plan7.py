@@ -268,7 +268,7 @@ CREDITS_CARD = dict(lines=[["Photography", "Portraits supplied by HOPE Media Gro
                     note="Individual credits and licensing details appear in the video description.", producers="Angelia Stone & Cheryl Pullins", copyright="© 2026 HOPE Media Group")
 CREDITS_ROLL = [dict(title="PHOTOGRAPHY", lines=["Portraits of Ms. Pat: supplied by HOPE Media Group (approved magazine headshots)", "Show and book imagery: rights holders in the video description (permission pending)"]),
                 dict(title="ARCHIVAL FOOTAGE", lines=["Ms. Pat Settles It: excerpts supplied for HOPE Magazine, BET+ (permission pending)", "The Ms. Pat Show, Season 5: key art, BET+ (permission pending)"]),
-                dict(title="NARRATION", lines=["Cheryl Pullins (opening and sign-off: voice model supplied by the team)", "Chapters two to six: temporary stand-in voice (Kokoro-82M, Apache-2.0) until the recorded narration is delivered"]),
+                dict(title="NARRATION", lines=["Cheryl Pullins (voice model supplied by the team)"]),
                 dict(title="MUSIC", lines=['"She Is Unapologetically Iconic," the official ICONIC: Her Story theme (instrumental)']),
                 dict(title="SOUND", lines=["Sound effects: sfx-kit (CC0)", "Room tone and stone hall: synthesised for this film"]),
                 dict(title="PICTURE", lines=["Every picture made from the supplied photographs and clips, in code: stained glass, woodcut, halftone and silkscreen", "Type: Playfair Display, Montserrat, Alfa Slab One, Cinzel, Big Shoulders Display", "All typefaces under the SIL Open Font License"]),

@@ -55,8 +55,7 @@ The Ms. Pat Show, Season 5: key art, BET+ (permission pending)
 Ms. American Dream: book jacket (permission pending)
 
 NARRATION
-Cheryl Pullins: the opening and the series sign-off, in the voice model supplied by the team.
-Chapters two to six: a temporary stand-in voice (Kokoro-82M, Apache-2.0) until the recorded narration is delivered.
+Cheryl Pullins, in the voice model supplied by the team.
 
 MUSIC
 "She Is Unapologetically Iconic," the official ICONIC: Her Story theme (instrumental)
@@ -101,7 +100,7 @@ Excerpts and key art are shown for commentary and education; all rights belong t
 #ICONICHerStory #MsPat #StandUp #HOPEMagazine #BoldBrilliantBeautiful #WomenWhoInspire
 ```
 
-Upload `captions/ICONIC-Her-Story-E07-Ms-Pat.en.srt` as the English captions (Subtitles → Upload file → With timing). The captions are the approved narration script itself, timed from the narration (the opening and the sign-off from Cheryl's voice model, chapters one to five from the stand-in voice); once recorded narration replaces the stand-in voice, **re-time them** (`tools/make_captions7.py` reads the word timings).
+Upload `captions/ICONIC-Her-Story-E07-Ms-Pat.en.srt` as the English captions (Subtitles → Upload file → With timing). The captions are the approved narration script itself, timed from Cheryl's recordings.
 Use `renders/ep7_thumbnail.jpg` as the custom thumbnail (1280×720; `ep7_thumbnail.png` is the same image lossless and `ep7_thumbnail_16bit.png` the 16-bit master).
 The chapter list is also in `captions/chapters.txt`; YouTube needs the first chapter at 0:00 and every chapter at least 10 seconds long (they all are). Chapter titles are unnumbered, as the brief asks.
 
