@@ -1,0 +1,465 @@
+{
+ "slug": "S4E7",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 1.86,
+   "src_end": 40.464,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 40.896,
+   "src_end": 67.031,
+   "body_start": 38.584
+  },
+  {
+   "src_start": 81.894,
+   "src_end": 101.339,
+   "body_start": 64.92
+  },
+  {
+   "src_start": 118.406,
+   "src_end": 139.715,
+   "body_start": 84.565
+  },
+  {
+   "src_start": 140.143,
+   "src_end": 250.176,
+   "body_start": 105.854
+  },
+  {
+   "src_start": 250.6,
+   "src_end": 283.784,
+   "body_start": 215.867
+  },
+  {
+   "src_start": 284.158,
+   "src_end": 306.106,
+   "body_start": 249.032
+  },
+  {
+   "src_start": 306.459,
+   "src_end": 333.278,
+   "body_start": 270.96
+  },
+  {
+   "src_start": 333.728,
+   "src_end": 398.6,
+   "body_start": 297.759
+  },
+  {
+   "src_start": 398.918,
+   "src_end": 439.605,
+   "body_start": 362.612
+  },
+  {
+   "src_start": 439.957,
+   "src_end": 459.981,
+   "body_start": 403.279
+  },
+  {
+   "src_start": 460.523,
+   "src_end": 588.053,
+   "body_start": 423.283
+  },
+  {
+   "src_start": 588.517,
+   "src_end": 628.009,
+   "body_start": 550.793
+  },
+  {
+   "src_start": 628.522,
+   "src_end": 645.708,
+   "body_start": 590.265
+  },
+  {
+   "src_start": 646.304,
+   "src_end": 867.9,
+   "body_start": 607.432
+  },
+  {
+   "src_start": 868.276,
+   "src_end": 934.115,
+   "body_start": 829.008
+  },
+  {
+   "src_start": 934.429,
+   "src_end": 1018.311,
+   "body_start": 894.827
+  },
+  {
+   "src_start": 1019.069,
+   "src_end": 1057.941,
+   "body_start": 978.69
+  },
+  {
+   "src_start": 1058.416,
+   "src_end": 1542.727,
+   "body_start": 1017.542
+  },
+  {
+   "src_start": 1543.14,
+   "src_end": 1625.432,
+   "body_start": 1501.833
+  },
+  {
+   "src_start": 1625.781,
+   "src_end": 1683.939,
+   "body_start": 1584.106
+  },
+  {
+   "src_start": 1684.486,
+   "src_end": 1728.924,
+   "body_start": 1642.245
+  },
+  {
+   "src_start": 1729.537,
+   "src_end": 1762.242,
+   "body_start": 1686.663
+  },
+  {
+   "src_start": 1763.329,
+   "src_end": 1819.172,
+   "body_start": 1719.348
+  },
+  {
+   "src_start": 1819.538,
+   "src_end": 1907.042,
+   "body_start": 1775.171
+  },
+  {
+   "src_start": 1907.508,
+   "src_end": 1913.988,
+   "body_start": 1862.655
+  },
+  {
+   "src_start": 1914.751,
+   "src_end": 1940.174,
+   "body_start": 1869.116
+  },
+  {
+   "src_start": 1940.506,
+   "src_end": 1948.979,
+   "body_start": 1894.52
+  },
+  {
+   "src_start": 1949.441,
+   "src_end": 1980.81,
+   "body_start": 1902.973
+  },
+  {
+   "src_start": 1981.267,
+   "src_end": 2004.528,
+   "body_start": 1934.322
+  },
+  {
+   "src_start": 2004.91,
+   "src_end": 2033.929,
+   "body_start": 1957.563
+  },
+  {
+   "src_start": 2034.713,
+   "src_end": 2048.69,
+   "body_start": 1986.562
+  },
+  {
+   "src_start": 2049.1,
+   "src_end": 2088.182,
+   "body_start": 2000.52
+  },
+  {
+   "src_start": 2088.607,
+   "src_end": 2095.852,
+   "body_start": 2039.583
+  },
+  {
+   "src_start": 2096.663,
+   "src_end": 2115.157,
+   "body_start": 2046.808
+  },
+  {
+   "src_start": 2115.543,
+   "src_end": 2133.412,
+   "body_start": 2065.283
+  },
+  {
+   "src_start": 2133.856,
+   "src_end": 2136.642,
+   "body_start": 2083.133
+  },
+  {
+   "src_start": 2136.987,
+   "src_end": 2152.71,
+   "body_start": 2085.899
+  },
+  {
+   "src_start": 2153.135,
+   "src_end": 2172.628,
+   "body_start": 2101.603
+  },
+  {
+   "src_start": 2173.097,
+   "src_end": 2199.769,
+   "body_start": 2121.076
+  },
+  {
+   "src_start": 2200.28,
+   "src_end": 2256.439,
+   "body_start": 2147.729
+  },
+  {
+   "src_start": 2257.223,
+   "src_end": 2264.829,
+   "body_start": 2203.868
+  },
+  {
+   "src_start": 2265.606,
+   "src_end": 2311.948,
+   "body_start": 2211.455
+  },
+  {
+   "src_start": 2312.24,
+   "src_end": 2338.52,
+   "body_start": 2257.777
+  },
+  {
+   "src_start": 2339.04,
+   "src_end": 2344.382,
+   "body_start": 2284.037
+  },
+  {
+   "src_start": 2344.913,
+   "src_end": 2350.155,
+   "body_start": 2289.36
+  },
+  {
+   "src_start": 2351.1,
+   "src_end": 2353.112,
+   "body_start": 2294.583
+  },
+  {
+   "src_start": 2353.979,
+   "src_end": 2467.796,
+   "body_start": 2296.575
+  },
+  {
+   "src_start": 2468.755,
+   "src_end": 2665.265,
+   "body_start": 2410.372
+  },
+  {
+   "src_start": 2665.691,
+   "src_end": 2674.664,
+   "body_start": 2606.863
+  },
+  {
+   "src_start": 2674.997,
+   "src_end": 2722.898,
+   "body_start": 2615.816
+  },
+  {
+   "src_start": 2723.286,
+   "src_end": 2745.653,
+   "body_start": 2663.697
+  },
+  {
+   "src_start": 2746.103,
+   "src_end": 2786.977,
+   "body_start": 2686.044
+  },
+  {
+   "src_start": 2787.399,
+   "src_end": 2802.081,
+   "body_start": 2726.899
+  },
+  {
+   "src_start": 2802.398,
+   "src_end": 2807.981,
+   "body_start": 2741.561
+  },
+  {
+   "src_start": 2808.421,
+   "src_end": 2822.912,
+   "body_start": 2747.125
+  },
+  {
+   "src_start": 2823.358,
+   "src_end": 2865.753,
+   "body_start": 2761.596
+  },
+  {
+   "src_start": 2866.44,
+   "src_end": 2893.794,
+   "body_start": 2803.971
+  },
+  {
+   "src_start": 2894.376,
+   "src_end": 2919.148,
+   "body_start": 2831.306
+  },
+  {
+   "src_start": 2926.412,
+   "src_end": 2934.493,
+   "body_start": 2856.058
+  },
+  {
+   "src_start": 2935.087,
+   "src_end": 2942.286,
+   "body_start": 2864.119
+  },
+  {
+   "src_start": 2942.929,
+   "src_end": 2968.238,
+   "body_start": 2871.299
+  },
+  {
+   "src_start": 2969.457,
+   "src_end": 2971.22,
+   "body_start": 2896.588
+  },
+  {
+   "src_start": 2971.689,
+   "src_end": 3015.269,
+   "body_start": 2898.332
+  },
+  {
+   "src_start": 3015.975,
+   "src_end": 3076.407,
+   "body_start": 2941.891
+  },
+  {
+   "src_start": 3077.415,
+   "src_end": 3123.317,
+   "body_start": 3002.304
+  },
+  {
+   "src_start": 3123.614,
+   "src_end": 3141.274,
+   "body_start": 3048.186
+  },
+  {
+   "src_start": 3141.78,
+   "src_end": 3159.06,
+   "body_start": 3065.826
+  },
+  {
+   "src_start": 3160.318,
+   "src_end": 3181.59,
+   "body_start": 3083.086
+  },
+  {
+   "src_start": 3182.096,
+   "src_end": 3186.95,
+   "body_start": 3104.339
+  },
+  {
+   "src_start": 3187.529,
+   "src_end": 3192.853,
+   "body_start": 3109.174
+  },
+  {
+   "src_start": 3193.247,
+   "src_end": 3197.402,
+   "body_start": 3114.478
+  },
+  {
+   "src_start": 3198.154,
+   "src_end": 3227.684,
+   "body_start": 3118.614
+  },
+  {
+   "src_start": 3228.196,
+   "src_end": 3238.507,
+   "body_start": 3148.124
+  },
+  {
+   "src_start": 3246.546,
+   "src_end": 3250.169,
+   "body_start": 3158.586
+  },
+  {
+   "src_start": 3250.634,
+   "src_end": 3345.59,
+   "body_start": 3162.189
+  },
+  {
+   "src_start": 3346.263,
+   "src_end": 3381.59,
+   "body_start": 3257.126
+  },
+  {
+   "src_start": 3381.938,
+   "src_end": 3450.912,
+   "body_start": 3292.433
+  },
+  {
+   "src_start": 3451.323,
+   "src_end": 3463.739,
+   "body_start": 3361.387
+  },
+  {
+   "src_start": 3464.795,
+   "src_end": 3487.763,
+   "body_start": 3373.784
+  },
+  {
+   "src_start": 3488.125,
+   "src_end": 3545.26,
+   "body_start": 3396.732
+  },
+  {
+   "src_start": 3547.213,
+   "src_end": 3548.085,
+   "body_start": 3453.847
+  },
+  {
+   "src_start": 3548.426,
+   "src_end": 3581.496,
+   "body_start": 3454.699
+  },
+  {
+   "src_start": 3582.073,
+   "src_end": 3661.562,
+   "body_start": 3487.749
+  },
+  {
+   "src_start": 3662.298,
+   "src_end": 3705.04,
+   "body_start": 3567.219
+  },
+  {
+   "src_start": 3722.524,
+   "src_end": 3727.136,
+   "body_start": 3610.161
+  },
+  {
+   "src_start": 3727.899,
+   "src_end": 3730.25,
+   "body_start": 3614.753
+  }
+ ],
+ "cuts": [
+  {
+   "a": 67.031,
+   "b": 81.894,
+   "note": "Stream-only promo: drops \"I'm going to bring her to the stage. While I'm doing that, I need you to share this live with your besties and let them know. You can watch now. Live or in the replay, but make sure they watch it. This is going to be a great conversation.\" so \"...get comfortable, and let's get into it. Hello, hello, hello. Hello, Andrea...\""
+  },
+  {
+   "a": 101.339,
+   "b": 118.406,
+   "note": "Host stumble: drops \"I've got notes today because this is a topic that I feel is like so not just important, but it's not one of those, you know. I don't know how to explain what I'm thinking in my head. I just don't want to get it wrong.\" so \"...but I do have notes. You know, I want to make sure that the questions that I have...\""
+  },
+  {
+   "a": 3238.507,
+   "b": 3246.546,
+   "note": "On-screen aside: drops \"I have your Instagram here. Okay. And we also have your website. Here.\" so \"...I wanted to find out how do you want people to connect with you?\""
+  },
+  {
+   "a": 3705.04,
+   "b": 3722.524,
+   "note": "Sponsor read: drops \"So you can find that book on Amazon, but we do have a link. For you here. So go ahead, get your pen, get your pencil, write it down, and you can grab this book, Contend.\" (the link was on screen) so \"...live boldly. And thank you again for joining Hope Chat Live.\""
+  }
+ ],
+ "outro_start_in_final": 3655.104,
+ "final_duration": 3697.58
+}

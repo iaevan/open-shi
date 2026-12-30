@@ -33,7 +33,7 @@ EPISODE = {
     "filename": "HOPE-Chat-Live_S4E3_The-Art-of-Mentorship_Shawn-Cunningham.mp3",
     "cover": "S4E3_cover_1400.jpg",     # embedded in the MP3 (the 3000 px file is for the upload form)
     "tags": {
-        "title": "The Art of Mentorship with Shawn Cunningham",
+        "title": "Episode 20: The Art of Mentorship: Leadership, Growth & Legacy | S04E03",
         "artist": "Andrea Harrison",
         "album_artist": "HOPE Chat Live",
         "album": "HOPE Chat Live | Season 4: The Art of Living Well",

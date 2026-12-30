@@ -1,0 +1,140 @@
+{
+ "slug": "S4E9",
+ "body_offset_in_final": 39.0,
+ "kept": [
+  {
+   "src_start": 2.04,
+   "src_end": 53.056,
+   "body_start": 0.0
+  },
+  {
+   "src_start": 53.494,
+   "src_end": 97.933,
+   "body_start": 50.996
+  },
+  {
+   "src_start": 98.43,
+   "src_end": 128.199,
+   "body_start": 95.416
+  },
+  {
+   "src_start": 128.694,
+   "src_end": 840.495,
+   "body_start": 125.165
+  },
+  {
+   "src_start": 840.904,
+   "src_end": 843.696,
+   "body_start": 836.946
+  },
+  {
+   "src_start": 844.188,
+   "src_end": 1257.383,
+   "body_start": 839.718
+  },
+  {
+   "src_start": 1257.776,
+   "src_end": 1260.562,
+   "body_start": 1252.902
+  },
+  {
+   "src_start": 1261.043,
+   "src_end": 1264.434,
+   "body_start": 1255.668
+  },
+  {
+   "src_start": 1265.953,
+   "src_end": 1274.865,
+   "body_start": 1259.039
+  },
+  {
+   "src_start": 1275.247,
+   "src_end": 1413.487,
+   "body_start": 1267.931
+  },
+  {
+   "src_start": 1413.829,
+   "src_end": 1479.242,
+   "body_start": 1406.151
+  },
+  {
+   "src_start": 1479.911,
+   "src_end": 1608.996,
+   "body_start": 1471.545
+  },
+  {
+   "src_start": 1609.37,
+   "src_end": 1614.814,
+   "body_start": 1600.61
+  },
+  {
+   "src_start": 1615.249,
+   "src_end": 1615.908,
+   "body_start": 1606.035
+  },
+  {
+   "src_start": 1616.703,
+   "src_end": 1622.136,
+   "body_start": 1606.674
+  },
+  {
+   "src_start": 1622.642,
+   "src_end": 1723.736,
+   "body_start": 1612.087
+  },
+  {
+   "src_start": 1724.659,
+   "src_end": 1725.475,
+   "body_start": 1713.162
+  },
+  {
+   "src_start": 1727.06,
+   "src_end": 1791.308,
+   "body_start": 1713.958
+  },
+  {
+   "src_start": 1791.708,
+   "src_end": 1807.401,
+   "body_start": 1778.186
+  },
+  {
+   "src_start": 1808.268,
+   "src_end": 1937.46,
+   "body_start": 1793.86
+  },
+  {
+   "src_start": 1940.006,
+   "src_end": 1948.03,
+   "body_start": 1923.253
+  },
+  {
+   "src_start": 1956.599,
+   "src_end": 2026.329,
+   "body_start": 1931.477
+  },
+  {
+   "src_start": 2026.679,
+   "src_end": 2028.1,
+   "body_start": 2001.187
+  }
+ ],
+ "cuts": [
+  {
+   "a": 1257.383,
+   "b": 1257.776,
+   "note": "Pause trim by hand (no words): the quiet before the host's in-breath at \"How did you balance, if you will\", so the breath keeps its natural start."
+  },
+  {
+   "a": 1937.46,
+   "b": 1940.006,
+   "note": "On-screen reference: drops \"Your LinkedIn is flashed up on the screen.\" so \"...definitely come hang out with me on LinkedIn as well. Absolutely. And actually, that's where I see you the most on LinkedIn.\""
+  },
+  {
+   "a": 1948.03,
+   "b": 1956.599,
+   "note": "Green-room goodbye: drops \"Don't go away. I'll be with you in a moment. We'll just close out the podcast. Awesome. Wow. It is just, it was.\" so \"...it's really, really cool. Thank you so much. Really, really good chatting with Hyacinth.\""
+  }
+ ],
+ "outro_start_in_final": 2040.608,
+ "final_duration": 2083.082
+}
