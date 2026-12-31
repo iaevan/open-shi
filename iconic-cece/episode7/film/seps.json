@@ -1,3 +1,6 @@
 [
-  {"id": "rabbit", "photo": "H02", "crop": [135, 190, 1388, 1850], "inks": 9, "width": 900, "faceWeight": 6}
+  {"id": "rabbit", "photo": "H02", "crop": [135, 190, 1388, 1850], "inks": 9, "width": 900, "faceWeight": 6},
+  {"id": "h05", "photo": "H05", "crop": [382, 200, 811, 1081], "inks": 9, "width": 900, "faceWeight": 6},
+  {"id": "h10", "photo": "H10", "crop": [144, 320, 1262, 1682], "inks": 9, "width": 900, "faceWeight": 6},
+  {"id": "h11", "photo": "H11", "crop": [355, 150, 904, 1205], "inks": 9, "width": 900, "faceWeight": 6}
 ]

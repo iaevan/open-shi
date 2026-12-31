@@ -2,7 +2,7 @@
 // bloom, flagstones with the projected patch).  Each lancet holds a figure cut from a supplied photograph (glass_prep.py).
 import { Pass, COL, circle, brush, softPoly } from '../engines/glass.js';
 import { makeComp } from '../engines/comp.js';
-import { W, H, canvas, camMatrix, image, json, mulberry, hash, clamp, PAL } from './util.js';
+import { W, H, canvas, image, json, mulberry, hash, clamp, PAL } from './util.js';
 
 export const FLOOR = 900, BOT = 660;
 const BORDER = 40, RUBY = 24;
@@ -97,7 +97,10 @@ export function paneRect(L, pane) {
   if (pane.meta.fit === 'contain') {   // the whole picture, nothing cut off: set in the middle of the light
     const w = L.w - 2 * BORDER - 8, h = w / pane.meta.aspect; return [L.cx - w / 2, L.spr + (L.bot - L.spr) * .5 - h * .52, w, h]; }
   const h = L.h - 8, w = Math.max(L.w - 2 * BORDER, h * pane.meta.aspect), hh = w / pane.meta.aspect;
-  return [L.cx - w / 2, L.bot - 4 - hh, w, hh];
+  let y = L.bot - 4 - hh;
+  // a picture taller than the light is cut at the sill, never through the face
+  if (hh > L.h) { const fc = pane.meta.face[1] + pane.meta.face[3] / 2, want = L.apex + L.h * .22; if (y + fc * hh < want) y = Math.min(L.apex - 4, want - fc * hh); }
+  return [L.cx - w / 2, y, w, hh];
 }
 /** the union of the pieces set so far (k 0..1), cut in order from the sill upward */
 function builtPath(rect, pane, k) {
@@ -199,19 +202,21 @@ function drawStone(S, M, view, lancets, o) {
 // ---------- a frame ----------
 const PMW = 1024, PMH = 768;
 export class Hall {
-  constructor() {
-    this.L = { G: canvas(), S: canvas(), R: canvas(), O: canvas(), P: canvas(PMW, PMH) };
-    this.out = canvas(); this.comp = makeComp(this.out);
+  constructor(w = W, h = H) {
+    this.w = w; this.h = h;
+    this.L = { G: canvas(w, h), S: canvas(w, h), R: canvas(w, h), O: canvas(w, h), P: canvas(PMW, PMH) };
+    this.out = canvas(w, h); this.comp = makeComp(this.out);
   }
   /** st = { cam:[x,y,zoom], t, lancets:[L..], content:[{ground,pane,build,light}], floor:bool, inscription, overlay(ctx, M) } */
   render(st) {
     const { G, S, R, O, P } = this.L, ctx = {};
     for (const [k, c] of Object.entries(this.L)) { ctx[k] = c.getContext('2d'); ctx[k].setTransform(1, 0, 0, 1, 0, 0); ctx[k].clearRect(0, 0, c.width, c.height); }
-    const cam = st.cam, M = camMatrix(cam), t = st.t || 0;
-    const view = [cam[0] - 960 / cam[2], cam[1] - 540 / cam[2], cam[0] + 960 / cam[2], cam[1] + 540 / cam[2]];
+    const cam = st.cam, t = st.t || 0, hw = this.w / 2, hh = this.h / 2;
+    const M = new DOMMatrix().translate(hw, hh).scale(cam[2]).translate(-cam[0], -cam[1]);
+    const view = [cam[0] - hw / cam[2], cam[1] - hh / cam[2], cam[0] + hw / cam[2], cam[1] + hh / cam[2]];
     const ls = st.lancets;
     drawStone(ctx.S, M, view, ls, st);
-    const scale = Math.min(2.5, Math.max(.75, Math.ceil(cam[2] * 4) / 4));
+    const scale = Math.min(3.5, Math.max(.75, Math.ceil(cam[2] * 4) / 4));
     const bms = ls.map((L, i) => {
       const half = L.w / 2 + 60; const seen = L.cx + half > view[0] && L.cx - half < view[2];
       const c = st.content[i];
@@ -233,7 +238,7 @@ export class Hall {
       const soft = canvas(PMW, PMH), y = soft.getContext('2d'); y.filter = 'blur(4px)'; y.drawImage(P, 0, 0); x.clearRect(0, 0, PMW, PMH); x.drawImage(soft, 0, 0);
     }
     // shafts of light and dust in the air under each lit window
-    const proj = (X, Hh, Z) => { const s = cam[2], dist = fl.camD - Z, yb = (FLOOR - cam[1]) * s + 540, y0 = yb - s * fl.eyeH; return [960 + (X - cam[0]) * s * fl.camD / dist, y0 + s * fl.camD * (fl.eyeH - Hh) / dist]; };
+    const proj = (X, Hh, Z) => { const s = cam[2], dist = fl.camD - Z, yb = (FLOOR - cam[1]) * s + hh, y0 = yb - s * fl.eyeH; return [hw + (X - cam[0]) * s * fl.camD / dist, y0 + s * fl.camD * (fl.eyeH - Hh) / dist]; };
     const r = ctx.R; r.globalCompositeOperation = 'lighter';
     ls.forEach((L, i) => {
       const c = st.content[i], lit = c.light || 0; if (lit <= .02 || (st.rays ?? 1) <= 0) return;

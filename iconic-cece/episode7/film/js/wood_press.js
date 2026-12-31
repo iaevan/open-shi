@@ -2,24 +2,26 @@
 // each cut is and which way it runs), then the block is inked and pulled on laid paper, with one optional colour plate.
 import * as WC from '../engines/woodcut/index.js';
 import { drawStrokes } from '../engines/woodcut/knife.js';
-import { W, H, camMatrix, canvas, image, json, mulberry, clamp } from './util.js';
+import { W, H, canvas, image, json, mulberry, clamp } from './util.js';
 
 export class Block {
-  constructor() {
-    this.mask = canvas(); this.colour = canvas();
+  constructor(w = W, h = H) {
+    this.w = w; this.h = h;
+    this.mask = canvas(w, h); this.colour = canvas(w, h);
     this.m = this.mask.getContext('2d'); this.c = this.colour.getContext('2d');
-    this.printer = WC.makePrinter();
+    this.printer = WC.makePrinter(w, h);
   }
   /** draw(mask ctx, colour ctx) in plate coordinates under the camera, then print; o.tints: washes laid on the pulled print (her skin tone) */
   print(cam, draw, o = {}) {
     const { m, c } = this;
-    m.setTransform(1, 0, 0, 1, 0, 0); m.fillStyle = o.ground || '#fff'; m.fillRect(0, 0, W, H);
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
-    const M = camMatrix(cam); m.setTransform(M); c.setTransform(M);
+    const { w, h } = this;
+    m.setTransform(1, 0, 0, 1, 0, 0); m.fillStyle = o.ground || '#fff'; m.fillRect(0, 0, w, h);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
+    const M = new DOMMatrix().translate(w / 2, h / 2).scale(cam[2]).translate(-cam[0], -cam[1]); m.setTransform(M); c.setTransform(M);
     draw(m, c);
     const pulled = this.printer.render(this.mask, this.colour, { paper: '#EFE7D4', ink: '#150d12', plate: '#B2206F', seed: 3, inkSeed: o.inkSeed ?? 3, reg: [4, 3], edge: .9, plateAmt: 1, ...o.print });
     if (!o.tints) return pulled;
-    const out = this.out || (this.out = canvas()), g = out.getContext('2d');
+    const out = this.out || (this.out = canvas(this.w, this.h)), g = out.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(pulled, 0, 0);
     g.globalCompositeOperation = 'multiply'; g.setTransform(M); for (const f of o.tints) f(g); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
     return out;
@@ -53,7 +55,7 @@ export async function figure(photo, o) {
   const F = { strokes: body.strokes.concat(face.strokes) };
   const halo = polys.flatMap((P, i) => WC.cutAlong(WC.offsetPoly(P, 9), { closed: true, w: o.halo ?? 13, seg: [70, 220], gap: [0, 3], seed: 31 + i, reveal: o.reveal ? { t0: o.reveal.t0, t1: o.reveal.t0 + (o.reveal.t1 - o.reveal.t0) * .45, speed: 2600 } : null }));
   return {
-    meta, polys, toPlate, scale: s, strokes: F.strokes,
+    meta, polys, toPlate, scale: s, strokes: F.strokes, halo,
     /** her skin, in the tone the photograph has it */
     tint(g, k = 1) { g.save(); g.globalAlpha = k; g.translate(ox, oy); g.scale(s, s); g.drawImage(skin, 0, 0); g.restore(); },
     draw(m, t) {
@@ -91,7 +93,7 @@ export function plank(m, str, x, y, size, o = {}) {
   m.fillStyle = '#000'; m.fillRect(-w / 2, -h / 2, w, h);
   m.strokeStyle = '#fff'; m.lineWidth = 3.5; m.strokeRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24);
   m.lineWidth = 2.2; m.beginPath();
-  for (let i = 0; i < 46; i++) { const px = -w / 2 + 20 + rnd() * (w - 60), py = (rnd() < .5 ? -1 : 1) * (h / 2 - 22 - rnd() * 6), L = 14 + rnd() * 50; m.moveTo(px, py); m.lineTo(px + L, py + (rnd() - .5) * 2); }
+  for (let i = 0; i < 46; i++) { const px = -w / 2 + 20 + rnd() * (w - 60), py = (rnd() < .5 ? -1 : 1) * Math.max(h / 2 - 22 - rnd() * 6, size * .5), L = 14 + rnd() * 50; m.moveTo(px, py); m.lineTo(px + L, py + (rnd() - .5) * 2); }
   m.stroke();
   m.fillStyle = '#fff'; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillText(str, 0, size * .05);
   m.restore(); return w;

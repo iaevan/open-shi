@@ -1,7 +1,7 @@
 # Episode Seven · Ms. Pat: Finding Joy in the Life She Built · treatment for the third cut
 
 Built with [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (its method, `DIRECTOR.md`, and its drawing engines, MIT), at the user's request.
-Narration: the two supplied recordings in Cheryl's voice. 16:9, 1920×1080, 30 fps, about 9 minutes. Status: **written, waiting for the photographs and clips.**
+Narration: the two supplied recordings in Cheryl's voice. 16:9, 1920×1080, 30 fps, about 9 minutes. Status: **built** (8:55.7); where the film differs from this plan, `../README.md` says so.
 
 ## Three structures considered
 1. **Four presses in a row** (the second cut): one print style per chapter, glass at both ends. Clear, but each chapter is a fresh start and nothing builds.
