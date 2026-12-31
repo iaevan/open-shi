@@ -1,0 +1,15 @@
+[
+  {"id": "laugh", "photo": "H05", "aspect": 0.66, "zoom": 0.52},
+  {"id": "laughPlain", "photo": "H05", "aspect": 0.66, "zoom": 0.52, "plain": true},
+  {"id": "l1", "photo": "H05", "aspect": 0.4, "zoom": 0.92},
+  {"id": "l2", "photo": "H10", "aspect": 0.4, "zoom": 0.8},
+  {"id": "l3", "photo": "H09", "aspect": 0.4, "zoom": 0.82},
+  {"id": "l4", "photo": "H13", "aspect": 0.4, "zoom": 0.9},
+  {"id": "l5", "photo": "H06", "aspect": 0.4, "zoom": 0.72},
+  {"id": "l6", "photo": "D07", "aspect": 0.66, "plain": true, "fit": "contain"},
+  {"id": "h09", "photo": "H09", "aspect": 0.66, "zoom": 0.62},
+  {"id": "h01", "photo": "H01", "aspect": 0.66, "zoom": 0.62},
+  {"id": "h02", "photo": "H02", "aspect": 0.66, "zoom": 0.62},
+  {"id": "h04", "photo": "H04", "aspect": 0.66, "zoom": 0.7},
+  {"id": "h11", "photo": "H11", "aspect": 0.4, "zoom": 1.0}
+]
