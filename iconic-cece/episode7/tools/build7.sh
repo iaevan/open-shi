@@ -4,7 +4,7 @@
 #   prep_photos7.py -> ep7/photos      glass_bake7.py -> ep7/cache/glass
 #   voice7.py -> cuts Cheryl's two recordings (ep7/newvoice/cheryl_full.mp3, the full read; ep7/newvoice/cheryl_voice.mp3, the opening voiceover, for its sign-off)
 #                into ep7/narr: b00.wav.. (paragraphs), ch0..ch5.wav (spoken chapter titles), title.wav (sign-off)
-#   asr7.py -> word timings            plan7.py -> timeline.json     mix7.py -> mix.wav     render7.py x12 (four at a time) -> picture parts     join + mux -> ICONIC-Her-Story-E07-Ms-Pat.mp4
+#   (voice7.py also writes the word timings)   plan7.py -> timeline.json     mix7.py -> mix.wav     render7.py x12 (four at a time) -> picture parts     join + mux -> ICONIC-Her-Story-E07-Ms-Pat.mp4
 # The narration step is skipped when ep7/narr/beats.json exists.
 set -euo pipefail
 : "${ICONIC_WORK:?set ICONIC_WORK}"
@@ -15,7 +15,6 @@ cd "$HERE"
 if [ ! -f "$EP/narr/beats.json" ]; then
   export PARAKEET_DIR="$ICONIC_WORK/work/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
   python3 -I voice7.py "$EP/newvoice/cheryl_full.mp3" "$EP/newvoice/cheryl_voice.mp3" "$NARR" "$EP/narr"
-  python3 -I asr7.py "$EP/narr"
 fi
 python3 -I plan7.py | tail -n 3
 python3 -I mix7.py | tail -n 12
