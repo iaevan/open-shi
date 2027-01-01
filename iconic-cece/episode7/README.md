@@ -57,6 +57,9 @@ Built in [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)'s method, wit
 ICONIC_WORK=<work dir> film/build.sh            # sources to finished MP4; the list of what it expects is at the top of the script
 # thumbnail: the glass still, then the series type layout
 cd film && node stills.mjs <work>/ext/lemo-opuscar "$PWD" <work>/ep7/thumb thumb && python3 ../tools/make_thumb7.py <work>/ep7/thumb/thumb.png ../../renders/ep7_thumbnail.jpg
+# the two photograph alternatives (also ep7_trailer_thumbnail_*, with the chip as a third argument)
+python3 ../tools/make_thumb7.py photo:closeup ../../renders/ep7_thumbnail_closeup.jpg
+python3 ../tools/make_thumb7.py photo:mirror ../../renders/ep7_thumbnail_mirror.jpg
 # afterwards: transcripts
 python3 ../transcripts/make_transcripts.py --src <repo root>
 ```

@@ -4,6 +4,8 @@ Same layout as the series' approved thumbnails (text panel on the left: HOPE log
 opening picture: her portrait as a lit stained-glass window in a stone wall.  Composited in float, quantised once with a TPDF dither (16-bit PNG master, 8-bit PNG and JPEG).
   python3 make_thumb7.py <glass_1920x1080.png> <out.jpg> [chip]
 Trailer: the still is "thumbTrailer" and the chip "TRAILER  ·  EPISODE SEVEN".
+Photograph versions: pass "photo:closeup" or "photo:mirror" in place of the glass frame.  The picture is as shot, only resized and cropped (no stylising or retouching):
+closeup is H14 fading into the plum panel, mirror is H13 in a panel behind a gold rule; both from the same approved magazine headshots.
 The glass: render it first with  node ../film/stills.mjs <lemo-opuscar> ../film <dir> thumb
 Photograph: H05, one of "Pam's approved magazine headshots" (Dropbox link in the brief); photographer credit not stated, rights per the brief: permission pending for the documentary."""
 import json, os, subprocess, sys, math
@@ -41,17 +43,31 @@ env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_o
 subprocess.run(["node", os.path.join(REPO, "brand", "raster.js"), f"{work}/jobs_t.json"], check=True, env=env)
 
 # ---------------------------------------------------------------- the glass, and the plum wash that carries the type
-img = np.asarray(Image.open(glass).convert("RGB").resize((Wc, Hc), Image.LANCZOS)).astype(np.float64) / 255
+# photograph versions: file, scale, where the picture's top left corner falls on the canvas, and how it meets the plum panel (from x, over w px)
+PHOTOS = {"photo:closeup": dict(id="H14", s=1.09, at=(520, -59), fade=(520, 230)),
+          "photo:mirror": dict(id="H13", s=.46, at=(408, -225), rule=556)}
 plum = np.asarray(Image.open(os.path.join(KIT, "video", "background_plum_1920x1080.jpg")).convert("RGB")).astype(np.float64) / 255
 plum = cv2.resize(cv2.resize(plum, (48, 27), interpolation=cv2.INTER_AREA), (Wc, Hc), interpolation=cv2.INTER_CUBIC)
-xs = np.arange(Wc, dtype=np.float64); wa = (.95 * (1 - ss((xs - 380) / (720 - 380))))[None, :, None]
-img = img * (1 - wa) + plum * wa
+xs = np.arange(Wc, dtype=np.float64)
+if glass in PHOTOS:
+    v = PHOTOS[glass]; src = Image.open(f"{PH}/{v['id']}.jpg").convert("RGB")
+    src = src.resize((round(src.width * v["s"]), round(src.height * v["s"])), Image.LANCZOS)
+    canvas = Image.new("RGB", (Wc, Hc)); canvas.paste(src, v["at"]); img = np.asarray(canvas).astype(np.float64) / 255
+    if "rule" in v:
+        a = (xs >= v["rule"]).astype(np.float64)[None, :, None]; img = img * a + plum * (1 - a)
+        img[:, v["rule"] - 3:v["rule"] + 2] = np.array((214, 176, 96)) / 255
+    else:
+        x0, w = v["fade"]; a = ss((xs - x0) / w)[None, :, None]; img = img * a + plum * (1 - a)
+else:
+    img = np.asarray(Image.open(glass).convert("RGB").resize((Wc, Hc), Image.LANCZOS)).astype(np.float64) / 255
+    wa = (.95 * (1 - ss((xs - 380) / (720 - 380))))[None, :, None]; img = img * (1 - wa) + plum * wa
 def target(im, c, rad, th, col, al):
     big = np.zeros((Hc * 2, Wc * 2), np.float32); cv2.circle(big, (int(c[0] * 2), int(c[1] * 2)), int(rad * 2), 1.0, int(th * 2), cv2.LINE_AA)
     cv2.line(big, (int((c[0] - rad * 1.7) * 2), int(c[1] * 2)), (int((c[0] + rad * 1.7) * 2), int(c[1] * 2)), 1.0, int(th * 2), cv2.LINE_AA)
     cv2.line(big, (int(c[0] * 2), int((c[1] - rad * 1.7) * 2)), (int(c[0] * 2), int((c[1] + rad * 1.7) * 2)), 1.0, int(th * 2), cv2.LINE_AA)
     m = cv2.resize(big, (Wc, Hc), interpolation=cv2.INTER_AREA)[..., None] * al; return im * (1 - m) + np.array(col, np.float64)[None, None, :] / 255 * m
-img = np.clip(target(img, (1226, 56), 15, 2.2, (250, 238, 214), .92), 0, 1)
+if glass not in PHOTOS: img = target(img, (1226, 56), 15, 2.2, (250, 238, 214), .92)     # the glass version's mark; it would be lost on a pale wall
+img = np.clip(img, 0, 1)
 # ---------------------------------------------------------------- type on top, then quantise once
 t = np.asarray(Image.open(text_png).convert("RGBA")).astype(np.float64) / 255; ta = t[..., 3:4]
 img = np.clip(img * (1 - ta) + t[..., :3] * ta, 0, 1)

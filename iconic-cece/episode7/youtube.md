@@ -60,6 +60,8 @@ Excerpts and key art are shown for commentary and education; all rights belong t
 
 Upload `captions/ICONIC-Her-Story-E07-Ms-Pat.en.srt` as the English captions (Subtitles → Upload file → With timing). The captions are the narration script itself, timed from the recordings.
 Use `renders/ep7_thumbnail.jpg` as the custom thumbnail (1280×720; `ep7_thumbnail.png` is the same image lossless and `ep7_thumbnail_16bit.png` the 16-bit master).
+
+Two alternatives use her photographs as shot (resized and cropped only): `renders/ep7_thumbnail_closeup.jpg` (headshot H14) and `renders/ep7_thumbnail_mirror.jpg` (H13), each also as a trailer version, `ep7_trailer_thumbnail_{closeup,mirror}.jpg`. Both are from the approved magazine headshots; photographer credits were not supplied, and the same permission caveat applies.
 The chapter list is also in `captions/chapters.txt`; YouTube needs the first chapter at 0:00 and every chapter at least 10 seconds long (they all are). Chapter titles are unnumbered, as the brief asks.
 
 ## Rights table (what is on screen, where it came from)
