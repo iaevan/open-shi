@@ -43,9 +43,9 @@ lettered on screen as they are spoken. Each shape is its own composition, not a 
 ## Checked
 
 * Test frames of every scene in all three shapes, looked at for clipped or overlapping lettering.
-* The mix, measured: −14.1 LUFS, true peak −2.1 dBTP.
+* The three MP4s, measured: 900 frames and 30.000 s each, −14.1 LUFS, true peak −2.0 dBTP. The only black stretch is the intended one at 0:10.7.
 * Frames of the full film at six times still match the delivered film, so the changes that let the presses build other frame sizes did not alter it.
-* The three finished MP4s have not been checked yet.
+* Frames from the three finished files, about one every 0.8 s, looked at in all three shapes.
 
 ## Please check before publishing
 
