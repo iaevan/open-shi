@@ -2,12 +2,12 @@
 
 This repo is worked on by **three separate Claude sessions**, each on its own branch. This guide comes from the one that **builds ICONIC: HER STORY**, the documentary series from HOPE Media Group, and it covers `iconic-cece/` only. If your new session is about HER STORY (an episode, a trailer, a thumbnail, captions, transcripts), **use the specifics below** instead of re-deriving them: the paths, the toolchain, the delivery steps, the rules the user has set and the open items. The other two sessions' areas are listed at the end; leave them alone unless the user says otherwise.
 
-State of play is as of **2026-12-17**. Check it with `git fetch && git branch -r && git log origin/main..origin/<branch>` before you trust it.
+State of play is as of **2027-01-01**. Check it with `git fetch && git branch -r && git log origin/main..origin/<branch>` before you trust it.
 
 ## 1. What this is for
 
 - **Series:** *ICONIC: HER STORY*, "Bold. Brilliant. Beautiful.", an original series from HOPE Media Group (HOPE Magazine, myhopemag.com). Executive Producers Angelia Stone and Cheryl Pullins. Each episode is a documentary profile of one woman, 12–26 minutes, 16:9, plus a 30-second trailer in three shapes.
-- **Episodes:** 1 CeCe Winans (12:27) · 2 Viola Davis, *The Power of Being Seen* (21:42) · 3 Marla Gibbs, *It's Never Too Late* (26:05) · 4 B. Smith, the holiday episode (12:27 per its README) · 5 Tina Knowles, *The Woman Behind the Matriarch* (17:53) · 7 Ms. Pat, *Finding Joy in the Life She Built* (8:55.7, third cut, 2026-12-31; **there is no Episode 6 in the repo**, the user skipped the number, so follow the number the user gives). Trailers exist for Episodes 2–5 (Episode 1 has none; the Episode 7 trailer is still to do).
+- **Episodes:** 1 CeCe Winans (12:27) · 2 Viola Davis, *The Power of Being Seen* (21:42) · 3 Marla Gibbs, *It's Never Too Late* (26:05) · 4 B. Smith, the holiday episode (12:27 per its README) · 5 Tina Knowles, *The Woman Behind the Matriarch* (17:53) · 7 Ms. Pat, *Finding Joy in the Life She Built* (8:55.7, third cut, 2026-12-31; **there is no Episode 6 in the repo**, the user skipped the number, so follow the number the user gives). Trailers exist for Episodes 2–5 and 7 (Episode 1 has none). Episode 7's is built differently from the others: it is `episode7/film/trailer_spec.py`, `js/trailer.js`, `mix_trailer.py` and `trailer.mjs`, with its notes in `episode7/trailer/`.
 - **Everything is made in code** (Python, NumPy, OpenCV, ffmpeg; Node, Playwright and Remotion for type and motion graphics). No video editor, no generated imagery.
 - **The repo holds code, captions, transcripts, docs, thumbnails and small audio. It does not hold video**: `*.mp4`, `*.mov` and similar are git-ignored. Source media lives on Google Drive, and finished films go to the user through `agentdrive` (section 8).
 
@@ -27,7 +27,7 @@ State of play is as of **2026-12-17**. Check it with `git fetch && git branch -r
 **Branches (verify; this will go stale):**
 - `main`: Episodes 1–3 with the Episode 2 and 3 trailers, the brand kit, the stings, `transcripts/` (all five episodes), and the HOPE Chat Live material.
 - `claude/lucid-hopper-0mx2sl` (the HER STORY session's branch): everything above **plus Episodes 4, 5 and 7 and the Episode 4 and 5 trailers, which are not on `main`**. PR #1 (Episodes 2–3) is merged and closed. **No PR is open for Episodes 4–5; do not create one unless the user asks.**
-- `claude/youthful-fermi-w7lnad`: the Episode 7 third cut (`episode7/film/`), built on top of the branch above.
+- `claude/youthful-fermi-w7lnad`: the Episode 7 third cut (`episode7/film/`) and its trailer, built on top of the branch above.
 - Other branches hold other sessions' work (section 10). `iconic/` on `claude/modest-tesla-rf5ynv` is an **older 14:49 pilot of Episode 1**. The series version of Episode 1 is `iconic-cece/`.
 
 ## 3. Setting up a fresh container
@@ -82,9 +82,9 @@ Each episode's `tools/` folder is a complete build; the entry point is its build
 1. **Episode 4 caption artifact:** `episode4/captions/*.srt` and `.vtt` carry a garbled `CRETING` at the start of the 4:46 caption ("CRETING In 1986 B opened…"), a fragment of the spoken chapter title. Fix it in `make_captions4.py` (the skip windows in `drop_titles`), regenerate, then refresh the transcripts. The transcript library already corrects it in its own output.
 2. **Nobody has listened to Episode 4, Episode 5 or the Episode 5 trailer.** For the trailer: the silence and drop at 0:11–0:13.5, Tina Knowles's line at 0:19, and the sewing machine under the end card.
 3. **Episode 5 trailer, before posting:** add the premiere date or link in `episode5/trailer/youtube.md` (marked spot; the trailer states none), and confirm rights for the *Vanity Fair* (Destiny's Child), *Matriarch* cover (Penguin Random House) and Harper's Bazaar images.
-4. **Episodes 4, 5 and 7 (and the Episode 4–5 trailers) are only on `claude/lucid-hopper-0mx2sl`**, not merged. Ask before opening a PR.
+4. **Episodes 4, 5 and 7 (and the Episode 4, 5 and 7 trailers) are not on `main`** (the Episode 7 third cut and trailer are on `claude/youthful-fermi-w7lnad`, the rest on `claude/lucid-hopper-0mx2sl`). Ask before opening a PR.
 5. Episode 1: no trailer; "Narrated by" credit pending real narration takes.
-7. **Episode 7:** the third cut (8:55.7) is built and delivered from the session of 2026-12-31. **Nobody has listened to it**; its README lists the spots to hear. It is not the 15 minutes of the brief because the supplied script is about 1,080 words and the brief says not to stretch it. The television excerpts are silent. Rights still pending: BET+ key art and three clips, the book jacket, and magazine-headshot permission for ICONIC (`episode7/README.md`, "Please check before publishing"). The 30-second trailer has not been made.
+7. **Episode 7:** the third cut (8:55.7) is built and delivered from the session of 2026-12-31. **Nobody has listened to it**; its README lists the spots to hear. It is not the 15 minutes of the brief because the supplied script is about 1,080 words and the brief says not to stretch it. The television excerpts are silent. Rights still pending: BET+ key art and three clips, the book jacket, and magazine-headshot permission for ICONIC (`episode7/README.md`, "Please check before publishing"). The 30-second trailer (three shapes) is built in the session of 2027-01-01 (`episode7/trailer/`); **nobody has listened to it either**.
 8. Each episode README's **"Please check before publishing"** lists that episode's remaining rights and fact checks. Read it before saying an episode is ready.
 
 ## 8. Delivering to the user

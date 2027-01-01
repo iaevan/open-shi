@@ -19,6 +19,14 @@ export const STILLS = {
       amb: .2, skyI: .06, vign: .38, rays: 0, expo: 1.06,
     }), 0, 0) };
   },
+  async thumbTrailer() {
+    const pane = await loadPane('l5'), L = lancet(0, 640, 1010), H = getHall();
+    return { draw: (g, t) => g.drawImage(H.render({
+      cam: [-322, -92, 1.5], t, lancets: [L], floor: false,
+      content: [{ pane, ground: 'purple', seed: 2, light: 1.02, bars: [.45, .7] }],
+      amb: .2, skyI: .06, vign: .38, rays: 0, expo: 1.06,
+    }), 0, 0) };
+  },
   async window() {
     const panes = await Promise.all(['l1', 'l2', 'l3', 'l4', 'l5', 'l6'].map(loadPane));
     const grounds = ['cobalt', 'green', 'ruby', 'teal', 'purple', 'amber'];

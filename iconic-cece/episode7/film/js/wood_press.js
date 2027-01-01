@@ -35,7 +35,7 @@ export async function figure(photo, o) {
   const toPlate = ([x, y]) => [ox + x * s, oy + y * s];
   const polys = meta.sil.map(P => P.map(toPlate));
   const [bx, by, bw, bh] = meta.box;
-  const x0 = Math.max(-160, ox + bx * s - 4), y0 = Math.max(-120, oy + by * s - 4), x1 = Math.min(2080, ox + (bx + bw) * s + 4), y1 = Math.min(1200, oy + (by + bh) * s + 4);
+  const x0 = Math.max(-160, ox + bx * s - 4), y0 = Math.max(-120, oy + by * s - 4), x1 = Math.min(W + 160, ox + (bx + bw) * s + 4), y1 = Math.min(H + 120, oy + (by + bh) * s + 4);
   const rect = [x0, y0, x1 - x0, y1 - y0];
   const src = canvas(Math.round(rect[2]), Math.round(rect[3])), g = src.getContext('2d');
   g.setTransform(s, 0, 0, s, ox - x0, oy - y0); g.drawImage(tone, 0, 0);

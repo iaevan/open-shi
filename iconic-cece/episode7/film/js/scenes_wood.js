@@ -391,3 +391,6 @@ async function wlist(p, sh) {
 
 export const WOOD = { wood, wpair, wmic, wclock, wsplit, wblock, wbubbles, wseason, wobject, wplanned, wask, wlist };
 export { rings, typeSprite, plankSprite };
+
+// the parts the trailer composes with
+export { print, fig, sunAtPoint, cutIn, revealer, rays2d };

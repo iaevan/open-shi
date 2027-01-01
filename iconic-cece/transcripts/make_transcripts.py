@@ -7,7 +7,7 @@ Each episode folder gets
   transcript.md   timestamped, in chapters, interview clips labelled with the speaker
   transcript.txt  the same words as plain text (no times), for searching and quoting
   captions/       the finished film's SRT and WebVTT, with its chapter list (Episode 1: its narration script)
-  trailer/        the 30-second trailer's SRT and WebVTT (Episodes 2-5; Episode 7's is not made yet)
+  trailer/        the 30-second trailer's SRT and WebVTT (Episodes 2-5 and 7)
 
 Where the words come from.  Episodes 2-5: the finished film's captions (machine-transcribed from the recordings, names and numbers corrected by
 rule, not proof-read).  Episode 7: its captions, which are the approved narration script itself (two supplied recordings in one voice; no interview audio).  Episode 1: its narration script, the single source its captions were made from, which already marks the four interview
@@ -33,7 +33,8 @@ EPISODES = [
          cap="iconic-cece/episode5/captions/ICONIC-Her-Story-E05-Tina-Knowles.en", chap="iconic-cece/episode5/captions/chapters.txt",
          trailer="iconic-cece/episode5/trailer/ICONIC-E05-trailer-30s.en"),
     dict(n=7, slug="episode-07-ms-pat", guest="Ms. Pat", title="Finding Joy in the Life She Built", runtime="8:55", word="Seven",
-         cap="iconic-cece/episode7/captions/ICONIC-Her-Story-E07-Ms-Pat.en", chap="iconic-cece/episode7/captions/chapters.txt", trailer=None),
+         cap="iconic-cece/episode7/captions/ICONIC-Her-Story-E07-Ms-Pat.en", chap="iconic-cece/episode7/captions/chapters.txt",
+         trailer="iconic-cece/episode7/trailer/ICONIC-E07-trailer-30s.en"),
 ]
 
 # Where each guest's own voice is on the film: (from s, to s, speaker).  The captions do not mark these (Episodes 4 and 5 label only the first cue of a clip,

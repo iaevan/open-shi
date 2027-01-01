@@ -14,7 +14,7 @@ const table = (() => {
   return () => {
     if (c) return c;
     c = canvas(); const x = c.getContext('2d'), r = mulberry(5);
-    const gr = x.createRadialGradient(960, 480, 200, 960, 540, 1300); gr.addColorStop(0, '#3a1c36'); gr.addColorStop(1, '#150a14'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    const gr = x.createRadialGradient(W / 2, H * 4 / 9, 200, W / 2, H / 2, 1300); gr.addColorStop(0, '#3a1c36'); gr.addColorStop(1, '#150a14'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H; x.strokeStyle = r() < .5 ? 'rgba(255,225,200,.05)' : 'rgba(0,0,0,.16)'; x.lineWidth = .6 + r() * 1.6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + 40 + r() * 190, py + (r() - .5) * 3); x.stroke(); }
     for (let i = 0; i < 26; i++) { const px = r() * W, py = r() * H, s = 6 + r() * 34; x.fillStyle = ['#B2206F', '#D6B060', '#FAEED6', '#2C7E86'][i % 4]; x.globalAlpha = .12 + r() * .2; x.beginPath(); x.ellipse(px, py, s, s * (.35 + r() * .5), r() * 3, 0, 7); x.fill(); } x.globalAlpha = 1;
     return c;
@@ -311,3 +311,6 @@ async function schange(p, sh) {
 }
 
 export const SILK = { rabbit, sbook, stime, stv, skeyart, sexplode, swords, sgrow, ssettles, swall, sstage, schange };
+
+// the parts the trailer composes with
+export { table, ink, box, disc, word, inks, portraitPulls, sunRays, poster };

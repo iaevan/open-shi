@@ -1,6 +1,9 @@
 // Shared helpers: media loading, canvases, camera matrices, palette.
 export { clamp, lerp, seg, ss, eio, eo, ei, back, spring, mulberry, hash, monotone, track, env } from '/core/lib.js';
-export const W = 1920, H = 1080, FPS = 30;
+// the film is 1920x1080; the trailer asks for its own frame with ?trailer=16x9|9x16|1x1 and every press builds to it
+const ASKED = new URLSearchParams(globalThis.location?.search ?? '').get('trailer');
+export const [W, H] = { '9x16': [1080, 1920], '1x1': [1080, 1080] }[ASKED] || [1920, 1080];
+export const FPS = 30;
 export const PAL = { gold: '#D6B060', cream: '#FAEED6', plum: '#4A2048', magenta: '#B2206F', ink: '#140A16' };
 
 export function canvas(w = W, h = H) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }

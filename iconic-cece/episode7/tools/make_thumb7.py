@@ -2,7 +2,8 @@
 """Thumbnail (1280x720) for Episode Seven (Ms. Pat), built in code from one supplied portrait, the brand kit and the HOPE logo.  No generated imagery.
 Same layout as the series' approved thumbnails (text panel on the left: HOPE logo, name, headline, episode chip, ICONIC logo, magenta base bar), on the film's own
 opening picture: her portrait as a lit stained-glass window in a stone wall.  Composited in float, quantised once with a TPDF dither (16-bit PNG master, 8-bit PNG and JPEG).
-  python3 make_thumb7.py <glass_1920x1080.png> <out.jpg>
+  python3 make_thumb7.py <glass_1920x1080.png> <out.jpg> [chip]
+Trailer: the still is "thumbTrailer" and the chip "TRAILER  ·  EPISODE SEVEN".
 The glass: render it first with  node ../film/stills.mjs <lemo-opuscar> ../film <dir> thumb
 Photograph: H05, one of "Pam's approved magazine headshots" (Dropbox link in the brief); photographer credit not stated, rights per the brief: permission pending for the documentary."""
 import json, os, subprocess, sys, math
@@ -11,6 +12,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from e7common import EP, PH, FONTS, KIT, REPO
 glass, out = sys.argv[1], sys.argv[2]; Wc, Hc = 1280, 720
+chip = sys.argv[3] if len(sys.argv) > 3 else "EPISODE SEVEN"                  # the trailer's thumbnail passes its own
 work = f"{EP}/thumb"; os.makedirs(work, exist_ok=True)
 HOPE = json.load(open(os.path.join(REPO, "brand", "hope_wordmark.json")))
 HB = HOPE["bbox"]; HVB = f"{HB[0]} {HB[1]} {HB[2] - HB[0]} {HOPE['tag_bbox'][3] - HB[1]}"; HOPE_W = 244; HOPE_H = round(HOPE_W * (HOPE["tag_bbox"][3] - HB[1]) / (HB[2] - HB[0])); MAG = "#B2206F"
@@ -30,7 +32,7 @@ body = f"""<svg class="abs" style="left:60px;top:36px" width="{HOPE_W}" height="
 <div class="abs" style="left:60px;top:{36 + HOPE_H + 14}px;width:{HOPE_W}px;height:4px;background:{MAG}"></div>
 <div class="abs kick" style="left:60px;top:{y_k}px">MS. PAT</div>
 <div class="abs head" id="head" style="left:58px;top:{y_k + 50}px">Finding Joy in<span class="seen">the Life</span><span class="seen" style="margin-top:0">She Built</span></div>
-<div class="abs chip" style="left:60px;top:556px">EPISODE SEVEN</div>
+<div class="abs chip" style="left:60px;top:556px">{chip}</div>
 <img class="abs" src="file://{KIT}/logos-png/ICONIC_logo_horizontal_for-dark-bg.png" style="left:60px;top:618px;width:340px">
 <div class="abs" style="left:0;bottom:0;width:{Wc}px;height:10px;background:{MAG}"></div>"""
 html_t = f"{work}/thumb_text.html"; open(html_t, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>")

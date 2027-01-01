@@ -49,7 +49,7 @@ Built in [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)'s method, wit
 5. **Facts:** they come from the approved narration script (including *Rabbit*, 2017). No graphic recap, no number of children, no reconstructed quotation.
 6. **Running time:** 8:55.7, not the 15 minutes of the brief. The script is about 1,080 words, no interview audio was supplied, and the brief says not to stretch it.
 7. **Episode number:** the folder is Episode 07; there is no Episode 6 in the repo.
-8. The 30-second trailer has not been made.
+8. The 30-second trailer is in `trailer/` (16x9, 9x16, 1x1), with its own list of things to check.
 
 ## Rebuild
 

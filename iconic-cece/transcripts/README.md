@@ -9,7 +9,7 @@ The words of every episode, in one place and organised by episode: a timestamped
 | 3 | Marla Gibbs · *It's Never Too Late* | 26:05 | [md](episode-03-marla-gibbs/transcript.md) | [txt](episode-03-marla-gibbs/transcript.txt) | [captions/](episode-03-marla-gibbs/captions) | [trailer/](episode-03-marla-gibbs/trailer) | 4 |
 | 4 | B. Smith · *A Place at the Table* (holiday episode) | 12:27 | [md](episode-04-b-smith/transcript.md) | [txt](episode-04-b-smith/transcript.txt) | [captions/](episode-04-b-smith/captions) | [trailer/](episode-04-b-smith/trailer) | 4 |
 | 5 | Tina Knowles · *The Woman Behind the Matriarch* | 17:53 | [md](episode-05-tina-knowles/transcript.md) | [txt](episode-05-tina-knowles/transcript.txt) | [captions/](episode-05-tina-knowles/captions) | [trailer/](episode-05-tina-knowles/trailer) | 8 |
-| 7 | Ms. Pat · *Finding Joy in the Life She Built* | 8:55 | [md](episode-07-ms-pat/transcript.md) | [txt](episode-07-ms-pat/transcript.txt) | [captions/](episode-07-ms-pat/captions) | none yet | 0 |
+| 7 | Ms. Pat · *Finding Joy in the Life She Built* | 8:55 | [md](episode-07-ms-pat/transcript.md) | [txt](episode-07-ms-pat/transcript.txt) | [captions/](episode-07-ms-pat/captions) | [trailer/](episode-07-ms-pat/trailer) | 0 |
 
 Runtimes are the episode READMEs'. Each `captions/` folder also holds the film's YouTube chapter list (`chapters.txt`); Episode 1's holds its narration script instead. Trailer folders hold the SRT and WebVTT of the 30-second trailer.
 
@@ -21,7 +21,7 @@ transcripts/
     transcript.md        timestamped, by chapter, interview clips labelled
     transcript.txt       the same words, plain text
     captions/            film .srt, .vtt, chapters.txt (Episode 1: narration-script.md)
-    trailer/             30-second trailer .srt, .vtt (Episodes 2-5)
+    trailer/             30-second trailer .srt, .vtt (Episodes 2-5 and 7)
 ```
 
 ## How these were made, and what to know

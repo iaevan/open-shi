@@ -293,3 +293,6 @@ async function dboard(p, sh) {
 
 export const DOTS = { dhero, dossier, dclip, dslam, dloupe, dcards, dlink, dstamp, dnotes, dresolve, dvoice, dboard };
 export { wave, frameAt, card, wrap };
+
+// the parts the trailer composes with
+export { portrait, headSprite, italic, caps, push };
